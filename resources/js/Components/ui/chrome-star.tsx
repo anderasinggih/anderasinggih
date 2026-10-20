@@ -8,15 +8,15 @@ interface ChromeStarProps {
   className?: string;
 }
 
-export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[470px] aspect-square' }: ChromeStarProps) {
+export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] aspect-square' }: ChromeStarProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    let width = container.clientWidth || 450;
-    let height = container.clientHeight || 450;
+    let width = container.clientWidth || 520;
+    let height = container.clientHeight || 520;
 
     const pixelRatio = Math.min(window.devicePixelRatio, 2.5);
 
@@ -33,20 +33,16 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[470px] 
     });
     renderer.setSize(width, height);
     renderer.setPixelRatio(pixelRatio);
-    renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.15;
 
-    renderer.domElement.style.display = 'block';
-    renderer.domElement.style.width = '100%';
-    renderer.domElement.style.height = '100%';
     container.appendChild(renderer.domElement);
 
     const renderTarget = new THREE.WebGLRenderTarget(
       width * pixelRatio,
       height * pixelRatio,
       {
-        samples: 4,
+        samples: 8,
         type: THREE.HalfFloatType,
         format: THREE.RGBAFormat,
         minFilter: THREE.LinearFilter,
@@ -59,15 +55,13 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[470px] 
     composer.setSize(width, height);
 
     const renderPass = new RenderPass(scene, camera);
-    renderPass.clearColor = new THREE.Color(0x000000);
-    renderPass.clearAlpha = 0;
     composer.addPass(renderPass);
 
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width * pixelRatio, height * pixelRatio),
-      0.65,
-      0.38,
-      0.82
+      0.58,
+      0.35,
+      0.84
     );
     composer.addPass(bloomPass);
 
@@ -176,31 +170,31 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[470px] 
     geometry.computeVertexNormals();
 
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0xebedf5,
+      color: 0xdde3ed,
       metalness: 1.0,
-      roughness: 0.02,
+      roughness: 0.025,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.01,
+      clearcoatRoughness: 0.015,
       reflectivity: 1.0,
-      envMapIntensity: 2.4,
+      envMapIntensity: 2.2,
     });
 
     const mesh = new THREE.Mesh(geometry, material);
-    mesh.scale.set(0.80, 0.80, 0.80);
+    mesh.scale.set(0.92, 0.92, 0.92);
     scene.add(mesh);
 
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.4);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
     keyLight.position.set(4, 5, 4);
     scene.add(keyLight);
 
-    const glintLight = new THREE.DirectionalLight(0xffffff, 2.6);
+    const glintLight = new THREE.DirectionalLight(0xffffff, 2.2);
     glintLight.position.set(-2, 3, 5);
     scene.add(glintLight);
 
-    const fillLight = new THREE.DirectionalLight(0xa5b8d0, 1.2);
+    const fillLight = new THREE.DirectionalLight(0xa0b4c8, 1.2);
     fillLight.position.set(-4, -3, 2);
     scene.add(fillLight);
 
@@ -303,8 +297,8 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[470px] 
 
     const handleResize = () => {
       if (!container) return;
-      width = container.clientWidth || 450;
-      height = container.clientHeight || 450;
+      width = container.clientWidth || 440;
+      height = container.clientHeight || 440;
 
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
@@ -339,9 +333,8 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[470px] 
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      className={`relative flex items-center justify-center select-none cursor-grab active:cursor-grabbing touch-none ${className}`}
-    />
+    <div className={`relative flex items-center justify-center select-none ${className}`}>
+      <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing touch-none" />
+    </div>
   );
 }

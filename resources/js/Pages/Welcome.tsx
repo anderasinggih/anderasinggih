@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { PageProps } from '@/types';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   ArrowUpRight, 
   Code2, 
@@ -30,6 +30,16 @@ function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
 
 export default function Welcome({ auth }: PageProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(true);
+
+  useEffect(() => {
+    const checkDesktop = () => {
+      setIsDesktop(window.innerWidth >= 1024);
+    };
+    checkDesktop();
+    window.addEventListener('resize', checkDesktop);
+    return () => window.removeEventListener('resize', checkDesktop);
+  }, []);
 
   const copyEmail = () => {
     navigator.clipboard.writeText("anderasinggih@gmail.com");
@@ -99,38 +109,48 @@ export default function Welcome({ auth }: PageProps) {
       <div className="relative min-h-screen bg-black text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-20">
         <MinimalNavbar />
 
-        <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14 pb-14 overflow-visible">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center overflow-visible">
-            <div className="lg:col-span-7 max-w-2xl">
-              <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
-                <ScrambleText text="Fullstack Software Engineer & Systems Architect" revealDuration={1000} trigger="mount" />
-              </p>
+        <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14 pb-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="relative lg:col-span-7 max-w-2xl">
+              {!isDesktop && (
+                <div className="absolute inset-0 -top-8 -bottom-8 flex items-center justify-center pointer-events-none -z-0 overflow-visible opacity-70">
+                  <ChromeStar className="w-[300px] h-[300px] sm:w-[380px] sm:h-[380px]" />
+                </div>
+              )}
 
-              <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight text-white">
-                Building <ScrambleText text="robust web applications" revealDuration={1200} trigger="both" /> <span className="font-script text-3xl sm:text-5xl lg:text-6xl text-white/80 lowercase">&</span> maintainable systems.
-              </h1>
+              <div className="relative z-10">
+                <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
+                  <ScrambleText text="Fullstack Software Engineer & Systems Architect" revealDuration={1000} trigger="mount" />
+                </p>
 
-              <p className="mt-6 font-sans text-sm sm:text-base lg:text-lg leading-relaxed text-white/60 max-w-3xl font-light text-justify">
-                Hi, I'm <strong className="font-normal text-white"><ScrambleText text="Anderas Singgih" revealDuration={900} trigger="hover" /></strong>. I engineer scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance, <span className="font-script text-2xl text-white/85 lowercase">craft</span>, and maintainability.
-              </p>
+                <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight text-white">
+                  Building <ScrambleText text="robust web applications" revealDuration={1200} trigger="both" /> <span className="font-script text-3xl sm:text-5xl lg:text-6xl text-white/80 lowercase">&</span> maintainable systems.
+                </h1>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <MouseTrailCta 
-                  label="Get in touch" 
-                  href="/contact"
-                />
-                <Link
-                  href="/projects"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white/80 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
-                >
-                  <span>View Archive</span>
-                  <span className="font-sans text-white/40">→</span>
-                </Link>
+                <p className="mt-6 font-sans text-sm sm:text-base lg:text-lg leading-relaxed text-white/60 max-w-3xl font-light text-justify">
+                  Hi, I'm <strong className="font-normal text-white"><ScrambleText text="Anderas Singgih" revealDuration={900} trigger="hover" /></strong>. I engineer scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance, <span className="font-script text-2xl text-white/85 lowercase">craft</span>, and maintainability.
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <MouseTrailCta 
+                    label="Get in touch" 
+                    href="/contact"
+                  />
+                  <Link
+                    href="/projects"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white/80 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
+                  >
+                    <span>View Archive</span>
+                    <span className="font-sans text-white/40">→</span>
+                  </Link>
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex items-center justify-center relative">
-              <ChromeStar className="w-full max-w-[440px] sm:max-w-[470px] aspect-square" />
+            <div className="hidden lg:flex lg:col-span-5 items-center justify-center">
+              {isDesktop && (
+                <ChromeStar className="w-full max-w-[520px] lg:max-w-[560px] aspect-square" />
+              )}
             </div>
           </div>
 
