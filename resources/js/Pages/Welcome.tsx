@@ -100,15 +100,15 @@ export default function Welcome({ auth }: PageProps) {
         <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-16 pb-14">
           <div className="max-w-4xl">
             <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
-              <ScrambleText text="Fullstack Software Engineer" revealDuration={1200} trigger="mount" />
+              <ScrambleText text="Fullstack Software Engineer" revealDuration={1000} trigger="mount" /> <span className="font-script text-xl text-white/70 lowercase ml-1">& craftsman</span>
             </p>
 
             <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight text-white">
-              Building <ScrambleText text="robust web applications" revealDuration={1300} trigger="both" /> <span className="font-script text-3xl sm:text-5xl lg:text-6xl text-white/80 lowercase">&</span> maintainable systems.
+              Building <ScrambleText text="robust web applications" revealDuration={1200} trigger="both" /> <span className="font-script text-3xl sm:text-5xl lg:text-6xl text-white/80 lowercase">&</span> maintainable systems.
             </h1>
 
             <p className="mt-6 font-sans text-sm sm:text-base lg:text-lg leading-relaxed text-white/60 max-w-3xl font-light text-justify">
-              Hi, I'm <strong className="font-normal text-white"><ScrambleText text="Anderas Singgih" revealDuration={1000} trigger="hover" /></strong>. I build scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance, maintainability, and code quality.
+              Hi, I'm <strong className="font-normal text-white"><ScrambleText text="Anderas Singgih" revealDuration={900} trigger="hover" /></strong>. I engineer scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance, <span className="font-script text-2xl text-white/85 lowercase">craft</span>, and maintainability.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -138,7 +138,7 @@ export default function Welcome({ auth }: PageProps) {
                 Portfolio
               </p>
               <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-white">
-                Selected <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">projects</span>
+                Selected <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">works</span> & visual <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">archive</span>
               </h2>
             </div>
             <Link
@@ -151,7 +151,7 @@ export default function Welcome({ auth }: PageProps) {
 
           <div className="space-y-10">
             {projectsData.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard key={project.id} project={project} layout="browser" />
             ))}
           </div>
         </section>
@@ -162,7 +162,7 @@ export default function Welcome({ auth }: PageProps) {
               Skills
             </p>
             <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-white">
-              Core <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">technologies</span>
+              Core <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">technologies</span> & architectural <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">craft</span>
             </h2>
           </div>
 
@@ -179,7 +179,7 @@ export default function Welcome({ auth }: PageProps) {
               Contact
             </p>
             <h2 className="mt-3 font-sans text-2xl sm:text-4xl font-normal tracking-tight text-white">
-              Let's start a <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">conversation</span>
+              Let's start a <span className="font-script text-4xl sm:text-6xl text-white/85 lowercase">conversation</span>
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-xs sm:text-sm text-white/60 font-light leading-relaxed text-justify">
               Available for fullstack web development, backend engineering, and client projects. Feel free to reach out directly via email.

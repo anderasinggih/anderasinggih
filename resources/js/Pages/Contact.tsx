@@ -24,18 +24,18 @@ export default function Contact({ auth }: PageProps) {
   return (
     <>
       <Head title="Contact — Anderas Singgih" />
-      <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-20">
+      <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-20 selection:bg-white selection:text-black">
         <MinimalNavbar />
 
         <main className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-16 pb-20">
           <div className="max-w-3xl mx-auto text-center pt-8">
-            <p className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Contact
+            <p className="font-sans text-xs uppercase tracking-widest text-white/40 mb-2">
+              Direct <span className="font-script text-base text-white/50 lowercase">inquiries</span>
             </p>
-            <h1 className="mt-3 font-sans text-3xl sm:text-5xl font-normal tracking-tight text-white">
-              Get in <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">touch</span> with anderas
+            <h1 className="mt-3 font-sans text-3xl sm:text-5xl lg:text-6xl font-normal leading-tight tracking-tight text-white">
+              Initiate a <span className="font-script text-4xl sm:text-6xl text-white/85 lowercase">dialogue</span> with anderas
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-white/60 font-light leading-relaxed text-justify">
+            <p className="mt-5 text-sm sm:text-base text-white/60 font-light leading-relaxed text-justify">
               Whether you have an upcoming project, architecture questions, or would like to explore collaborations, my inbox is open.
             </p>
 

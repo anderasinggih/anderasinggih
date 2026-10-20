@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { PageProps } from '@/types';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Layers, ExternalLink } from 'lucide-react';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
 import { MockBrowserWindow } from '@/Components/ui/mock-browser-window';
 import { ScrambleText } from '@/Components/ui/scramble-text';
@@ -34,9 +34,14 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
           </div>
 
           <div className="mb-12 max-w-4xl">
-            <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 font-sans text-[11px] uppercase tracking-wider text-white/60 mb-4">
-              <ScrambleText text={project.category} revealDuration={900} trigger="mount" />
-            </span>
+            <div className="flex items-center gap-2 mb-4">
+              <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 font-sans text-[11px] uppercase tracking-wider text-white/60">
+                <ScrambleText text={project.category} revealDuration={700} trigger="mount" />
+              </span>
+              <span className="font-script text-base text-white/50 lowercase">
+                case dossier
+              </span>
+            </div>
 
             <h1 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-normal leading-[1.1] tracking-tight text-white">
               {project.title}
@@ -92,25 +97,21 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
               tags={project.tags}
               liveUrl={project.liveUrl}
             >
-              <div className="p-8 sm:p-16 flex flex-col items-center justify-center min-h-[380px] text-center">
-                <div className="size-14 rounded-2xl border border-white/[0.1] bg-white/[0.04] flex items-center justify-center mb-5">
-                  <Layers className="h-7 w-7 text-white/80" />
-                </div>
-                <h3 className="font-sans text-xl sm:text-2xl font-normal text-white">
-                  {project.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm text-white/50 max-w-lg font-light text-justify leading-relaxed">
-                  {project.description}
-                </p>
-                <div className="mt-8 flex flex-wrap justify-center gap-2">
-                  {project.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 font-sans text-xs text-white/70"
-                    >
-                      {t}
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#040404]">
+                <img
+                  src={project.coverImage}
+                  alt={project.title}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6 sm:p-10">
+                  <div className="max-w-xl">
+                    <span className="font-script text-2xl sm:text-3xl text-white/90 lowercase">
+                      interface preview
                     </span>
-                  ))}
+                    <h3 className="font-sans text-lg sm:text-2xl font-normal text-white mt-1">
+                      {project.title}
+                    </h3>
+                  </div>
                 </div>
               </div>
             </MockBrowserWindow>
@@ -120,7 +121,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
             <div className="lg:col-span-2 space-y-14">
               <section>
                 <h2 className="font-sans text-xl sm:text-2xl font-normal text-white mb-5">
-                  Overview <span className="font-script text-2xl sm:text-3xl text-white/70 lowercase">&</span> background
+                  Overview <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">&</span> background
                 </h2>
                 <div className="space-y-5 text-sm sm:text-base text-white/65 font-light leading-relaxed text-justify">
                   {project.overview.map((paragraph, idx) => (
@@ -131,7 +132,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
 
               <section>
                 <h2 className="font-sans text-xl sm:text-2xl font-normal text-white mb-5">
-                  The challenges
+                  The <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">challenges</span>
                 </h2>
                 <div className="space-y-4">
                   {project.challenges.map((c, idx) => (
@@ -147,7 +148,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
 
               <section>
                 <h2 className="font-sans text-xl sm:text-2xl font-normal text-white mb-5">
-                  Engineering solutions
+                  Architectural <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">solutions</span>
                 </h2>
                 <div className="space-y-4">
                   {project.solutions.map((s, idx) => (
@@ -168,7 +169,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
             <div className="space-y-8">
               <div className="rounded-2xl border border-white/[0.08] bg-[#080808] p-7 shadow-xl">
                 <h3 className="font-sans text-sm uppercase tracking-wider text-white/50 mb-5">
-                  Technical Stack
+                  Technical <span className="font-script text-lg text-white/75 lowercase">stack</span>
                 </h3>
                 <div className="space-y-5">
                   {project.stack.map((item, idx) => (
@@ -186,7 +187,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
 
               <div className="rounded-2xl border border-white/[0.08] bg-[#080808] p-7 text-center shadow-xl">
                 <h3 className="font-sans text-base font-normal text-white">
-                  Have inquiries?
+                  Have <span className="font-script text-xl text-white/80 lowercase">inquiries?</span>
                 </h3>
                 <p className="mt-2 text-xs text-white/50 font-light leading-relaxed text-justify">
                   Need a similar system or technical consultation? Reach out anytime.
@@ -200,6 +201,44 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
               </div>
             </div>
           </div>
+
+          {project.gallery && project.gallery.length > 0 && (
+            <section className="mb-20 pt-10 border-t border-white/[0.08]">
+              <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/[0.06]">
+                <h2 className="font-sans text-xl sm:text-2xl font-normal text-white">
+                  Visual <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">gallery</span> & interface exhibits
+                </h2>
+                <span className="font-sans text-xs text-white/40">
+                  {project.gallery.length} Exhibits
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {project.gallery.map((item) => (
+                  <div
+                    key={item.id}
+                    className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#080808] flex flex-col justify-between shadow-xl transition-all duration-300 hover:border-white/[0.18]"
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#040404]">
+                      <img
+                        src={item.url}
+                        alt={item.title}
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-5 sm:p-6">
+                      <h4 className="font-sans text-sm font-medium text-white group-hover:text-white/85 transition-colors">
+                        {item.title}
+                      </h4>
+                      <p className="mt-2 text-xs text-white/55 font-light text-justify leading-relaxed">
+                        {item.caption}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="border-t border-white/[0.08] pt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
             <Link

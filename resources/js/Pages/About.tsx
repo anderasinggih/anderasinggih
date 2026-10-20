@@ -24,13 +24,13 @@ export default function About({ auth }: PageProps) {
                 I am a fullstack software developer with a focus on building dependable backends with modern PHP and Laravel, coupled with responsive, interactive frontend experiences built on React and TypeScript.
               </p>
               <p>
-                My approach centers around architectural simplicity, performance, and clean code. Every system is built to be resilient, maintainable, and straightforward to operate.
+                My approach centers around architectural simplicity, performance, <span className="font-script text-2xl text-white/80 lowercase">craft</span>, and clean code. Every system is built to be resilient, maintainable, and straightforward to operate.
               </p>
             </div>
 
             <div className="mt-16 pt-12 border-t border-white/[0.08]">
               <h2 className="font-sans text-xl sm:text-2xl font-medium text-white mb-8">
-                Experience
+                Experience <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">&</span> milestones
               </h2>
               
               <div className="space-y-6 font-sans">

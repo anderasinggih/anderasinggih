@@ -1,3 +1,10 @@
+export interface ProjectGalleryItem {
+  id: string;
+  url: string;
+  title: string;
+  caption: string;
+}
+
 export interface ProjectDetailData {
   id: string;
   category: string;
@@ -10,6 +17,8 @@ export interface ProjectDetailData {
   url: string;
   liveUrl?: string;
   githubUrl?: string;
+  coverImage: string;
+  gallery: ProjectGalleryItem[];
   tags: string[];
   stats: {
     label: string;
@@ -38,6 +47,27 @@ export const projectsData: ProjectDetailData[] = [
     role: "Lead Fullstack Engineer",
     url: "https://omni-analytics.internal",
     liveUrl: "#",
+    coverImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+    gallery: [
+      {
+        id: "omni-1",
+        url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+        title: "Telemetry Operations Console",
+        caption: "Single-pane telemetry visualization showing optical route status and packet flow."
+      },
+      {
+        id: "omni-2",
+        url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+        title: "Distributed Node Clusters",
+        caption: "Multi-datacenter telemetry workers ingesting high-frequency optical signals."
+      },
+      {
+        id: "omni-3",
+        url: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1200&q=80",
+        title: "SLA Automated Dispatch",
+        caption: "Event-driven workflow routing incidents directly to field engineering teams."
+      }
+    ],
     tags: ["Laravel 13", "React", "Inertia.js", "Tailwind CSS", "MySQL"],
     stats: {
       label: "ARCHITECTURE",
@@ -77,6 +107,27 @@ export const projectsData: ProjectDetailData[] = [
     role: "UI & Frontend Architect",
     url: "https://vault-components.anderas.id",
     liveUrl: "#",
+    coverImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=80",
+    gallery: [
+      {
+        id: "vault-1",
+        url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+        title: "Design Tokens & Composition",
+        caption: "Refined minimalist token hierarchy with bespoke typography and dark aesthetics."
+      },
+      {
+        id: "vault-2",
+        url: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80",
+        title: "Micro-Interaction Suite",
+        caption: "Fluid canvas physics and accessible interactive controls tested across browsers."
+      },
+      {
+        id: "vault-3",
+        url: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1200&q=80",
+        title: "Developer Documentation",
+        caption: "Interactive sandboxes and code previews for rapid developer integration."
+      }
+    ],
     tags: ["React 18", "TypeScript", "Tailwind CSS"],
     stats: {
       label: "COMPONENTS",
@@ -116,6 +167,27 @@ export const projectsData: ProjectDetailData[] = [
     role: "Fullstack Developer",
     url: "https://portal-b2b.client.co.id",
     liveUrl: "#",
+    coverImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    gallery: [
+      {
+        id: "net-1",
+        url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+        title: "B2B Tenant Dashboard",
+        caption: "Multi-tenant portal presenting ticket histories and SLA compliance percentages."
+      },
+      {
+        id: "net-2",
+        url: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80",
+        title: "Automated Dispatch Gateway",
+        caption: "Direct webhook hooks transmitting hourly updates to corporate WhatsApp groups."
+      },
+      {
+        id: "net-3",
+        url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+        title: "Corporate Audit Engine",
+        caption: "One-click export tools generating verified PDF summaries for executive review."
+      }
+    ],
     tags: ["PHP 8.5", "Laravel Breeze", "MySQL", "REST API"],
     stats: {
       label: "INTEGRATION",
