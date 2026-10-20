@@ -99,9 +99,13 @@ export default function Welcome({ auth }: PageProps) {
       <div className="relative min-h-screen bg-black text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-20">
         <MinimalNavbar />
 
-        <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14 pb-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <div className="lg:col-span-8 max-w-3xl">
+        <section id="hero" className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14 pb-14 overflow-visible">
+          <div className="absolute inset-0 pointer-events-none -mx-6 sm:-mx-10 lg:-mx-12 overflow-visible">
+            <ChromeStar className="w-full h-full min-h-[560px] lg:min-h-[640px]" />
+          </div>
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center min-h-[460px] lg:min-h-[520px]">
+            <div className="lg:col-span-8 max-w-3xl pointer-events-auto">
               <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
                 <ScrambleText text="Fullstack Software Engineer & Systems Architect" revealDuration={1000} trigger="mount" />
               </p>
@@ -129,12 +133,10 @@ export default function Welcome({ auth }: PageProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-4 flex items-center justify-center">
-              <ChromeStar className="h-64 w-64 sm:h-80 sm:w-80 lg:h-96 lg:w-96" />
-            </div>
+            <div className="hidden lg:block lg:col-span-4 min-h-[360px] pointer-events-none" />
           </div>
 
-          <div className="mt-16">
+          <div className="relative z-10 mt-16">
             <KpiStrip metrics={metrics} />
           </div>
         </section>
