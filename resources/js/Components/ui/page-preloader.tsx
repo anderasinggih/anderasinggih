@@ -15,7 +15,7 @@ export function PagePreloader() {
       hideTimer = setTimeout(() => {
         setIsMounted(false);
       }, 700);
-    }, 1300);
+    }, 1400);
 
     const removeStart = router.on('start', () => {
       showTimer = setTimeout(() => {

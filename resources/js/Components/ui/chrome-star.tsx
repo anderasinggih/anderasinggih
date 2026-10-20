@@ -234,7 +234,8 @@ export function ChromeStar({
     let targetScrollY = window.scrollY;
     let smoothScrollY = window.scrollY;
 
-    let currentLoadingSpeed = 0;
+    let currentAmplitude = 0;
+    let prevYAngle = 0;
 
     const onScroll = () => {
       targetScrollY = window.scrollY;
@@ -309,15 +310,27 @@ export function ChromeStar({
       const elapsedTime = clock.getElapsedTime();
 
       if (loadingMode) {
-        const targetSpeed = isExitingRef.current ? 0.015 : 0.19;
-        currentLoadingSpeed += (targetSpeed - currentLoadingSpeed) * 0.1;
+        const targetAmplitude = isExitingRef.current ? 0.0 : Math.PI * 1.15;
+        currentAmplitude += (targetAmplitude - currentAmplitude) * 0.07;
 
-        rotationY += currentLoadingSpeed;
+        const cycleTime = elapsedTime * 2.8;
+        const rawSine = Math.sin(cycleTime);
+        const easedSine = Math.sign(rawSine) * Math.pow(Math.abs(rawSine), 0.72);
 
-        mesh.rotation.y = rotationY;
+        const targetY = easedSine * currentAmplitude;
+        const angularVelocity = targetY - prevYAngle;
+        prevYAngle = targetY;
+
+        mesh.rotation.y = targetY;
         mesh.rotation.x = 0;
-        mesh.rotation.z = 0;
-        mesh.position.y = 0;
+        mesh.rotation.z = THREE.MathUtils.clamp(-angularVelocity * 0.85, -0.16, 0.16);
+        mesh.position.y = Math.abs(angularVelocity) * 0.18;
+
+        glintLight.position.set(
+          THREE.MathUtils.clamp(angularVelocity * 14, -5, 5),
+          3,
+          5
+        );
 
         composer.render();
         return;
