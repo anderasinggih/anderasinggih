@@ -9,6 +9,7 @@ interface ChromeStarProps {
 }
 
 export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] aspect-square' }: ChromeStarProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,7 +24,7 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-    camera.position.set(0, 0, 7.8);
+    camera.position.set(0, 0, 8.8);
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -34,7 +35,7 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
     renderer.setSize(width, height);
     renderer.setPixelRatio(pixelRatio);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.0;
 
     container.appendChild(renderer.domElement);
 
@@ -59,9 +60,9 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
 
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width * pixelRatio, height * pixelRatio),
-      0.26,
-      0.2,
-      0.92
+      0.15,
+      0.14,
+      0.94
     );
     composer.addPass(bloomPass);
 
@@ -172,33 +173,33 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
     const material = new THREE.MeshPhysicalMaterial({
       color: 0xdde3ed,
       metalness: 1.0,
-      roughness: 0.025,
+      roughness: 0.032,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.015,
+      clearcoatRoughness: 0.018,
       reflectivity: 1.0,
-      envMapIntensity: 2.2,
+      envMapIntensity: 1.85,
     });
 
     const mesh = new THREE.Mesh(geometry, material);
-    mesh.scale.set(0.92, 0.92, 0.92);
+    mesh.scale.set(0.85, 0.85, 0.85);
     scene.add(mesh);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
     keyLight.position.set(4, 5, 4);
     scene.add(keyLight);
 
-    const glintLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    const glintLight = new THREE.DirectionalLight(0xffffff, 1.6);
     glintLight.position.set(-2, 3, 5);
     scene.add(glintLight);
 
-    const fillLight = new THREE.DirectionalLight(0xa0b4c8, 1.2);
+    const fillLight = new THREE.DirectionalLight(0xa0b4c8, 1.0);
     fillLight.position.set(-4, -3, 2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(0xffffff, 2.5, 15);
+    const rimLight = new THREE.PointLight(0xffffff, 2.0, 15);
     rimLight.position.set(0, 0, -4.0);
     scene.add(rimLight);
 
@@ -212,6 +213,14 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
 
     let hoverTargetX = 0;
     let hoverTargetY = 0;
+
+    let targetScrollY = window.scrollY;
+    let smoothScrollY = window.scrollY;
+
+    const onScroll = () => {
+      targetScrollY = window.scrollY;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     const onPointerDown = (e: PointerEvent) => {
       isPointerDown = true;
@@ -272,6 +281,21 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
 
       const elapsedTime = clock.getElapsedTime();
 
+      const scrollDelta = targetScrollY - smoothScrollY;
+      smoothScrollY += scrollDelta * 0.06;
+
+      const lagDiff = targetScrollY - smoothScrollY;
+      const lagY = lagDiff * 0.32;
+      const parallaxY = smoothScrollY * 0.1;
+      const totalOffsetY = THREE.MathUtils.clamp(parallaxY + lagY, -140, 240);
+
+      if (wrapperRef.current) {
+        wrapperRef.current.style.transform = `translate3d(0px, ${totalOffsetY}px, 0px)`;
+      }
+
+      const inertiaTiltX = THREE.MathUtils.clamp(lagDiff * 0.0016, -0.32, 0.32);
+      const inertiaTiltZ = THREE.MathUtils.clamp(-lagDiff * 0.0007, -0.14, 0.14);
+
       if (!isPointerDown) {
         rotationY += velocityX;
         rotationX += velocityY;
@@ -285,10 +309,10 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
       }
 
       mesh.rotation.y = rotationY + hoverTargetY;
-      mesh.rotation.x = rotationX + hoverTargetX;
+      mesh.rotation.x = rotationX + hoverTargetX + inertiaTiltX;
+      mesh.rotation.z = Math.sin(elapsedTime * 0.7) * 0.04 + inertiaTiltZ;
 
       mesh.position.y = Math.sin(elapsedTime * 1.5) * 0.04;
-      mesh.rotation.z = Math.sin(elapsedTime * 0.7) * 0.04;
 
       composer.render();
     };
@@ -312,6 +336,7 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
     resizeObserver.observe(container);
 
     return () => {
+      window.removeEventListener('scroll', onScroll);
       container.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
@@ -334,7 +359,12 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
 
   return (
     <div className={`relative flex items-center justify-center select-none ${className}`}>
-      <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing touch-none [mask-image:radial-gradient(circle_at_center,black_70%,transparent_100%)]" />
+      <div ref={wrapperRef} className="h-full w-full will-change-transform">
+        <div
+          ref={containerRef}
+          className="h-full w-full cursor-grab active:cursor-grabbing touch-none [mask-image:radial-gradient(circle_at_center,black_50%,transparent_88%)]"
+        />
+      </div>
     </div>
   );
 }
