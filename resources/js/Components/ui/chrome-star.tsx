@@ -1,5 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
 interface ChromeStarProps {
   className?: string;
@@ -28,9 +31,21 @@ export function ChromeStar({ className = 'h-72 w-72 sm:h-96 sm:w-96' }: ChromeSt
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.45;
 
     container.appendChild(renderer.domElement);
+
+    const composer = new EffectComposer(renderer);
+    const renderPass = new RenderPass(scene, camera);
+    composer.addPass(renderPass);
+
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(width, height),
+      1.4,
+      0.45,
+      0.78
+    );
+    composer.addPass(bloomPass);
 
     const envCanvas = document.createElement('canvas');
     envCanvas.width = 1024;
@@ -45,32 +60,42 @@ export function ChromeStar({ className = 'h-72 w-72 sm:h-96 sm:w-96' }: ChromeSt
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, 1024, 512);
 
-      const topGlow = ctx.createRadialGradient(512, 40, 10, 512, 40, 260);
-      topGlow.addColorStop(0, 'rgba(255, 255, 255, 1)');
-      topGlow.addColorStop(0.3, 'rgba(240, 245, 255, 0.85)');
-      topGlow.addColorStop(0.7, 'rgba(180, 195, 220, 0.3)');
+      const topGlow = ctx.createRadialGradient(512, 30, 0, 512, 30, 240);
+      topGlow.addColorStop(0, '#ffffff');
+      topGlow.addColorStop(0.2, '#ffffff');
+      topGlow.addColorStop(0.5, 'rgba(240, 248, 255, 0.9)');
+      topGlow.addColorStop(0.8, 'rgba(200, 220, 255, 0.4)');
       topGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = topGlow;
-      ctx.fillRect(0, 0, 1024, 250);
+      ctx.fillRect(0, 0, 1024, 260);
 
-      const strip1 = ctx.createLinearGradient(200, 0, 360, 0);
+      const flare1 = ctx.createRadialGradient(280, 180, 0, 280, 180, 120);
+      flare1.addColorStop(0, '#ffffff');
+      flare1.addColorStop(0.3, 'rgba(255, 255, 255, 0.95)');
+      flare1.addColorStop(0.7, 'rgba(240, 248, 255, 0.4)');
+      flare1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = flare1;
+      ctx.fillRect(160, 60, 240, 240);
+
+      const strip1 = ctx.createLinearGradient(220, 0, 340, 0);
       strip1.addColorStop(0, 'rgba(0,0,0,0)');
-      strip1.addColorStop(0.45, 'rgba(255, 255, 255, 0.95)');
-      strip1.addColorStop(0.55, 'rgba(255, 255, 255, 1)');
+      strip1.addColorStop(0.4, 'rgba(255, 255, 255, 0.95)');
+      strip1.addColorStop(0.5, '#ffffff');
+      strip1.addColorStop(0.6, 'rgba(255, 255, 255, 0.95)');
       strip1.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = strip1;
-      ctx.fillRect(200, 40, 160, 430);
+      ctx.fillRect(220, 40, 120, 430);
 
-      const strip2 = ctx.createLinearGradient(700, 0, 840, 0);
+      const strip2 = ctx.createLinearGradient(720, 0, 840, 0);
       strip2.addColorStop(0, 'rgba(0,0,0,0)');
-      strip2.addColorStop(0.5, 'rgba(235, 242, 255, 0.9)');
+      strip2.addColorStop(0.5, '#ffffff');
       strip2.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = strip2;
-      ctx.fillRect(700, 60, 140, 400);
+      ctx.fillRect(720, 60, 120, 400);
 
       const horizonGlint = ctx.createLinearGradient(0, 240, 0, 270);
-      horizonGlint.addColorStop(0, 'rgba(255,255,255,0.7)');
-      horizonGlint.addColorStop(0.5, 'rgba(255,255,255,0.95)');
+      horizonGlint.addColorStop(0, 'rgba(255,255,255,0.85)');
+      horizonGlint.addColorStop(0.5, '#ffffff');
       horizonGlint.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = horizonGlint;
       ctx.fillRect(0, 240, 1024, 30);
@@ -128,33 +153,35 @@ export function ChromeStar({ className = 'h-72 w-72 sm:h-96 sm:w-96' }: ChromeSt
     const material = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       metalness: 1.0,
-      roughness: 0.04,
+      roughness: 0.02,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.02,
+      clearcoatRoughness: 0.01,
       reflectivity: 1.0,
-      envMapIntensity: 2.2,
+      envMapIntensity: 3.2,
     });
 
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 4.5);
     keyLight.position.set(5, 5, 4);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xedf2f7, 1.6);
+    const glintLight = new THREE.DirectionalLight(0xffffff, 3.5);
+    glintLight.position.set(-3, 4, 5);
+    scene.add(glintLight);
+
+    const fillLight = new THREE.DirectionalLight(0xedf2f7, 1.8);
     fillLight.position.set(-5, -4, 3);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(0xffffff, 2.5, 15);
+    const rimLight = new THREE.PointLight(0xffffff, 3.0, 15);
     rimLight.position.set(0, 0, -4.5);
     scene.add(rimLight);
 
-    let mouseX = 0;
-    let mouseY = 0;
     let targetRotationX = 0;
     let targetRotationY = 0;
 
@@ -168,6 +195,8 @@ export function ChromeStar({ className = 'h-72 w-72 sm:h-96 sm:w-96' }: ChromeSt
 
       targetRotationY = normX * 1.5;
       targetRotationX = normY * 1.3;
+
+      glintLight.position.set(normX * 6, -normY * 4 + 2, 5);
     };
 
     window.addEventListener('mousemove', handleMouseMove);
@@ -186,7 +215,7 @@ export function ChromeStar({ className = 'h-72 w-72 sm:h-96 sm:w-96' }: ChromeSt
       mesh.position.y = Math.sin(elapsedTime * 1.5) * 0.08;
       mesh.rotation.z = Math.sin(elapsedTime * 0.7) * 0.06;
 
-      renderer.render(scene, camera);
+      composer.render();
     };
 
     animate();
@@ -198,6 +227,8 @@ export function ChromeStar({ className = 'h-72 w-72 sm:h-96 sm:w-96' }: ChromeSt
       camera.aspect = newWidth / newHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(newWidth, newHeight);
+      composer.setSize(newWidth, newHeight);
+      bloomPass.resolution.set(newWidth, newHeight);
     };
 
     const resizeObserver = new ResizeObserver(handleResize);
@@ -216,6 +247,7 @@ export function ChromeStar({ className = 'h-72 w-72 sm:h-96 sm:w-96' }: ChromeSt
       material.dispose();
       envTexture.dispose();
       renderer.dispose();
+      composer.dispose();
     };
   }, []);
 
