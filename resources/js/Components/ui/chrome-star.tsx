@@ -234,8 +234,8 @@ export function ChromeStar({
     let targetScrollY = window.scrollY;
     let smoothScrollY = window.scrollY;
 
-    let currentAmplitude = 0;
-    let prevYAngle = 0;
+    let loadingPhase = 0;
+    let currentAmplitude = 1.0;
 
     const onScroll = () => {
       targetScrollY = window.scrollY;
@@ -307,34 +307,30 @@ export function ChromeStar({
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
-      const elapsedTime = clock.getElapsedTime();
+      const delta = Math.min(clock.getDelta(), 0.05);
 
       if (loadingMode) {
-        const targetAmplitude = isExitingRef.current ? 0.0 : Math.PI * 1.15;
-        currentAmplitude += (targetAmplitude - currentAmplitude) * 0.07;
+        const omega = 3.0;
+        loadingPhase += delta * omega;
 
-        const cycleTime = elapsedTime * 2.8;
-        const rawSine = Math.sin(cycleTime);
-        const easedSine = Math.sign(rawSine) * Math.pow(Math.abs(rawSine), 0.72);
+        const targetAmplitude = isExitingRef.current ? 0.0 : 1.0;
+        currentAmplitude += (targetAmplitude - currentAmplitude) * 0.08;
 
-        const targetY = easedSine * currentAmplitude;
-        const angularVelocity = targetY - prevYAngle;
-        prevYAngle = targetY;
+        const cycleAngle = (1.0 - Math.cos(loadingPhase)) * Math.PI * 2.0;
+        const velocity = Math.sin(loadingPhase);
 
-        mesh.rotation.y = targetY;
+        mesh.rotation.y = cycleAngle * currentAmplitude;
         mesh.rotation.x = 0;
-        mesh.rotation.z = THREE.MathUtils.clamp(-angularVelocity * 0.85, -0.16, 0.16);
-        mesh.position.y = Math.abs(angularVelocity) * 0.18;
+        mesh.rotation.z = -velocity * 0.08 * currentAmplitude;
+        mesh.position.y = Math.sin(loadingPhase * 2.0) * 0.03 * currentAmplitude;
 
-        glintLight.position.set(
-          THREE.MathUtils.clamp(angularVelocity * 14, -5, 5),
-          3,
-          5
-        );
+        glintLight.position.set(-velocity * 3.5, 3, 5);
 
         composer.render();
         return;
       }
+
+      const elapsedTime = clock.getElapsedTime();
 
       let inertiaTiltX = 0;
       let inertiaTiltZ = 0;
