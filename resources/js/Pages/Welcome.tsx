@@ -99,8 +99,8 @@ export default function Welcome({ auth }: PageProps) {
       <div className="relative min-h-screen bg-black text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-20">
         <MinimalNavbar />
 
-        <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14 pb-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14 pb-14 overflow-visible">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center overflow-visible">
             <div className="lg:col-span-7 max-w-2xl">
               <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
                 <ScrambleText text="Fullstack Software Engineer & Systems Architect" revealDuration={1000} trigger="mount" />
@@ -129,8 +129,8 @@ export default function Welcome({ auth }: PageProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex items-center justify-center">
-              <ChromeStar className="w-full max-w-[520px] lg:max-w-[560px] aspect-square" />
+            <div className="lg:col-span-5 flex items-center justify-center relative overflow-visible">
+              <ChromeStar className="w-full max-w-[480px] sm:max-w-[520px] aspect-square" />
             </div>
           </div>
 
