@@ -130,7 +130,7 @@ export default function Welcome({ auth }: PageProps) {
             </div>
 
             <div className="lg:col-span-5 flex items-center justify-center">
-              <ChromeStar className="w-full max-w-[380px] aspect-square" />
+              <ChromeStar className="w-full max-w-[460px] sm:max-w-[500px] aspect-square" />
             </div>
           </div>
 
