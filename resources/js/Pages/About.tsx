@@ -45,7 +45,7 @@ export default function About({ auth }: PageProps) {
                 About <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">anderas</span> <span className="font-luxury italic font-medium">singgih</span>
               </h1>
               
-              <div className="mt-8 space-y-6 text-sm sm:text-base text-white/65 font-light leading-relaxed">
+              <div className="mt-8 space-y-6 text-sm sm:text-base text-white/65 font-light leading-relaxed text-justify">
                 <p>
                   I am a fullstack software developer with a strong focus on building dependable backends with modern PHP & Laravel, coupled with responsive, interactive frontend experiences built on React and TypeScript.
                 </p>
@@ -67,7 +67,7 @@ export default function About({ auth }: PageProps) {
                       <span>2024 — PRESENT</span>
                     </div>
                     <h3 className="text-base font-medium text-white">Independent & Client Architectures</h3>
-                    <p className="mt-2 text-xs sm:text-sm text-white/60 font-light">
+                    <p className="mt-2 text-xs sm:text-sm text-white/60 font-light text-justify">
                       Specialized in fullstack web systems, internal tools, high-volume automated dispatching, and custom UI design systems.
                     </p>
                   </div>

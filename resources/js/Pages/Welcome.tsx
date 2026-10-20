@@ -261,7 +261,7 @@ export default function Welcome({ auth }: PageProps) {
               </h1>
 
               {/* Lead description */}
-              <p className="mt-5 font-sans text-sm sm:text-base leading-relaxed text-white/60 max-w-2xl font-light">
+              <p className="mt-5 font-sans text-sm sm:text-base leading-relaxed text-white/60 max-w-2xl font-light text-justify">
                 Hi, I'm <strong className="font-normal text-white">Anderas Singgih</strong> <span className="font-script text-2xl text-white/80 ml-1">anderas</span>. I build scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance and craft.
               </p>
 

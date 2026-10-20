@@ -30,7 +30,7 @@ export function CapabilityCard({ data, className }: CapabilityCardProps) {
             {data.title}
           </h3>
         </div>
-        <p className="text-xs sm:text-sm text-white/55 leading-relaxed font-light mb-6">
+        <p className="text-xs sm:text-sm text-white/55 leading-relaxed font-light mb-6 text-justify">
           {data.description}
         </p>
       </div>

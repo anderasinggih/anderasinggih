@@ -42,7 +42,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
             <h3 className="font-sans text-xl sm:text-2xl font-normal tracking-tight text-white">
               {project.title}
             </h3>
-            <p className="mt-2.5 text-xs sm:text-sm text-white/60 leading-relaxed font-light">
+            <p className="mt-2.5 text-xs sm:text-sm text-white/60 leading-relaxed font-light text-justify">
               {project.description}
             </p>
           </div>
