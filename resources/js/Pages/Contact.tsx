@@ -69,6 +69,15 @@ export default function Contact({ auth }: PageProps) {
                 <ArrowUpRight className="h-3.5 w-3.5 text-white/50" />
               </a>
             </div>
+
+            <div className="mt-20 pt-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
+              <div>
+                © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
+              </div>
+              <div className="tracking-widest uppercase text-[10px] text-white/35">
+                UNDER VERACIOUS COMMUNITY
+              </div>
+            </div>
           </div>
         </main>
       </div>

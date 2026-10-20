@@ -221,12 +221,8 @@ export default function Welcome({ auth }: PageProps) {
             <div>
               © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
             </div>
-            <div className="flex items-center gap-4">
-              <span>LARAVEL 13</span>
-              <span>·</span>
-              <span>REACT 18</span>
-              <span>·</span>
-              <span>ARIAL & PINYON SCRIPT</span>
+            <div className="tracking-widest uppercase text-white/40">
+              UNDER VERACIOUS COMMUNITY
             </div>
           </div>
         </section>
