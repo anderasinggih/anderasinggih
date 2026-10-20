@@ -202,24 +202,67 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[520px] 
     rimLight.position.set(0, 0, -4.0);
     scene.add(rimLight);
 
-    let targetRotationX = 0;
-    let targetRotationY = 0;
+    let isPointerDown = false;
+    let previousPointerX = 0;
+    let previousPointerY = 0;
+    let velocityX = 0;
+    let velocityY = 0;
+    let rotationX = 0;
+    let rotationY = 0;
 
-    const handleMouseMove = (event: MouseEvent) => {
+    let hoverTargetX = 0;
+    let hoverTargetY = 0;
+
+    const onPointerDown = (e: PointerEvent) => {
+      isPointerDown = true;
+      previousPointerX = e.clientX;
+      previousPointerY = e.clientY;
+      velocityX = 0;
+      velocityY = 0;
+      try {
+        container.setPointerCapture(e.pointerId);
+      } catch {}
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
 
-      const normX = (event.clientX - centerX) / (window.innerWidth / 2);
-      const normY = (event.clientY - centerY) / (window.innerHeight / 2);
-
-      targetRotationY = normX * 1.3;
-      targetRotationX = normY * 1.1;
+      const normX = (e.clientX - centerX) / (window.innerWidth / 2);
+      const normY = (e.clientY - centerY) / (window.innerHeight / 2);
 
       glintLight.position.set(normX * 6, -normY * 4 + 2, 5);
+
+      if (isPointerDown) {
+        const deltaX = e.clientX - previousPointerX;
+        const deltaY = e.clientY - previousPointerY;
+
+        velocityX = deltaX * 0.009;
+        velocityY = deltaY * 0.009;
+
+        rotationY += velocityX;
+        rotationX += velocityY;
+
+        previousPointerX = e.clientX;
+        previousPointerY = e.clientY;
+      } else {
+        hoverTargetY = normX * 0.45;
+        hoverTargetX = normY * 0.35;
+      }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    const onPointerUp = (e: PointerEvent) => {
+      isPointerDown = false;
+      try {
+        container.releasePointerCapture(e.pointerId);
+      } catch {}
+    };
+
+    container.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
 
     const clock = new THREE.Clock();
     let animationFrameId: number;
@@ -229,8 +272,20 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[520px] 
 
       const elapsedTime = clock.getElapsedTime();
 
-      mesh.rotation.y += (targetRotationY - mesh.rotation.y) * 0.06;
-      mesh.rotation.x += (targetRotationX - mesh.rotation.x) * 0.06;
+      if (!isPointerDown) {
+        rotationY += velocityX;
+        rotationX += velocityY;
+
+        velocityX *= 0.94;
+        velocityY *= 0.94;
+
+        if (Math.abs(velocityX) < 0.0004 && Math.abs(velocityY) < 0.0004) {
+          rotationY += 0.0025;
+        }
+      }
+
+      mesh.rotation.y = rotationY + hoverTargetY;
+      mesh.rotation.x = rotationX + hoverTargetX;
 
       mesh.position.y = Math.sin(elapsedTime * 1.5) * 0.04;
       mesh.rotation.z = Math.sin(elapsedTime * 0.7) * 0.04;
@@ -242,8 +297,8 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[520px] 
 
     const handleResize = () => {
       if (!container) return;
-      width = container.clientWidth || 380;
-      height = container.clientHeight || 380;
+      width = container.clientWidth || 440;
+      height = container.clientHeight || 440;
 
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
@@ -257,7 +312,10 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[520px] 
     resizeObserver.observe(container);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
+      container.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
       cancelAnimationFrame(animationFrameId);
       resizeObserver.disconnect();
 
@@ -276,7 +334,7 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[520px] 
 
   return (
     <div className={`relative flex items-center justify-center select-none ${className}`}>
-      <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
+      <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing touch-none" />
     </div>
   );
 }
