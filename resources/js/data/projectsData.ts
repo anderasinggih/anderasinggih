@@ -5,17 +5,6 @@ export interface ProjectGalleryItem {
   caption: string;
 }
 
-export interface ExecutiveBrief {
-  businessProblem: string;
-  architecturalSolution: string;
-  measurableOutcome: string;
-  keyMetrics: {
-    label: string;
-    value: string;
-    description: string;
-  }[];
-}
-
 export interface ProjectDetailData {
   id: string;
   category: string;
@@ -34,7 +23,6 @@ export interface ProjectDetailData {
     value: string;
     sub: string;
   };
-  executiveBrief: ExecutiveBrief;
   overview: string[];
   challenges: string[];
   solutions: string[];
@@ -100,19 +88,6 @@ export const projectsData: ProjectDetailData[] = [
       label: "SLA TRACKING",
       value: "99.98%",
       sub: "Zero Missed Escalations",
-    },
-    executiveBrief: {
-      businessProblem:
-        "Nationwide optical route failures and packet degradation were tracked through disconnected manual spreadsheets and delayed human reporting, resulting in average incident detection latencies exceeding 35 minutes and frequent SLA breach penalties.",
-      architecturalSolution:
-        "Engineered an asynchronous event-driven telemetry ingest pipeline in Laravel using high-concurrency Redis queue workers and optimized MySQL indexing, pairing it with a real-time single-page Inertia.js interface for sub-second alert dispatch.",
-      measurableOutcome:
-        "Reduced mean incident discovery time from 35 minutes to under 45 seconds, processing over 40M daily telemetry events with zero worker backpressure and achieving 99.98% verified SLA compliance across nationwide routes.",
-      keyMetrics: [
-        { label: "INCIDENT DISCOVERY", value: "< 45s", description: "Down from 35+ mins manual logging" },
-        { label: "DAILY TELEMETRY", value: "40M+", description: "Events processed without backpressure" },
-        { label: "SLA COMPLIANCE", value: "99.98%", description: "Zero missed SLA escalation windows" }
-      ]
     },
     overview: [
       "OmniPulse is an operational monitoring platform designed to aggregate network telemetry, detect service degradation, and automate operational ticket workflows across nationwide fiber routes and optical transport networks.",
@@ -185,19 +160,6 @@ export const projectsData: ProjectDetailData[] = [
       value: "60+ Elements",
       sub: "Bespoke Tokens",
     },
-    executiveBrief: {
-      businessProblem:
-        "Client engineering teams were wasting hundreds of developer hours repeatedly rebuilding ad-hoc frontend controls across separate web applications, causing visual inconsistency, accessibility bugs, and bloated vendor dependencies.",
-      architecturalSolution:
-        "Architected an isolated, zero-slop UI component library with mathematical typography tokens, native CSS/canvas micro-interactions, and strict TypeScript contract interfaces compatible with both Inertia.js and Next.js.",
-      measurableOutcome:
-        "Unified 60+ production UI components across 4 client web systems, cutting new product feature frontend delivery time by 65% while reducing cumulative client JavaScript bundle footprint by 42%.",
-      keyMetrics: [
-        { label: "FRONTEND DELIVERY", value: "+65%", description: "Faster ship rate across client apps" },
-        { label: "BUNDLE FOOTPRINT", value: "-42%", description: "Eliminated heavyweight dependencies" },
-        { label: "COMPONENT SUITE", value: "60+", description: "Accessible production primitives" }
-      ]
-    },
     overview: [
       "VaultUI is a component suite engineered to deliver high-craft, minimalist interfaces for modern SaaS platforms and developer dashboards.",
       "Every component is designed from scratch with strict typography, zero AI clichés, accessible semantics, and fluid performance."
@@ -269,19 +231,6 @@ export const projectsData: ProjectDetailData[] = [
       value: "< 1 Sec",
       sub: "Instant PDF Generation",
     },
-    executiveBrief: {
-      businessProblem:
-        "Corporate clients and dispatch operators relied on unstructured phone calls and manual email threads for troubleshooting progress reports, causing severe ticket status opacity, delayed SLA reporting, and client churn.",
-      architecturalSolution:
-        "Developed a multi-tenant enterprise operations dispatch portal with automated SLA breach risk heatmaps, automated periodic report generation tasks, and webhook dispatch hooks broadcasting hourly updates to corporate communication channels.",
-      measurableOutcome:
-        "Reduced manual ticket reporting turnaround by 85%, automated 100% of periodic executive audit reports generated in under one second, and provided corporate clients with real-time transparent SLA verification.",
-      keyMetrics: [
-        { label: "REPORT TURNAROUND", value: "-85%", description: "Eliminated manual spreadsheet compilation" },
-        { label: "AUDIT PDF EXPORT", value: "< 1 Sec", description: "Instant generation of executive audit digests" },
-        { label: "TENANT ISOLATION", value: "100%", description: "Strict multi-tenant role-based data partitioning" }
-      ]
-    },
     overview: [
       "NetPortal B2B is an enterprise operations dispatch platform built for corporate clients to monitor troubleshooting tickets, verify SLA commitments, and receive automated progress reports.",
       "The system replaces manual spreadsheet logging with a unified role-governed platform connecting field engineers, dispatch coordinators, and corporate stakeholders."
@@ -346,19 +295,6 @@ export const projectsData: ProjectDetailData[] = [
       label: "THROUGHPUT",
       value: "12K+ req/s",
       sub: "Sub-5ms Latency",
-    },
-    executiveBrief: {
-      businessProblem:
-        "Legacy synchronous API endpoints choked under sudden peak traffic spikes, causing HTTP 504 timeouts, dropped telemetry payloads, and unrecoverable database connection pool exhaustion.",
-      architecturalSolution:
-        "Implemented a decoupled asynchronous queue ingestion broker using memory-cached Redis clusters, transactional outbox patterns, and idempotent consumer workers with self-healing dead-letter queue retries.",
-      measurableOutcome:
-        "Maintained over 12,000 requests/second sustained throughput with sub-5ms queue ingestion latency and zero packet loss during peak load spikes, completely eliminating database connection pool exhaustion.",
-      keyMetrics: [
-        { label: "SUSTAINED THROUGHPUT", value: "12K+ req/s", description: "Handled traffic spikes with zero downtime" },
-        { label: "INGESTION LATENCY", value: "< 5ms", description: "Sub-millisecond memory-backed queue buffering" },
-        { label: "PACKET RETENTION", value: "100%", description: "Idempotent transactional outbox with DLQ safety" }
-      ]
     },
     overview: [
       "Aegis Core is a high-performance event broker and queue orchestration system engineered for distributed applications handling high-concurrency event ingestion.",
