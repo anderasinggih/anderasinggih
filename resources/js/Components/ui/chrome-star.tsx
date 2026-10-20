@@ -309,25 +309,15 @@ export function ChromeStar({
       const elapsedTime = clock.getElapsedTime();
 
       if (loadingMode) {
-        const targetSpeed = isExitingRef.current ? 0.005 : 0.088;
-        currentLoadingSpeed += (targetSpeed - currentLoadingSpeed) * 0.07;
+        const targetSpeed = isExitingRef.current ? 0.015 : 0.19;
+        currentLoadingSpeed += (targetSpeed - currentLoadingSpeed) * 0.1;
 
-        const pulseInterpolation = 1.0 + 0.42 * Math.sin(elapsedTime * 4.6);
-        const spinDelta = currentLoadingSpeed * pulseInterpolation;
-
-        rotationY += spinDelta;
-        rotationX += spinDelta * 0.22;
-
-        glintLight.position.set(
-          Math.cos(elapsedTime * 3.5) * 5,
-          Math.sin(elapsedTime * 3.5) * 3 + 2,
-          5
-        );
+        rotationY += currentLoadingSpeed;
 
         mesh.rotation.y = rotationY;
-        mesh.rotation.x = rotationX;
-        mesh.rotation.z = Math.sin(elapsedTime * 3.0) * 0.12;
-        mesh.position.y = Math.sin(elapsedTime * 2.5) * 0.07;
+        mesh.rotation.x = 0;
+        mesh.rotation.z = 0;
+        mesh.position.y = 0;
 
         composer.render();
         return;
