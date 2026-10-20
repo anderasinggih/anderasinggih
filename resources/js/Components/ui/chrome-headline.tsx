@@ -3,18 +3,16 @@ import { ScrambleText } from "./scramble-text";
 
 export function ChromeHeadline() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
+  const [cursor, setCursor] = useState({ x: -500, y: -500 });
   const [isHovered, setIsHovered] = useState(false);
-  const [angle, setAngle] = useState(175);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const normX = x / rect.width;
-    setCoords({ x, y });
-    setAngle(155 + normX * 40);
+    setCursor({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
     setIsHovered(true);
   };
 
@@ -24,7 +22,6 @@ export function ChromeHeadline() {
 
   const handleMouseLeave = () => {
     setIsHovered(false);
-    setAngle(175);
   };
 
   return (
@@ -37,17 +34,15 @@ export function ChromeHeadline() {
     >
       <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight">
         <span
-          className="inline transition-all duration-150"
+          className="inline transition-all duration-300"
           style={{
-            backgroundImage: isHovered
-              ? `linear-gradient(${angle}deg, #ffffff 0%, #f1f5f9 22%, #94a3b8 44%, #1a222d 50%, #64748b 56%, #cbd5e1 76%, #ffffff 100%)`
-              : "linear-gradient(180deg, #ffffff 0%, #f1f5f9 26%, #94a3b8 46%, #334155 50%, #64748b 54%, #e2e8f0 76%, #ffffff 100%)",
+            backgroundImage: "linear-gradient(135deg, #ffffff 0%, #f1f5f9 18%, #cbd5e1 32%, #64748b 48%, #cbd5e1 62%, #f8fafc 82%, #ffffff 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
           }}
         >
           Building <ScrambleText text="robust web applications" revealDuration={1200} trigger="both" />{" "}
-          <span className="font-script text-3xl sm:text-5xl lg:text-6xl lowercase">&</span>{" "}
+          <span className="font-script text-3xl sm:text-5xl lg:text-6xl lowercase text-white/90">&</span>{" "}
           maintainable systems.
         </span>
       </h1>
@@ -55,17 +50,30 @@ export function ChromeHeadline() {
       <div
         className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 transition-opacity duration-150"
         style={{
-          left: `${coords.x}px`,
-          top: `${coords.y}px`,
+          left: `${cursor.x}px`,
+          top: `${cursor.y}px`,
           opacity: isHovered ? 1 : 0,
+          width: "280px",
+          height: "280px",
+          background: "radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.6) 28%, rgba(200,225,255,0.2) 50%, transparent 70%)",
+          mixBlendMode: "color-dodge",
+          filter: "blur(2px)",
         }}
-      >
-        <div className="relative w-8 h-8 flex items-center justify-center">
-          <div className="absolute w-12 h-[1.5px] bg-white blur-[0.5px] rotate-45 shadow-[0_0_8px_#ffffff]" />
-          <div className="absolute w-12 h-[1.5px] bg-white blur-[0.5px] -rotate-45 shadow-[0_0_8px_#ffffff]" />
-          <div className="absolute w-3.5 h-3.5 bg-white rounded-full blur-[1px] shadow-[0_0_12px_#ffffff]" />
-        </div>
-      </div>
+      />
+
+      <div
+        className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 transition-opacity duration-150"
+        style={{
+          left: `${cursor.x}px`,
+          top: `${cursor.y}px`,
+          opacity: isHovered ? 1 : 0,
+          width: "160px",
+          height: "160px",
+          background: "radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.5) 20%, transparent 60%)",
+          mixBlendMode: "screen",
+          filter: "blur(1px)",
+        }}
+      />
     </div>
   );
 }
