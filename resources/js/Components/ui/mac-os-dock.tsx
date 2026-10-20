@@ -203,7 +203,7 @@ export function MacOsDock({
         setHovered(null);
       }}
       className={cn(
-        "relative flex items-end gap-2.5 rounded-[22px] border border-white/[0.08] bg-[#111218]/85 p-2.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.65)]",
+        "relative flex items-end gap-2.5 rounded-[22px] border border-white/[0.08] bg-[#0c0c0c]/90 p-2.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.85)]",
         className
       )}
     >

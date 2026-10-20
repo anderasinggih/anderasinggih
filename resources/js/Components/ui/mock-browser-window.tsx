@@ -36,11 +36,11 @@ export function MockBrowserWindow({
   return (
     <div
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0c0d12] shadow-[0_16px_50px_rgba(0,0,0,0.6)] transition-all duration-300 hover:border-white/[0.16]",
+        "group relative flex flex-col overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#080808] shadow-[0_16px_50px_rgba(0,0,0,0.8)] transition-all duration-300 hover:border-white/[0.16]",
         className
       )}
     >
-      <div className="flex h-11 items-center justify-between border-b border-white/[0.06] bg-[#12131b] px-4">
+      <div className="flex h-11 items-center justify-between border-b border-white/[0.06] bg-[#0e0e0e] px-4">
         <div className="flex items-center gap-2">
           <span className="size-2.5 rounded-full bg-white/20 transition-colors group-hover:bg-[#ff5f56]" />
           <span className="size-2.5 rounded-full bg-white/20 transition-colors group-hover:bg-[#ffbd2e]" />
@@ -82,12 +82,12 @@ export function MockBrowserWindow({
         </div>
       </div>
 
-      <div className="relative min-h-[260px] overflow-hidden bg-[#090a0f]">
+      <div className="relative min-h-[260px] overflow-hidden bg-[#040404]">
         {children}
       </div>
 
       {(title || tags.length > 0) && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] bg-[#101118] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] bg-[#0a0a0a] px-5 py-3.5">
           <div>
             {title && (
               <h3 className="font-sans text-sm font-semibold text-white/90">

@@ -48,10 +48,9 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
           </div>
 
           {project.stats && (
-            <div className="w-full md:w-72 shrink-0 rounded-xl border border-white/[0.08] bg-[#12131b]/90 p-4 shadow-xl backdrop-blur-sm">
-              <div className="flex items-center justify-between text-[11px] font-sans text-white/50 pb-2 border-b border-white/[0.06]">
-                <span>{project.stats.label}</span>
-                <span className="text-emerald-400 font-medium">VERIFIED</span>
+            <div className="w-full md:w-72 shrink-0 rounded-xl border border-white/[0.08] bg-[#0c0c0c] p-4 shadow-xl">
+              <div className="text-[11px] font-sans text-white/50 pb-2 border-b border-white/[0.06]">
+                {project.stats.label}
               </div>
               <div className="mt-3 flex items-baseline justify-between">
                 <span className="font-sans text-2xl font-semibold tracking-tight text-white tabular-nums">

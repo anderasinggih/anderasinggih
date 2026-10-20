@@ -25,7 +25,7 @@ export function KpiStrip({ metrics, className }: KpiStripProps) {
       {metrics.map((m, idx) => (
         <div
           key={idx}
-          className="flex flex-col justify-between bg-[#0c0d13] p-5 sm:p-6 transition-colors duration-200 hover:bg-[#111219]"
+          className="flex flex-col justify-between bg-[#080808] p-5 sm:p-6 transition-colors duration-200 hover:bg-[#101010]"
         >
           <div>
             <div className="font-sans text-[10.5px] uppercase tracking-wider text-white/40">

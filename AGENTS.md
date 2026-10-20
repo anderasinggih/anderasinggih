@@ -14,5 +14,6 @@
 ## 3. UI & Layout Principles
 - Paragraf deskripsi dan narasi menggunakan `text-justify`.
 - Navbar atas bersifat transparan tanpa background (murni teks navigasi).
-- Latar belakang menggunakan efek ambient beams halus (`BeamsBackground`).
+- Latar belakang menggunakan warna hitam full murni (`#000000`), elegan, tanpa beam background.
+- Dilarang menggunakan badge/tag berlebihan ala AI slop dan dilarang menggunakan kata-kata lebay / pretensius. Bahasa harus grounded, profesional, dan autentik.
 - Navigasi antar halaman menggunakan routing multi-page Inertia.js.

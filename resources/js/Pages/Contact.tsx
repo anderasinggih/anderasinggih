@@ -2,7 +2,6 @@ import { Head } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { useState } from 'react';
 import { Mail, Copy, Check, ArrowUpRight } from 'lucide-react';
-import { BeamsBackground } from '@/Components/ui/beams-background';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
 import { MacOsDock, DockApp, DockTile } from '@/Components/ui/mac-os-dock';
 
@@ -40,7 +39,7 @@ export default function Contact({ auth }: PageProps) {
       href: "/contact",
       icon: (
         <DockTile>
-          <Mail className="h-5 w-5 text-amber-400" />
+          <Mail className="h-5 w-5 text-white/80" />
         </DockTile>
       ),
     },
@@ -49,60 +48,58 @@ export default function Contact({ auth }: PageProps) {
   return (
     <>
       <Head title="Contact — Anderas Singgih" />
-      <BeamsBackground intensity="subtle">
-        <div className="min-h-screen text-[#f4f4f7] font-sans pb-36">
-          <MinimalNavbar />
+      <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-36">
+        <MinimalNavbar />
 
-          <main className="mx-auto max-w-5xl px-6 pt-12 pb-16">
-            <div className="max-w-2xl mx-auto text-center pt-8">
-              <span className="font-sans text-xs uppercase tracking-widest text-emerald-400">
-                [ DISPATCH // INQUIRIES ]
-              </span>
-              <h1 className="mt-3 font-sans text-3xl sm:text-5xl font-normal tracking-tight text-white">
-                Get in <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">touch</span> with anderas
-              </h1>
-              <p className="mt-4 text-sm text-white/60 font-light leading-relaxed text-justify">
-                Whether you have an upcoming project, architecture questions, or would like to explore collaborations, my inbox is open.
-              </p>
+        <main className="mx-auto max-w-5xl px-6 pt-16 pb-16">
+          <div className="max-w-2xl mx-auto text-center pt-8">
+            <p className="font-sans text-xs uppercase tracking-widest text-white/40">
+              Contact
+            </p>
+            <h1 className="mt-3 font-sans text-3xl sm:text-5xl font-normal tracking-tight text-white">
+              Get in <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">touch</span> with anderas
+            </h1>
+            <p className="mt-4 text-sm text-white/60 font-light leading-relaxed text-justify">
+              Whether you have an upcoming project, architecture questions, or would like to explore collaborations, my inbox is open.
+            </p>
 
-              <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white px-8 font-sans text-xs font-semibold uppercase tracking-wider text-black shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="h-4 w-4 text-emerald-600" />
-                      <span>Email Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4 text-black/70" />
-                      <span>anderasinggih@gmail.com</span>
-                    </>
-                  )}
-                </button>
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white px-8 font-sans text-xs font-semibold uppercase tracking-wider text-black shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="h-4 w-4 text-emerald-600" />
+                    <span>Email Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4 text-black/70" />
+                    <span>anderasinggih@gmail.com</span>
+                  </>
+                )}
+              </button>
 
-                <a
-                  href="https://github.com/anderasinggih"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
-                >
-                  <GithubIcon className="h-4 w-4" />
-                  <span>GitHub Profile</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-white/50" />
-                </a>
-              </div>
+              <a
+                href="https://github.com/anderasinggih"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+              >
+                <GithubIcon className="h-4 w-4" />
+                <span>GitHub Profile</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-white/50" />
+              </a>
             </div>
-          </main>
-
-          <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
-            <MacOsDock items={dockItems} activeIds={["contact"]} />
           </div>
+        </main>
+
+        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
+          <MacOsDock items={dockItems} activeIds={["contact"]} />
         </div>
-      </BeamsBackground>
+      </div>
     </>
   );
 }

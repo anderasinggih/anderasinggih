@@ -33,7 +33,7 @@ export function MinimalNavbar({ className }: MinimalNavbarProps) {
             anderas
           </span>
           <span className="hidden sm:inline-block font-sans text-[10px] text-white/35 tracking-widest uppercase ml-1">
-            [ 2026 ]
+            2026
           </span>
         </Link>
 

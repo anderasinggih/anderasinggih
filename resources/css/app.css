@@ -4,21 +4,21 @@
 
 @layer base {
   :root {
-    --background: #08090d;
+    --background: #000000;
     --foreground: #f4f4f7;
-    --card: #101117;
+    --card: #0a0a0a;
     --card-foreground: #f4f4f7;
     --chart-up: #10b981;
     --chart-down: #ef4444;
-    --card-shadow: rgba(0, 0, 0, 0.55);
-    --tip-fill: rgba(17, 18, 25, 0.96);
-    --field-fill: rgba(255, 255, 255, 0.05);
-    --control-fill: rgba(255, 255, 255, 0.08);
-    --control-fill-hover: rgba(255, 255, 255, 0.14);
+    --card-shadow: rgba(0, 0, 0, 0.7);
+    --tip-fill: rgba(10, 10, 10, 0.98);
+    --field-fill: rgba(255, 255, 255, 0.04);
+    --control-fill: rgba(255, 255, 255, 0.06);
+    --control-fill-hover: rgba(255, 255, 255, 0.12);
   }
 
   body {
-    background-color: #08090d;
+    background-color: #000000;
     color: #f4f4f7;
     font-family: Arial;
     letter-spacing: -0.01em;
@@ -29,7 +29,7 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #08090d;
+    background: #000000;
   }
   ::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.12);

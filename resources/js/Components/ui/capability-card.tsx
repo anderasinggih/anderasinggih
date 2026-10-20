@@ -17,7 +17,7 @@ export function CapabilityCard({ data, className }: CapabilityCardProps) {
   return (
     <div
       className={cn(
-        "flex flex-col justify-between rounded-[20px] border border-white/[0.08] bg-[#0c0d13]/90 p-6 sm:p-7 shadow-xl backdrop-blur-sm transition-all duration-300 hover:border-white/[0.16] hover:bg-[#101118]",
+        "flex flex-col justify-between rounded-[20px] border border-white/[0.08] bg-[#080808] p-6 sm:p-7 shadow-xl transition-all duration-300 hover:border-white/[0.16] hover:bg-[#0e0e0e]",
         className
       )}
     >
