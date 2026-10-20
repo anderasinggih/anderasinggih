@@ -6,9 +6,17 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 
 interface ChromeStarProps {
   className?: string;
+  enableScrollParallax?: boolean;
+  autoRotateSpeed?: number;
+  interactive?: boolean;
 }
 
-export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] aspect-square' }: ChromeStarProps) {
+export function ChromeStar({
+  className = 'w-full max-w-[540px] lg:max-w-[580px] aspect-square',
+  enableScrollParallax = true,
+  autoRotateSpeed = 0.0025,
+  interactive = true,
+}: ChromeStarProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -220,9 +228,13 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
     const onScroll = () => {
       targetScrollY = window.scrollY;
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+
+    if (enableScrollParallax) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
 
     const onPointerDown = (e: PointerEvent) => {
+      if (!interactive) return;
       isPointerDown = true;
       previousPointerX = e.clientX;
       previousPointerY = e.clientY;
@@ -234,6 +246,7 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (!interactive) return;
       const rect = container.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
@@ -262,16 +275,19 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
     };
 
     const onPointerUp = (e: PointerEvent) => {
+      if (!interactive) return;
       isPointerDown = false;
       try {
         container.releasePointerCapture(e.pointerId);
       } catch {}
     };
 
-    container.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointercancel', onPointerUp);
+    if (interactive) {
+      container.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+    }
 
     const clock = new THREE.Clock();
     let animationFrameId: number;
@@ -281,20 +297,25 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
 
       const elapsedTime = clock.getElapsedTime();
 
-      const scrollDelta = targetScrollY - smoothScrollY;
-      smoothScrollY += scrollDelta * 0.06;
+      let inertiaTiltX = 0;
+      let inertiaTiltZ = 0;
 
-      const lagDiff = targetScrollY - smoothScrollY;
-      const lagY = lagDiff * 0.32;
-      const parallaxY = smoothScrollY * 0.1;
-      const totalOffsetY = THREE.MathUtils.clamp(parallaxY + lagY, -140, 240);
+      if (enableScrollParallax) {
+        const scrollDelta = targetScrollY - smoothScrollY;
+        smoothScrollY += scrollDelta * 0.06;
 
-      if (wrapperRef.current) {
-        wrapperRef.current.style.transform = `translate3d(0px, ${totalOffsetY}px, 0px)`;
+        const lagDiff = targetScrollY - smoothScrollY;
+        const lagY = lagDiff * 0.32;
+        const parallaxY = smoothScrollY * 0.1;
+        const totalOffsetY = THREE.MathUtils.clamp(parallaxY + lagY, -140, 240);
+
+        if (wrapperRef.current) {
+          wrapperRef.current.style.transform = `translate3d(0px, ${totalOffsetY}px, 0px)`;
+        }
+
+        inertiaTiltX = THREE.MathUtils.clamp(lagDiff * 0.0016, -0.32, 0.32);
+        inertiaTiltZ = THREE.MathUtils.clamp(-lagDiff * 0.0007, -0.14, 0.14);
       }
-
-      const inertiaTiltX = THREE.MathUtils.clamp(lagDiff * 0.0016, -0.32, 0.32);
-      const inertiaTiltZ = THREE.MathUtils.clamp(-lagDiff * 0.0007, -0.14, 0.14);
 
       if (!isPointerDown) {
         rotationY += velocityX;
@@ -304,7 +325,7 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
         velocityY *= 0.94;
 
         if (Math.abs(velocityX) < 0.0004 && Math.abs(velocityY) < 0.0004) {
-          rotationY += 0.0025;
+          rotationY += autoRotateSpeed;
         }
       }
 
@@ -336,11 +357,15 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
     resizeObserver.observe(container);
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      container.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
+      if (enableScrollParallax) {
+        window.removeEventListener('scroll', onScroll);
+      }
+      if (interactive) {
+        container.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
+      }
       cancelAnimationFrame(animationFrameId);
       resizeObserver.disconnect();
 
@@ -355,14 +380,16 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
       renderer.dispose();
       composer.dispose();
     };
-  }, []);
+  }, [enableScrollParallax, autoRotateSpeed, interactive]);
 
   return (
     <div className={`relative flex items-center justify-center select-none ${className}`}>
       <div ref={wrapperRef} className="h-full w-full will-change-transform">
         <div
           ref={containerRef}
-          className="h-full w-full cursor-grab active:cursor-grabbing touch-none [mask-image:radial-gradient(circle_at_center,black_50%,transparent_88%)]"
+          className={`h-full w-full touch-none [mask-image:radial-gradient(circle_at_center,black_50%,transparent_88%)] ${
+            interactive ? 'cursor-grab active:cursor-grabbing' : 'cursor-default pointer-events-none'
+          }`}
         />
       </div>
     </div>
