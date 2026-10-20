@@ -2,6 +2,8 @@ import React from "react";
 import { Link, usePage } from "@inertiajs/react";
 import { cn } from "@/lib/utils";
 
+import { ScrambleText } from "./scramble-text";
+
 interface NavItem {
   label: string;
   href: string;
@@ -27,7 +29,7 @@ export function MinimalNavbar({ className }: MinimalNavbarProps) {
       <div className="mx-auto flex max-w-5xl items-center justify-between">
         <Link href="/" className="group flex items-baseline gap-2 outline-none">
           <span className="font-sans text-sm font-bold tracking-tight text-white group-hover:text-white/80 transition-colors">
-            AS
+            <ScrambleText text="AS" revealDuration={700} trigger="hover" />
           </span>
           <span className="font-script text-2xl text-white/85 tracking-normal lowercase group-hover:text-white transition-colors">
             anderas

@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
+import { ScrambleText } from '@/Components/ui/scramble-text';
 
 export default function About({ auth }: PageProps) {
   return (
@@ -12,10 +13,10 @@ export default function About({ auth }: PageProps) {
         <main className="mx-auto max-w-5xl px-6 pt-16 pb-16">
           <div className="max-w-3xl">
             <p className="font-sans text-xs uppercase tracking-widest text-white/40 mb-2">
-              Profile
+              <ScrambleText text="Profile" revealDuration={800} trigger="mount" />
             </p>
             <h1 className="font-sans text-3xl sm:text-5xl font-normal tracking-tight text-white">
-              About <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">anderas</span> singgih
+              About <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">anderas</span> <ScrambleText text="singgih" revealDuration={1000} trigger="both" />
             </h1>
             
             <div className="mt-8 space-y-6 text-sm sm:text-base text-white/65 font-light leading-relaxed text-justify">

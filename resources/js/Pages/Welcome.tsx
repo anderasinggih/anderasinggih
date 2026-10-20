@@ -15,6 +15,7 @@ import { MouseTrailCta } from '@/Components/ui/mouse-trail-cta';
 import { KpiStrip, KpiMetric } from '@/Components/ui/kpi-strip';
 import { ProjectCard } from '@/Components/ui/project-card';
 import { CapabilityCard, CapabilityData } from '@/Components/ui/capability-card';
+import { ScrambleText } from '@/Components/ui/scramble-text';
 import { projectsData } from '@/data/projectsData';
 
 function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
@@ -99,15 +100,15 @@ export default function Welcome({ auth }: PageProps) {
         <section id="hero" className="mx-auto max-w-5xl px-6 pt-16 pb-12">
           <div className="max-w-3xl">
             <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
-              Fullstack Software Engineer
+              <ScrambleText text="Fullstack Software Engineer" revealDuration={1200} trigger="mount" />
             </p>
 
             <h1 className="font-sans text-4xl sm:text-6xl font-normal leading-[1.1] tracking-tight text-white">
-              Building robust web applications <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">&</span> maintainable systems.
+              Building <ScrambleText text="robust web applications" revealDuration={1300} trigger="both" /> <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">&</span> maintainable systems.
             </h1>
 
             <p className="mt-6 font-sans text-sm sm:text-base leading-relaxed text-white/60 max-w-2xl font-light text-justify">
-              Hi, I'm <strong className="font-normal text-white">Anderas Singgih</strong>. I build scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance, maintainability, and code quality.
+              Hi, I'm <strong className="font-normal text-white"><ScrambleText text="Anderas Singgih" revealDuration={1000} trigger="hover" /></strong>. I build scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance, maintainability, and code quality.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">

@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
 import { ProjectCard } from '@/Components/ui/project-card';
+import { ScrambleText } from '@/Components/ui/scramble-text';
 import { projectsData } from '@/data/projectsData';
 
 export default function Projects({ auth }: PageProps) {
@@ -14,10 +15,10 @@ export default function Projects({ auth }: PageProps) {
         <main className="mx-auto max-w-5xl px-6 pt-16 pb-16">
           <div className="mb-12">
             <p className="font-sans text-xs uppercase tracking-widest text-white/40 mb-2">
-              Archive
+              <ScrambleText text="Archive" revealDuration={800} trigger="mount" />
             </p>
             <h1 className="font-sans text-3xl sm:text-5xl font-normal tracking-tight text-white">
-              Selected <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">projects</span> & case studies
+              <ScrambleText text="Selected" revealDuration={1000} trigger="mount" /> <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">projects</span> & case studies
             </h1>
             <p className="mt-4 text-sm text-white/60 font-light max-w-2xl leading-relaxed text-justify">
               A comprehensive index of production web applications, open-source interfaces, and enterprise backend integrations built with Laravel, React, and TypeScript.

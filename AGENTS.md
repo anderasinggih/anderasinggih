@@ -18,3 +18,4 @@
 - Latar belakang menggunakan warna hitam full murni (`#000000`), elegan, tanpa beam background.
 - Dilarang menggunakan badge/tag berlebihan ala AI slop dan dilarang menggunakan kata-kata lebay / pretensius. Bahasa harus grounded, profesional, dan autentik.
 - Navigasi antar halaman menggunakan routing multi-page Inertia.js, dengan halaman detail studi kasus untuk setiap item proyek di `/projects/{slug}`.
+- Efek animasi teks menggunakan ScrambleText cipher decode (huruf acak decoding ala Black Panther) untuk judul dan keyword terpilih secara presisi dan elegan.

@@ -3,6 +3,7 @@ import { PageProps } from '@/types';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
 import { MockBrowserWindow } from '@/Components/ui/mock-browser-window';
+import { ScrambleText } from '@/Components/ui/scramble-text';
 import { projectsData } from '@/data/projectsData';
 
 interface ProjectDetailProps extends PageProps {
@@ -34,7 +35,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
 
           <div className="mb-10 max-w-3xl">
             <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 font-sans text-[11px] uppercase tracking-wider text-white/60 mb-4">
-              {project.category}
+              <ScrambleText text={project.category} revealDuration={900} trigger="mount" />
             </span>
 
             <h1 className="font-sans text-3xl sm:text-5xl font-normal leading-tight tracking-tight text-white">
