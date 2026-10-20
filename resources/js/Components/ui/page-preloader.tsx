@@ -47,13 +47,17 @@ export function PagePreloader() {
     <aside
       aria-label="Loading"
       aria-hidden={isExiting}
-      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-transparent pointer-events-none select-none transition-all duration-700 ease-out ${
-        isExiting ? 'opacity-0 scale-90' : 'opacity-100 scale-100'
+      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-[3px] select-none transition-all duration-700 ease-out ${
+        isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
       }`}
     >
-      <div className="relative flex items-center justify-center">
+      <div
+        className={`relative flex items-center justify-center transition-transform duration-700 ease-out ${
+          isExiting ? 'scale-90' : 'scale-100'
+        }`}
+      >
         <ChromeStar
-          className="w-[160px] h-[160px] sm:w-[190px] sm:h-[190px]"
+          className="w-[160px] h-[160px] sm:w-[200px] sm:h-[200px]"
           enableScrollParallax={false}
           autoRotateSpeed={0.008}
           interactive={false}
