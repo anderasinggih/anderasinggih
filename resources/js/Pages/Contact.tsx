@@ -1,9 +1,8 @@
 import { Head } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { useState } from 'react';
-import { Mail, Copy, Check, ArrowUpRight } from 'lucide-react';
+import { Copy, Check, ArrowUpRight } from 'lucide-react';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
-import { MacOsDock, DockApp, DockTile } from '@/Components/ui/mac-os-dock';
 
 function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -22,33 +21,10 @@ export default function Contact({ auth }: PageProps) {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const dockItems: DockApp[] = [
-    {
-      id: "home",
-      label: "Home",
-      href: "/",
-      icon: (
-        <DockTile>
-          <span className="font-sans text-xs font-bold text-white">AS</span>
-        </DockTile>
-      ),
-    },
-    {
-      id: "contact",
-      label: "Contact",
-      href: "/contact",
-      icon: (
-        <DockTile>
-          <Mail className="h-5 w-5 text-white/80" />
-        </DockTile>
-      ),
-    },
-  ];
-
   return (
     <>
       <Head title="Contact — Anderas Singgih" />
-      <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-36">
+      <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-20">
         <MinimalNavbar />
 
         <main className="mx-auto max-w-5xl px-6 pt-16 pb-16">
@@ -95,10 +71,6 @@ export default function Contact({ auth }: PageProps) {
             </div>
           </div>
         </main>
-
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
-          <MacOsDock items={dockItems} activeIds={["contact"]} />
-        </div>
       </div>
     </>
   );

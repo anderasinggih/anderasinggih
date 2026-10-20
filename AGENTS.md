@@ -13,7 +13,8 @@
 
 ## 3. UI & Layout Principles
 - Paragraf deskripsi dan narasi menggunakan `text-justify`.
-- Navbar atas bersifat transparan tanpa background (murni teks navigasi).
+- Navbar atas bersifat transparan tanpa background (murni teks navigasi, tanpa indikator status seperti AVAILABLE).
+- Tanpa navbar melayang / dock bawah (layout bersih dan rapi).
 - Latar belakang menggunakan warna hitam full murni (`#000000`), elegan, tanpa beam background.
 - Dilarang menggunakan badge/tag berlebihan ala AI slop dan dilarang menggunakan kata-kata lebay / pretensius. Bahasa harus grounded, profesional, dan autentik.
-- Navigasi antar halaman menggunakan routing multi-page Inertia.js.
+- Navigasi antar halaman menggunakan routing multi-page Inertia.js, dengan halaman detail studi kasus untuk setiap item proyek di `/projects/{slug}`.

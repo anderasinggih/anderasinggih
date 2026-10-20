@@ -1,12 +1,8 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { useState } from 'react';
 import { 
   ArrowUpRight, 
-  Terminal, 
-  Layers, 
-  Cpu, 
-  Mail, 
   Code2, 
   Server, 
   Workflow, 
@@ -15,11 +11,11 @@ import {
 } from 'lucide-react';
 
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
-import { MacOsDock, DockApp, DockTile } from '@/Components/ui/mac-os-dock';
 import { MouseTrailCta } from '@/Components/ui/mouse-trail-cta';
 import { KpiStrip, KpiMetric } from '@/Components/ui/kpi-strip';
-import { ProjectCard, ProjectData } from '@/Components/ui/project-card';
+import { ProjectCard } from '@/Components/ui/project-card';
 import { CapabilityCard, CapabilityData } from '@/Components/ui/capability-card';
+import { projectsData } from '@/data/projectsData';
 
 function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -69,85 +65,6 @@ export default function Welcome({ auth }: PageProps) {
     },
   ];
 
-  const projects: ProjectData[] = [
-    {
-      id: "omnipulse",
-      category: "TELEMETRY & MONITORING",
-      title: "OmniPulse — Cloud Infrastructure Telemetry",
-      description:
-        "Incident management and real-time network telemetry system. Provides proactive fault detection, SLA tracking, and ticket escalation workflows for distributed operations.",
-      url: "https://omni-analytics.internal",
-      tags: ["Laravel 13", "React", "Inertia.js", "Tailwind CSS", "MySQL"],
-      liveUrl: "#",
-      stats: {
-        label: "ARCHITECTURE",
-        value: "Modular",
-        sub: "REST API",
-      },
-      metricsSnippet: (
-        <div className="mt-3 flex items-end gap-1 h-7">
-          {[45, 60, 52, 80, 72, 88, 78, 92, 100, 90, 85, 96].map((val, i) => (
-            <div
-              key={i}
-              className="flex-1 rounded-t-sm bg-white/20 hover:bg-white/40 transition-colors"
-              style={{ height: `${val}%` }}
-            />
-          ))}
-        </div>
-      ),
-    },
-    {
-      id: "vaultui",
-      category: "DESIGN SYSTEM",
-      title: "VaultUI Studio — Precision Component Suite",
-      description:
-        "A collection of studio-grade interactive controls, canvas animations, and responsive layouts designed for web applications and developer tools.",
-      url: "https://vault-components.anderas.id",
-      tags: ["React 18", "TypeScript", "Tailwind CSS"],
-      liveUrl: "#",
-      stats: {
-        label: "COMPONENTS",
-        value: "20+ Sets",
-        sub: "Reusable",
-      },
-      metricsSnippet: (
-        <div className="mt-3 flex items-center gap-1.5 font-sans text-[10px]">
-          <span className="flex-1 rounded bg-white/[0.06] py-1 text-center text-white/70">
-            Dock
-          </span>
-          <span className="flex-1 rounded bg-white/[0.08] py-1 text-center text-white/90">
-            Navigation
-          </span>
-          <span className="flex-1 rounded bg-white/[0.06] py-1 text-center text-white/70">
-            Browser
-          </span>
-        </div>
-      ),
-    },
-    {
-      id: "netportal",
-      category: "ENTERPRISE PORTAL",
-      title: "NetPortal B2B — Corporate Dispatch & SLA",
-      description:
-        "Operations portal with automated SLA calculations, WhatsApp notification hooks, role-based security, and periodic report generation.",
-      url: "https://portal-b2b.client.co.id",
-      tags: ["PHP 8.5", "Laravel Breeze", "MySQL", "REST API"],
-      liveUrl: "#",
-      stats: {
-        label: "INTEGRATION",
-        value: "Full Stack",
-        sub: "Laravel & MySQL",
-      },
-      metricsSnippet: (
-        <div className="mt-3">
-          <div className="h-1.5 w-full bg-white/[0.08] rounded-full overflow-hidden">
-            <div className="h-full bg-white/60 rounded-full w-full" />
-          </div>
-        </div>
-      ),
-    },
-  ];
-
   const capabilities: CapabilityData[] = [
     {
       title: "Backend & Systems",
@@ -172,65 +89,11 @@ export default function Welcome({ auth }: PageProps) {
     },
   ];
 
-  const dockItems: DockApp[] = [
-    {
-      id: "hero",
-      label: "Overview",
-      href: "/",
-      icon: (
-        <DockTile>
-          <Terminal className="h-5 w-5 text-white/90" />
-        </DockTile>
-      ),
-    },
-    {
-      id: "projects",
-      label: "Projects",
-      href: "/projects",
-      icon: (
-        <DockTile>
-          <Layers className="h-5 w-5 text-white/80" />
-        </DockTile>
-      ),
-    },
-    {
-      id: "about",
-      label: "About",
-      href: "/about",
-      icon: (
-        <DockTile>
-          <Cpu className="h-5 w-5 text-white/80" />
-        </DockTile>
-      ),
-    },
-    {
-      id: "contact",
-      label: "Contact",
-      href: "/contact",
-      icon: (
-        <DockTile>
-          <Mail className="h-5 w-5 text-white/80" />
-        </DockTile>
-      ),
-    },
-    {
-      id: "github",
-      label: "GitHub",
-      href: "https://github.com/anderasinggih",
-      external: true,
-      icon: (
-        <DockTile>
-          <GithubIcon className="h-5 w-5 text-white/90" />
-        </DockTile>
-      ),
-    },
-  ];
-
   return (
     <>
       <Head title="Anderas Singgih — Fullstack Engineer" />
 
-      <div className="relative min-h-screen bg-black text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-36">
+      <div className="relative min-h-screen bg-black text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-20">
         <MinimalNavbar />
 
         <section id="hero" className="mx-auto max-w-5xl px-6 pt-16 pb-12">
@@ -252,13 +115,13 @@ export default function Welcome({ auth }: PageProps) {
                 label="Get in touch" 
                 href="/contact"
               />
-              <a
+              <Link
                 href="/projects"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white/80 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
               >
-                <span>View Projects</span>
+                <span>View Archive</span>
                 <span className="font-sans text-white/40">→</span>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -277,13 +140,16 @@ export default function Welcome({ auth }: PageProps) {
                 Selected <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">projects</span>
               </h2>
             </div>
-            <p className="font-sans text-xs text-white/45">
-              Production web applications and tools
-            </p>
+            <Link
+              href="/projects"
+              className="font-sans text-xs text-white/45 hover:text-white transition-colors"
+            >
+              All Projects & Archive →
+            </Link>
           </div>
 
           <div className="space-y-8">
-            {projects.map((project) => (
+            {projectsData.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
@@ -363,13 +229,6 @@ export default function Welcome({ auth }: PageProps) {
             </div>
           </div>
         </section>
-
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
-          <MacOsDock 
-            items={dockItems}
-            activeIds={["hero"]}
-          />
-        </div>
       </div>
     </>
   );

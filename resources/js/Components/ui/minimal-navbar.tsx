@@ -54,10 +54,6 @@ export function MinimalNavbar({ className }: MinimalNavbarProps) {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-2 font-sans text-[11px] text-white/45">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span>AVAILABLE</span>
-        </div>
       </div>
     </header>
   );

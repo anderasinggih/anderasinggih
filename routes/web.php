@@ -13,6 +13,12 @@ Route::get('/projects', function () {
     return Inertia::render('Projects');
 });
 
+Route::get('/projects/{slug}', function (string $slug) {
+    return Inertia::render('ProjectDetail', [
+        'slug' => $slug,
+    ]);
+});
+
 Route::get('/about', function () {
     return Inertia::render('About');
 });

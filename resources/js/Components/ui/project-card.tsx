@@ -1,4 +1,6 @@
 import React from "react";
+import { Link } from "@inertiajs/react";
+import { ArrowRight } from "lucide-react";
 import { MockBrowserWindow } from "./mock-browser-window";
 import { cn } from "@/lib/utils";
 
@@ -39,12 +41,27 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
             <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 font-sans text-[10px] uppercase tracking-wider text-white/60 mb-3">
               {project.category}
             </span>
-            <h3 className="font-sans text-xl sm:text-2xl font-normal tracking-tight text-white">
-              {project.title}
-            </h3>
+            <Link
+              href={`/projects/${project.id}`}
+              className="group block"
+            >
+              <h3 className="font-sans text-xl sm:text-2xl font-normal tracking-tight text-white transition-colors group-hover:text-white/80">
+                {project.title}
+              </h3>
+            </Link>
             <p className="mt-2.5 text-xs sm:text-sm text-white/60 leading-relaxed font-light text-justify">
               {project.description}
             </p>
+
+            <div className="mt-5">
+              <Link
+                href={`/projects/${project.id}`}
+                className="inline-flex items-center gap-1.5 font-sans text-xs text-white/70 transition-colors hover:text-white"
+              >
+                <span>View Case Study</span>
+                <ArrowRight className="h-3.5 w-3.5 text-white/40" />
+              </Link>
+            </div>
           </div>
 
           {project.stats && (
