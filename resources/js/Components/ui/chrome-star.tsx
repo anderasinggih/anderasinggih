@@ -34,7 +34,7 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
     renderer.setSize(width, height);
     renderer.setPixelRatio(pixelRatio);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.05;
 
     container.appendChild(renderer.domElement);
 
@@ -59,9 +59,9 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
 
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width * pixelRatio, height * pixelRatio),
-      0.58,
-      0.35,
-      0.84
+      0.26,
+      0.2,
+      0.92
     );
     composer.addPass(bloomPass);
 
@@ -334,7 +334,7 @@ export function ChromeStar({ className = 'w-full max-w-[540px] lg:max-w-[580px] 
 
   return (
     <div className={`relative flex items-center justify-center select-none ${className}`}>
-      <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing touch-none" />
+      <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing touch-none [mask-image:radial-gradient(circle_at_center,black_70%,transparent_100%)]" />
     </div>
   );
 }
