@@ -1,4 +1,3 @@
-import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
 
 export default {
@@ -9,14 +8,11 @@ export default {
         './resources/views/**/*.blade.php',
         './resources/js/**/*.tsx',
     ],
-
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Arial', 'Helvetica', ...defaultTheme.fontFamily.sans],
-                luxury: ['"Playfair Display"', 'Georgia', 'serif'],
-                script: ['"Pinyon Script"', 'cursive'],
-                mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+                sans: ['Arial'],
+                script: ['"Pinyon Script"'],
             },
             colors: {
                 background: 'var(--background)',
@@ -28,6 +24,5 @@ export default {
             },
         },
     },
-
     plugins: [forms],
 };

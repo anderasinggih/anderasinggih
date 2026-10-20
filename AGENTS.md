@@ -1,47 +1,18 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# Project Rules & Guidelines
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+## 1. Typography
+- Hanya menggunakan dua font: **Arial** dan **Pinyon Script**.
+- Dilarang menggunakan font lain (termasuk Playfair Display, Figtree, Inter, dsb).
+- Dilarang menggunakan fallback font apapun (definisikan murni `Arial` dan `'Pinyon Script'`).
 
-## Prerequisites
+## 2. Code Quality & Standards
+- Dilarang menyertakan komentar dalam kode (tidak boleh ada komentar baris `//`, komentar blok `/* */`, maupun komentar JSX `{/* */}`).
+- Kode harus benar-benar bersih, rapi, terstruktur, dan maintainable.
+- Tidak ada AI slop (tidak ada efek murahan, generic glow berlebihan, atau elemen template klise).
+- Estetika luxury modern, elegan, minimalis, dan presisi tinggi.
 
-Verify that PHP and Composer are available:
-
-```sh
-php -v
-composer -V
-```
-
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
-
-macOS:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
-```
-
-Windows PowerShell:
-
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
-
-Linux:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
-```
-
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+## 3. UI & Layout Principles
+- Paragraf deskripsi dan narasi menggunakan `text-justify`.
+- Navbar atas bersifat transparan tanpa background (murni teks navigasi).
+- Latar belakang menggunakan efek ambient beams halus (`BeamsBackground`).
+- Navigasi antar halaman menggunakan routing multi-page Inertia.js.

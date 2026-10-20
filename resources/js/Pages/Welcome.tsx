@@ -39,7 +39,6 @@ export default function Welcome({ auth }: PageProps) {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  // Standardized KPI Metrics
   const metrics: KpiMetric[] = [
     {
       tag: "FULLSTACK CORE",
@@ -71,7 +70,6 @@ export default function Welcome({ auth }: PageProps) {
     },
   ];
 
-  // Standardized Projects Showcase Data
   const projects: ProjectData[] = [
     {
       id: "omnipulse",
@@ -114,7 +112,7 @@ export default function Welcome({ auth }: PageProps) {
         sub: "Zero Jank",
       },
       metricsSnippet: (
-        <div className="mt-3 flex items-center gap-1.5 font-mono text-[10px]">
+        <div className="mt-3 flex items-center gap-1.5 font-sans text-[10px]">
           <span className="flex-1 rounded bg-white/[0.06] py-1 text-center text-white/70">
             Dock
           </span>
@@ -151,7 +149,6 @@ export default function Welcome({ auth }: PageProps) {
     },
   ];
 
-  // Standardized Capabilities Data
   const capabilities: CapabilityData[] = [
     {
       title: "Backend & Systems",
@@ -176,7 +173,6 @@ export default function Welcome({ auth }: PageProps) {
     },
   ];
 
-  // Dock items
   const dockItems: DockApp[] = [
     {
       id: "hero",
@@ -235,75 +231,61 @@ export default function Welcome({ auth }: PageProps) {
     <>
       <Head title="Anderas Singgih — Fullstack Engineer & Systems Developer" />
 
-      {/* Cinematic Beams Background Wrapper */}
       <BeamsBackground intensity="subtle">
-        
-        {/* Main View Container */}
         <div className="relative min-h-screen text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-36">
-          
-          {/* Minimal Navbar (Tanpa Background) */}
           <MinimalNavbar />
 
-          {/* Hero Section */}
           <section id="hero" className="relative z-10 mx-auto max-w-5xl px-6 pt-12 pb-12">
             <div className="max-w-3xl">
-              
-              {/* Archival metadata badge */}
-              <div className="mb-5 inline-flex items-center gap-2 rounded border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <div className="mb-5 inline-flex items-center gap-2 rounded border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 font-sans text-[11px] uppercase tracking-wider text-white/50">
                 <span>[ INDEX // 01 ]</span>
                 <span>·</span>
                 <span>FULLSTACK SYSTEMS & DIGITAL CRAFT</span>
               </div>
 
-              {/* Main Headline: Arial base + subtle Luxury Font accent + Pinyon Script */}
               <h1 className="font-sans text-4xl sm:text-6xl font-normal leading-[1.08] tracking-tight text-white">
-                Engineering <span className="font-luxury italic font-medium text-white/95">high-precision</span> software <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">&</span> digital craft.
+                Engineering <span className="font-medium text-white/95">high-precision</span> software <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">&</span> digital craft.
               </h1>
 
-              {/* Lead description */}
               <p className="mt-5 font-sans text-sm sm:text-base leading-relaxed text-white/60 max-w-2xl font-light text-justify">
                 Hi, I'm <strong className="font-normal text-white">Anderas Singgih</strong> <span className="font-script text-2xl text-white/80 ml-1">anderas</span>. I build scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance and craft.
               </p>
 
-              {/* Action Buttons */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <MouseTrailCta 
                   label="Let's build together" 
-                  href="#contact"
+                  href="/contact"
                 />
                 <a
-                  href="#projects"
+                  href="/projects"
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white/80 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
                 >
                   <span>View Archive</span>
-                  <span className="font-mono text-white/40">↓</span>
+                  <span className="font-sans text-white/40">→</span>
                 </a>
               </div>
             </div>
 
-            {/* Standardized KPI Strip */}
             <div className="mt-14">
               <KpiStrip metrics={metrics} />
             </div>
           </section>
 
-          {/* Selected Works Section */}
           <section id="projects" className="relative z-10 mx-auto max-w-5xl px-6 py-14">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-wider text-white/40 mb-1">
+                <div className="font-sans text-[11px] uppercase tracking-wider text-white/40 mb-1">
                   [ 02 // SELECTED WORKS ]
                 </div>
                 <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-white">
-                  Curated <span className="font-luxury italic font-medium">projects</span> & releases
+                  Curated <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">projects</span> & releases
                 </h2>
               </div>
-              <p className="font-mono text-xs text-white/45">
+              <p className="font-sans text-xs text-white/45">
                 ACTIVE CASE STUDIES & ARCHITECTURAL RELEASES
               </p>
             </div>
 
-            {/* Standardized Project Cards */}
             <div className="space-y-8">
               {projects.map((project) => (
                 <ProjectCard key={project.id} project={project} />
@@ -311,14 +293,13 @@ export default function Welcome({ auth }: PageProps) {
             </div>
           </section>
 
-          {/* Capabilities & Tech Stack Section */}
           <section id="stack" className="relative z-10 mx-auto max-w-5xl px-6 py-14 border-t border-white/[0.06]">
             <div className="mb-8">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-white/40 mb-1">
+              <div className="font-sans text-[11px] uppercase tracking-wider text-white/40 mb-1">
                 [ 03 // TECHNICAL CAPABILITIES ]
               </div>
               <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-white">
-                Core <span className="font-luxury italic font-medium">technologies</span> & disciplines
+                Core <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">technologies</span> & disciplines
               </h2>
             </div>
 
@@ -329,16 +310,15 @@ export default function Welcome({ auth }: PageProps) {
             </div>
           </section>
 
-          {/* Contact Section */}
           <section id="contact" className="relative z-10 mx-auto max-w-5xl px-6 py-16 border-t border-white/[0.06]">
             <div className="rounded-[24px] border border-white/[0.08] bg-gradient-to-b from-[#111219]/90 to-[#0a0b10]/95 p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-2xl backdrop-blur-md">
-              <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+              <span className="font-sans text-xs uppercase tracking-widest text-emerald-400">
                 [ 04 // GET IN TOUCH ]
               </span>
               <h2 className="mt-3 font-sans text-2xl sm:text-4xl font-normal tracking-tight text-white">
-                Ready to start a <span className="font-luxury italic font-medium">conversation?</span>
+                Ready to start a <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">conversation?</span>
               </h2>
-              <p className="mx-auto mt-3 max-w-md text-xs sm:text-sm text-white/60 font-light leading-relaxed">
+              <p className="mx-auto mt-3 max-w-md text-xs sm:text-sm text-white/60 font-light leading-relaxed text-justify">
                 Available for fullstack development, freelance contracts, or engineering collaborations. Feel free to reach out directly.
               </p>
 
@@ -374,8 +354,7 @@ export default function Welcome({ auth }: PageProps) {
               </div>
             </div>
 
-            {/* Footer metadata */}
-            <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-white/40 border-t border-white/[0.04] pt-6">
+            <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-[11px] text-white/40 border-t border-white/[0.04] pt-6">
               <div>
                 © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
               </div>
@@ -384,21 +363,17 @@ export default function Welcome({ auth }: PageProps) {
                 <span>·</span>
                 <span>REACT 18</span>
                 <span>·</span>
-                <span>BEAMS BACKGROUND</span>
-                <span>·</span>
-                <span>ARIAL TYPOGRAPHY</span>
+                <span>ARIAL & PINYON SCRIPT</span>
               </div>
             </div>
           </section>
 
-          {/* Floating macOS Dock at Bottom Center */}
           <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
             <MacOsDock 
               items={dockItems}
               activeIds={["hero"]}
             />
           </div>
-
         </div>
       </BeamsBackground>
     </>

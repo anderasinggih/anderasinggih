@@ -28,7 +28,7 @@ export function KpiStrip({ metrics, className }: KpiStripProps) {
           className="flex flex-col justify-between bg-[#0c0d13] p-5 sm:p-6 transition-colors duration-200 hover:bg-[#111219]"
         >
           <div>
-            <div className="font-mono text-[10.5px] uppercase tracking-wider text-white/40">
+            <div className="font-sans text-[10.5px] uppercase tracking-wider text-white/40">
               {m.tag}
             </div>
             <div className="mt-2.5 flex items-baseline gap-2">
@@ -38,7 +38,7 @@ export function KpiStrip({ metrics, className }: KpiStripProps) {
               {m.change && (
                 <span
                   className={cn(
-                    "font-mono text-[11px]",
+                    "font-sans text-[11px]",
                     m.isPositive ? "text-emerald-400" : "text-white/40"
                   )}
                 >

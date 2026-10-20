@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { PageProps } from '@/types';
-import { Terminal, Cpu } from 'lucide-react';
+import { Cpu } from 'lucide-react';
 import { BeamsBackground } from '@/Components/ui/beams-background';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
 import { MacOsDock, DockApp, DockTile } from '@/Components/ui/mac-os-dock';
@@ -13,7 +13,7 @@ export default function About({ auth }: PageProps) {
       href: "/",
       icon: (
         <DockTile>
-          <span className="font-mono text-xs font-bold text-white">AS</span>
+          <span className="font-sans text-xs font-bold text-white">AS</span>
         </DockTile>
       ),
     },
@@ -38,11 +38,11 @@ export default function About({ auth }: PageProps) {
 
           <main className="mx-auto max-w-5xl px-6 pt-12 pb-16">
             <div className="max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-white/40 mb-2">
+              <div className="font-sans text-[11px] uppercase tracking-wider text-white/40 mb-2">
                 [ DOSSIER // PROFILE ]
               </div>
               <h1 className="font-sans text-3xl sm:text-5xl font-normal tracking-tight text-white">
-                About <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">anderas</span> <span className="font-luxury italic font-medium">singgih</span>
+                About <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">anderas</span> singgih
               </h1>
               
               <div className="mt-8 space-y-6 text-sm sm:text-base text-white/65 font-light leading-relaxed text-justify">
@@ -54,7 +54,6 @@ export default function About({ auth }: PageProps) {
                 </p>
               </div>
 
-              {/* Timeline / Experience */}
               <div className="mt-14 pt-10 border-t border-white/[0.08]">
                 <h2 className="font-sans text-xl font-medium text-white mb-6">
                   Experience & Background
@@ -62,7 +61,7 @@ export default function About({ auth }: PageProps) {
                 
                 <div className="space-y-6 font-sans">
                   <div className="rounded-xl border border-white/[0.08] bg-[#0d0e14] p-5">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono text-white/50 mb-1">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-sans text-white/50 mb-1">
                       <span>FULLSTACK ENGINEER</span>
                       <span>2024 — PRESENT</span>
                     </div>
@@ -73,12 +72,12 @@ export default function About({ auth }: PageProps) {
                   </div>
 
                   <div className="rounded-xl border border-white/[0.08] bg-[#0d0e14] p-5">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono text-white/50 mb-1">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-sans text-white/50 mb-1">
                       <span>SYSTEMS & WEB DEVELOPER</span>
                       <span>2022 — 2024</span>
                     </div>
                     <h3 className="text-base font-medium text-white">Enterprise Infrastructure & Integrations</h3>
-                    <p className="mt-2 text-xs sm:text-sm text-white/60 font-light">
+                    <p className="mt-2 text-xs sm:text-sm text-white/60 font-light text-justify">
                       Built operations dashboards, ticket dispatch integrations, SLA telemetry, and database optimizations for client infrastructure.
                     </p>
                   </div>

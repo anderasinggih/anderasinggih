@@ -21,7 +21,6 @@ export function MockBrowserWindow({
   url = "https://project.anderasinggih.dev",
   title,
   tags = [],
-  githubUrl,
   liveUrl,
 }: BrowserWindowProps) {
   const [starred, setStarred] = useState(false);
@@ -41,22 +40,18 @@ export function MockBrowserWindow({
         className
       )}
     >
-      {/* Top Chrome / Header Bar */}
       <div className="flex h-11 items-center justify-between border-b border-white/[0.06] bg-[#12131b] px-4">
-        {/* macOS window control dots */}
         <div className="flex items-center gap-2">
           <span className="size-2.5 rounded-full bg-white/20 transition-colors group-hover:bg-[#ff5f56]" />
           <span className="size-2.5 rounded-full bg-white/20 transition-colors group-hover:bg-[#ffbd2e]" />
           <span className="size-2.5 rounded-full bg-white/20 transition-colors group-hover:bg-[#27c93f]" />
         </div>
 
-        {/* Address Pill */}
-        <div className="flex h-7 items-center gap-1.5 rounded-full border border-white/[0.05] bg-white/[0.04] px-4 text-[11px] font-mono text-white/60">
+        <div className="flex h-7 items-center gap-1.5 rounded-full border border-white/[0.05] bg-white/[0.04] px-4 text-[11px] font-sans text-white/60">
           <Lock className="h-3 w-3 text-white/40" />
           <span className="truncate max-w-[200px] sm:max-w-xs">{cleanHost}</span>
         </div>
 
-        {/* Actions */}
         <div className="flex items-center gap-2 text-white/50">
           <button
             type="button"
@@ -87,12 +82,10 @@ export function MockBrowserWindow({
         </div>
       </div>
 
-      {/* Main Preview Content */}
       <div className="relative min-h-[260px] overflow-hidden bg-[#090a0f]">
         {children}
       </div>
 
-      {/* Footer Info (if title or tags provided) */}
       {(title || tags.length > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] bg-[#101118] px-5 py-3.5">
           <div>
@@ -108,7 +101,7 @@ export function MockBrowserWindow({
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-white/[0.06] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-white/60"
+                  className="rounded-full border border-white/[0.06] bg-white/[0.04] px-2.5 py-0.5 font-sans text-[10px] text-white/60"
                 >
                   {tag}
                 </span>

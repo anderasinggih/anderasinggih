@@ -49,7 +49,7 @@ export default function Projects({ auth }: PageProps) {
         sub: "Zero Jank",
       },
       metricsSnippet: (
-        <div className="mt-3 flex items-center gap-1.5 font-mono text-[10px]">
+        <div className="mt-3 flex items-center gap-1.5 font-sans text-[10px]">
           <span className="flex-1 rounded bg-white/[0.06] py-1 text-center text-white/70">
             Dock
           </span>
@@ -93,7 +93,7 @@ export default function Projects({ auth }: PageProps) {
       href: "/",
       icon: (
         <DockTile>
-          <span className="font-mono text-xs font-bold text-white">AS</span>
+          <span className="font-sans text-xs font-bold text-white">AS</span>
         </DockTile>
       ),
     },
@@ -118,13 +118,13 @@ export default function Projects({ auth }: PageProps) {
 
           <main className="mx-auto max-w-5xl px-6 pt-12 pb-16">
             <div className="mb-10">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-white/40 mb-2">
+              <div className="font-sans text-[11px] uppercase tracking-wider text-white/40 mb-2">
                 [ ARCHIVE // WORKS ]
               </div>
               <h1 className="font-sans text-3xl sm:text-5xl font-normal tracking-tight text-white">
-                Selected <span className="font-luxury italic font-medium">projects</span> <span className="font-script text-3xl sm:text-4xl text-white/70 lowercase">&</span> engineering cases
+                Selected <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">projects</span> & engineering cases
               </h1>
-              <p className="mt-4 text-sm text-white/60 font-light max-w-2xl leading-relaxed">
+              <p className="mt-4 text-sm text-white/60 font-light max-w-2xl leading-relaxed text-justify">
                 A chronological index of applications, libraries, and systems built with Laravel, React, and modern web architectures.
               </p>
             </div>

@@ -35,7 +35,7 @@ export function CapabilityCard({ data, className }: CapabilityCardProps) {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 font-mono text-[11px] pt-4 border-t border-white/[0.05]">
+      <div className="flex flex-wrap gap-1.5 font-sans text-[11px] pt-4 border-t border-white/[0.05]">
         {data.tags.map((tag) => (
           <span
             key={tag}

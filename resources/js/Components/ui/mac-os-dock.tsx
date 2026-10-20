@@ -12,7 +12,6 @@ import {
   type MotionValue,
 } from "motion/react";
 import { Check } from "lucide-react";
-
 import { cn } from "@/lib/utils";
 import { RAISED } from "./control-classes";
 
@@ -103,7 +102,6 @@ function DockItem({
         {children}
       </motion.span>
 
-      {/* running-app dot */}
       {active && (
         <span
           aria-hidden
@@ -224,7 +222,11 @@ export function MacOsDock({
                 window.open(it.href, "_blank");
               } else {
                 const el = document.querySelector(it.href);
-                el?.scrollIntoView({ behavior: "smooth" });
+                if (el) {
+                  el.scrollIntoView({ behavior: "smooth" });
+                } else {
+                  window.location.href = it.href;
+                }
               }
             }
             onSelect?.(it);
@@ -251,7 +253,7 @@ export function MacOsDock({
           <span className="flex h-full w-full items-center justify-center">
             <span
               className={cn(
-                "flex items-center justify-center rounded-[22%] text-[11px] font-mono font-medium text-foreground/80 bg-white/[0.06] border border-white/[0.06]",
+                "flex items-center justify-center rounded-[22%] text-[11px] font-sans font-medium text-foreground/80 bg-white/[0.06] border border-white/[0.06]",
                 RAISED
               )}
               style={{ width: PLATE, height: PLATE }}
@@ -262,7 +264,6 @@ export function MacOsDock({
         </DockItem>
       </div>
 
-      {/* ⌘K command menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -274,7 +275,7 @@ export function MacOsDock({
             transition={{ duration: reduce ? 0 : 0.2, ease: EASE }}
             className="absolute bottom-full right-0 z-30 mb-3 w-[210px] rounded-[14px] border border-white/[0.1] bg-[#12131b]/95 p-1.5 shadow-2xl backdrop-blur-2xl"
           >
-            <div className="px-2 py-1 text-[10px] uppercase font-mono tracking-wider text-white/40">
+            <div className="px-2 py-1 text-[10px] uppercase font-sans tracking-wider text-white/40">
               Quick Navigation
             </div>
             {items.map((it, i) => (
@@ -287,15 +288,20 @@ export function MacOsDock({
                     if (it.external) {
                       window.open(it.href, "_blank");
                     } else {
-                      document.querySelector(it.href)?.scrollIntoView({ behavior: "smooth" });
+                      const el = document.querySelector(it.href);
+                      if (el) {
+                        el.scrollIntoView({ behavior: "smooth" });
+                      } else {
+                        window.location.href = it.href;
+                      }
                     }
                   }
                   run(it);
                 }}
-                className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[12px] font-sans text-white/80 transition-colors duration-150 hover:bg-white/[0.08] hover:text-white"
+                className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[12px] font-sans text-white/80 transition-colors duration-150 hover:bg-white/[0.08] hover:text-white cursor-pointer"
               >
                 <span>{it.label}</span>
-                {i < 9 && <span className="text-[10px] font-mono text-white/40">{i + 1}</span>}
+                {i < 9 && <span className="text-[10px] font-sans text-white/40">{i + 1}</span>}
               </button>
             ))}
             <div className="my-1 h-px bg-white/[0.06]" />
@@ -303,7 +309,7 @@ export function MacOsDock({
               type="button"
               role="menuitem"
               onClick={copyLink}
-              className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[12px] font-sans text-white/80 transition-colors duration-150 hover:bg-white/[0.08] hover:text-white"
+              className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[12px] font-sans text-white/80 transition-colors duration-150 hover:bg-white/[0.08] hover:text-white cursor-pointer"
             >
               <span>{copied ? "Link Copied!" : "Share Profile"}</span>
               {copied && <Check className="h-3.5 w-3.5 text-emerald-400" strokeWidth={2.5} />}

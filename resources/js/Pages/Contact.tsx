@@ -30,7 +30,7 @@ export default function Contact({ auth }: PageProps) {
       href: "/",
       icon: (
         <DockTile>
-          <span className="font-mono text-xs font-bold text-white">AS</span>
+          <span className="font-sans text-xs font-bold text-white">AS</span>
         </DockTile>
       ),
     },
@@ -55,13 +55,13 @@ export default function Contact({ auth }: PageProps) {
 
           <main className="mx-auto max-w-5xl px-6 pt-12 pb-16">
             <div className="max-w-2xl mx-auto text-center pt-8">
-              <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+              <span className="font-sans text-xs uppercase tracking-widest text-emerald-400">
                 [ DISPATCH // INQUIRIES ]
               </span>
               <h1 className="mt-3 font-sans text-3xl sm:text-5xl font-normal tracking-tight text-white">
-                Get in <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">touch</span> with <span className="font-luxury italic font-medium">anderas</span>
+                Get in <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">touch</span> with anderas
               </h1>
-              <p className="mt-4 text-sm text-white/60 font-light leading-relaxed">
+              <p className="mt-4 text-sm text-white/60 font-light leading-relaxed text-justify">
                 Whether you have an upcoming project, architecture questions, or would like to explore collaborations, my inbox is open.
               </p>
 
