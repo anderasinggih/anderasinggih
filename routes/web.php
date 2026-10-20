@@ -27,6 +27,19 @@ Route::get('/contact', function () {
     return Inertia::render('Contact');
 });
 
+Route::get('/owner/settings', function () {
+    return Inertia::render('Owner/Settings', [
+        'systemInfo' => [
+            'phpVersion' => PHP_VERSION,
+            'laravelVersion' => Application::VERSION,
+            'environment' => config('app.env'),
+            'debug' => (bool) config('app.debug'),
+            'database' => config('database.default'),
+            'serverTime' => now()->format('Y-m-d H:i:s T'),
+        ],
+    ]);
+})->name('owner.settings');
+
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
