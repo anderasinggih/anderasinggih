@@ -178,7 +178,7 @@ export function ScrambleText({
                   key={cIndex}
                   data-char-index={currentIndex}
                   data-original-char={c}
-                  className="inline select-none"
+                  className="inline-block select-none"
                 >
                   {c}
                 </span>
@@ -195,7 +195,7 @@ export function ScrambleText({
               <span
                 data-char-index={spaceIndex}
                 data-original-char=" "
-                className="inline"
+                className="inline-block"
               >
                 {" "}
               </span>

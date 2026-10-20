@@ -18,7 +18,6 @@ import { ProjectCard } from '@/Components/ui/project-card';
 import { CapabilityCard, CapabilityData } from '@/Components/ui/capability-card';
 import { ScrambleText } from '@/Components/ui/scramble-text';
 import { ChromeStar } from '@/Components/ui/chrome-star';
-import { ChromeHeadline } from '@/Components/ui/chrome-headline';
 import { projectsData } from '@/data/projectsData';
 
 function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
@@ -107,7 +106,9 @@ export default function Welcome({ auth }: PageProps) {
                 <ScrambleText text="Fullstack Software Engineer & Systems Architect" revealDuration={1000} trigger="mount" />
               </p>
 
-              <ChromeHeadline />
+              <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight text-white">
+                Building <ScrambleText text="robust web applications" revealDuration={1200} trigger="both" /> <span className="font-script text-3xl sm:text-5xl lg:text-6xl text-white/80 lowercase">&</span> maintainable systems.
+              </h1>
 
               <p className="mt-6 font-sans text-sm sm:text-base lg:text-lg leading-relaxed text-white/60 max-w-3xl font-light text-justify">
                 Hi, I'm <strong className="font-normal text-white"><ScrambleText text="Anderas Singgih" revealDuration={900} trigger="hover" /></strong>. I engineer scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance, <span className="font-script text-2xl text-white/85 lowercase">craft</span>, and maintainability.
@@ -129,7 +130,7 @@ export default function Welcome({ auth }: PageProps) {
             </div>
 
             <div className="lg:col-span-5 flex items-center justify-center">
-              <ChromeStar className="w-full max-w-[460px] sm:max-w-[500px] aspect-square" />
+              <ChromeStar className="w-full max-w-[520px] lg:max-w-[560px] aspect-square" />
             </div>
           </div>
 
