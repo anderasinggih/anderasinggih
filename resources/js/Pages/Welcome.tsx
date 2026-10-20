@@ -97,7 +97,7 @@ export default function Welcome({ auth }: PageProps) {
       <div className="relative min-h-screen bg-black text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-20">
         <MinimalNavbar />
 
-        <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-16 pb-14">
+        <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14 pb-14">
           <div className="max-w-4xl">
             <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
               <ScrambleText text="Fullstack Software Engineer & Systems Architect" revealDuration={1000} trigger="mount" />
@@ -217,11 +217,11 @@ export default function Welcome({ auth }: PageProps) {
             </div>
           </div>
 
-          <div className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-[11px] text-white/40 border-t border-white/[0.04] pt-6">
+          <div className="mt-20 pt-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
             <div>
               © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
             </div>
-            <div className="tracking-widest uppercase text-white/40">
+            <div className="tracking-widest uppercase text-[10px] text-white/35">
               UNDER VERACIOUS COMMUNITY
             </div>
           </div>

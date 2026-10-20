@@ -27,7 +27,7 @@ export default function Contact({ auth }: PageProps) {
       <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-20 selection:bg-white selection:text-black">
         <MinimalNavbar />
 
-        <main className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-16 pb-20">
+        <main className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14 pb-20">
           <div className="max-w-3xl mx-auto text-center pt-8">
             <p className="font-sans text-xs uppercase tracking-widest text-white/40 mb-2">
               Direct Inquiries
@@ -69,14 +69,14 @@ export default function Contact({ auth }: PageProps) {
                 <ArrowUpRight className="h-3.5 w-3.5 text-white/50" />
               </a>
             </div>
+          </div>
 
-            <div className="mt-20 pt-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
-              <div>
-                © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
-              </div>
-              <div className="tracking-widest uppercase text-[10px] text-white/35">
-                UNDER VERACIOUS COMMUNITY
-              </div>
+          <div className="mt-20 pt-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
+            <div>
+              © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
+            </div>
+            <div className="tracking-widest uppercase text-[10px] text-white/35">
+              UNDER VERACIOUS COMMUNITY
             </div>
           </div>
         </main>

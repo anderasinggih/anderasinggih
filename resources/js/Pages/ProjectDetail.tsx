@@ -85,7 +85,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
       <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-24 selection:bg-white selection:text-black">
         <MinimalNavbar />
 
-        <main className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14">
+        <main className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14 pb-20">
           <div className="mb-8">
             <Link
               href="/projects"
