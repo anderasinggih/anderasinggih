@@ -17,6 +17,7 @@ import { KpiStrip, KpiMetric } from '@/Components/ui/kpi-strip';
 import { ProjectCard } from '@/Components/ui/project-card';
 import { CapabilityCard, CapabilityData } from '@/Components/ui/capability-card';
 import { ScrambleText } from '@/Components/ui/scramble-text';
+import { ChromeStar } from '@/Components/ui/chrome-star';
 import { projectsData } from '@/data/projectsData';
 
 function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
@@ -99,31 +100,37 @@ export default function Welcome({ auth }: PageProps) {
         <MinimalNavbar />
 
         <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-14 pb-14">
-          <div className="max-w-4xl">
-            <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
-              <ScrambleText text="Fullstack Software Engineer & Systems Architect" revealDuration={1000} trigger="mount" />
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <div className="lg:col-span-8 max-w-3xl">
+              <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
+                <ScrambleText text="Fullstack Software Engineer & Systems Architect" revealDuration={1000} trigger="mount" />
+              </p>
 
-            <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight text-white">
-              Building <ScrambleText text="robust web applications" revealDuration={1200} trigger="both" /> <span className="font-script text-3xl sm:text-5xl lg:text-6xl text-white/80 lowercase">&</span> maintainable systems.
-            </h1>
+              <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight text-white">
+                Building <ScrambleText text="robust web applications" revealDuration={1200} trigger="both" /> <span className="font-script text-3xl sm:text-5xl lg:text-6xl text-white/80 lowercase">&</span> maintainable systems.
+              </h1>
 
-            <p className="mt-6 font-sans text-sm sm:text-base lg:text-lg leading-relaxed text-white/60 max-w-3xl font-light text-justify">
-              Hi, I'm <strong className="font-normal text-white"><ScrambleText text="Anderas Singgih" revealDuration={900} trigger="hover" /></strong>. I engineer scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance, <span className="font-script text-2xl text-white/85 lowercase">craft</span>, and maintainability.
-            </p>
+              <p className="mt-6 font-sans text-sm sm:text-base lg:text-lg leading-relaxed text-white/60 max-w-3xl font-light text-justify">
+                Hi, I'm <strong className="font-normal text-white"><ScrambleText text="Anderas Singgih" revealDuration={900} trigger="hover" /></strong>. I engineer scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance, <span className="font-script text-2xl text-white/85 lowercase">craft</span>, and maintainability.
+              </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <MouseTrailCta 
-                label="Get in touch" 
-                href="/contact"
-              />
-              <Link
-                href="/projects"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white/80 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
-              >
-                <span>View Archive</span>
-                <span className="font-sans text-white/40">→</span>
-              </Link>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <MouseTrailCta 
+                  label="Get in touch" 
+                  href="/contact"
+                />
+                <Link
+                  href="/projects"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white/80 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
+                >
+                  <span>View Archive</span>
+                  <span className="font-sans text-white/40">→</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 flex items-center justify-center">
+              <ChromeStar className="h-64 w-64 sm:h-80 sm:w-80 lg:h-96 lg:w-96" />
             </div>
           </div>
 
