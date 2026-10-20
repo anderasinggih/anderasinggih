@@ -18,7 +18,7 @@ export function ProjectCard({ project, layout = "editorial", className }: Projec
       <Link
         href={`/projects/${project.id}`}
         className={cn(
-          "group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070707] transition-all duration-300 hover:border-white/[0.22] hover:bg-[#0c0c0c] shadow-xl",
+          "group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070707] transition-all duration-300 hover:border-white/[0.22] hover:bg-[#0c0c0c] shadow-xl block cursor-pointer",
           className
         )}
       >
@@ -67,7 +67,7 @@ export function ProjectCard({ project, layout = "editorial", className }: Projec
       <Link
         href={`/projects/${project.id}`}
         className={cn(
-          "group relative flex flex-col overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#070707] transition-all duration-300 hover:border-white/[0.22] hover:bg-[#0c0c0c] shadow-2xl",
+          "group relative flex flex-col overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#070707] transition-all duration-300 hover:border-white/[0.22] hover:bg-[#0c0c0c] shadow-2xl block cursor-pointer",
           className
         )}
       >
@@ -136,13 +136,14 @@ export function ProjectCard({ project, layout = "editorial", className }: Projec
   }
 
   return (
-    <div
+    <Link
+      href={`/projects/${project.id}`}
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#070707] shadow-[0_20px_50px_rgba(0,0,0,0.8)] transition-all duration-300 hover:border-white/[0.18]",
+        "group relative flex flex-col overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#070707] shadow-[0_20px_50px_rgba(0,0,0,0.8)] transition-all duration-300 hover:border-white/[0.22] hover:bg-[#0c0c0c] block cursor-pointer",
         className
       )}
     >
-      <div className="flex items-center justify-between border-b border-white/[0.06] bg-[#0c0c0c] px-6 py-3.5 text-xs text-white/50 font-sans">
+      <div className="flex items-center justify-between border-b border-white/[0.06] bg-[#0c0c0c] px-6 py-3.5 text-xs text-white/50 font-sans transition-colors group-hover:bg-[#111111]">
         <div className="flex items-center gap-3">
           <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-white/70">
             {project.category}
@@ -161,10 +162,7 @@ export function ProjectCard({ project, layout = "editorial", className }: Projec
       </div>
 
       <div className="flex flex-col lg:flex-row">
-        <Link
-          href={`/projects/${project.id}`}
-          className="relative aspect-[16/10] lg:aspect-auto lg:w-[48%] overflow-hidden bg-[#040404] border-b lg:border-b-0 lg:border-r border-white/[0.06] block cursor-pointer"
-        >
+        <div className="relative aspect-[16/10] lg:aspect-auto lg:w-[48%] overflow-hidden bg-[#040404] border-b lg:border-b-0 lg:border-r border-white/[0.06] block">
           <img
             src={project.coverImage}
             alt={project.title}
@@ -172,14 +170,14 @@ export function ProjectCard({ project, layout = "editorial", className }: Projec
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80" />
           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] text-white/70 font-sans">
-            <span className="bg-black/60 backdrop-blur-md px-2.5 py-1 rounded border border-white/10">
+            <span className="bg-black/60 backdrop-blur-md px-2.5 py-1 rounded border border-white/10 group-hover:border-white/30 transition-colors">
               Click to view case study & exhibits
             </span>
             <span className="bg-black/60 backdrop-blur-md px-2 py-1 rounded border border-white/10 text-white/50 font-mono">
               1 / {photoCount}
             </span>
           </div>
-        </Link>
+        </div>
 
         <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
           <div>
@@ -194,14 +192,9 @@ export function ProjectCard({ project, layout = "editorial", className }: Projec
               )}
             </div>
 
-            <Link
-              href={`/projects/${project.id}`}
-              className="group/title block"
-            >
-              <h3 className="font-sans text-xl sm:text-2xl font-normal tracking-tight text-white transition-colors group-hover/title:text-white/80">
-                {project.title}
-              </h3>
-            </Link>
+            <h3 className="font-sans text-xl sm:text-2xl font-normal tracking-tight text-white transition-colors group-hover:text-white/80">
+              {project.title}
+            </h3>
 
             {project.impact && (
               <div className="mt-3 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-xs font-sans text-white/75">
@@ -227,20 +220,17 @@ export function ProjectCard({ project, layout = "editorial", className }: Projec
           </div>
 
           <div className="mt-8 pt-5 border-t border-white/[0.06] flex items-center justify-between">
-            <Link
-              href={`/projects/${project.id}`}
-              className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-wider font-semibold text-white/80 transition-colors hover:text-white"
-            >
+            <span className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-wider font-semibold text-white/80 transition-colors group-hover:text-white">
               <span>Explore Case Study</span>
-              <ArrowRight className="h-3.5 w-3.5 text-white/40 group-hover:text-white transition-colors" />
-            </Link>
+              <ArrowRight className="h-3.5 w-3.5 text-white/40 group-hover:text-white group-hover:translate-x-1 transition-all" />
+            </span>
 
-            <span className="font-sans text-xs text-white/40">
+            <span className="font-sans text-xs text-white/40 group-hover:text-white/70 transition-colors">
               Complete Technical Dossier →
             </span>
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
