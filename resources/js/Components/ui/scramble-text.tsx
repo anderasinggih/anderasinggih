@@ -6,61 +6,108 @@ interface ScrambleTextProps {
   text: string;
   className?: string;
   trigger?: "mount" | "hover" | "both";
-  speed?: number;
   revealDuration?: number;
-  characterSet?: string;
 }
 
-const DEFAULT_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$#@%&*<>[]{}";
+const UPPERCASE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const LOWERCASE_CHARS = "abcdefghijklmnopqrstuvwxyz";
+const NUMBER_CHARS = "0123456789";
+
+function getRandomChar(targetChar: string): string {
+  if (/[a-z]/.test(targetChar)) {
+    return LOWERCASE_CHARS[Math.floor(Math.random() * LOWERCASE_CHARS.length)];
+  }
+  if (/[A-Z]/.test(targetChar)) {
+    return UPPERCASE_CHARS[Math.floor(Math.random() * UPPERCASE_CHARS.length)];
+  }
+  if (/[0-9]/.test(targetChar)) {
+    return NUMBER_CHARS[Math.floor(Math.random() * NUMBER_CHARS.length)];
+  }
+  return targetChar;
+}
+
+interface CharState {
+  current: string;
+  isResolved: boolean;
+}
 
 export function ScrambleText({
   text,
   className = "",
   trigger = "both",
-  speed = 35,
-  revealDuration = 1200,
-  characterSet = DEFAULT_CHARS,
+  revealDuration = 950,
 }: ScrambleTextProps) {
-  const [displayText, setDisplayText] = useState(text);
+  const [chars, setChars] = useState<CharState[]>(() =>
+    text.split("").map((c) => ({ current: c, isResolved: true }))
+  );
   const isAnimating = useRef(false);
-  const frameRef = useRef<number | null>(null);
+  const frameId = useRef<number | null>(null);
 
   const startScramble = useCallback(() => {
     if (isAnimating.current) return;
     isAnimating.current = true;
 
-    const startTime = performance.now();
     const length = text.length;
+    const startTime = performance.now();
+    let lastTick = 0;
+    const tickInterval = 42;
 
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / revealDuration, 1);
-      const revealedCount = Math.floor(progress * length);
+    const resolveDelays = text.split("").map((_, i) => {
+      const staggered = (i / Math.max(length, 1)) * (revealDuration * 0.65);
+      const jitter = Math.random() * (revealDuration * 0.15);
+      return staggered + jitter + revealDuration * 0.2;
+    });
 
-      let result = "";
+    const currentChars = text.split("").map((c) => ({
+      current: c === " " ? " " : getRandomChar(c),
+      isResolved: c === " ",
+    }));
+    setChars(currentChars);
+
+    const animate = (now: number) => {
+      const elapsed = now - startTime;
+      const shouldTick = now - lastTick >= tickInterval;
+
+      if (shouldTick) {
+        lastTick = now;
+      }
+
+      let allResolved = true;
+      const nextChars: CharState[] = [];
+
       for (let i = 0; i < length; i++) {
-        if (text[i] === " ") {
-          result += " ";
-        } else if (i < revealedCount) {
-          result += text[i];
+        const target = text[i];
+        if (target === " ") {
+          nextChars.push({ current: " ", isResolved: true });
+          continue;
+        }
+
+        const isResolved = elapsed >= resolveDelays[i];
+        if (!isResolved) {
+          allResolved = false;
+        }
+
+        if (isResolved) {
+          nextChars.push({ current: target, isResolved: true });
+        } else if (shouldTick) {
+          nextChars.push({ current: getRandomChar(target), isResolved: false });
         } else {
-          const randomIndex = Math.floor(Math.random() * characterSet.length);
-          result += characterSet[randomIndex];
+          nextChars.push(chars[i] || { current: target, isResolved: false });
         }
       }
 
-      setDisplayText(result);
+      setChars(nextChars);
 
-      if (progress < 1) {
-        frameRef.current = requestAnimationFrame(animate);
+      if (!allResolved) {
+        frameId.current = requestAnimationFrame(animate);
       } else {
-        setDisplayText(text);
+        setChars(text.split("").map((c) => ({ current: c, isResolved: true })));
         isAnimating.current = false;
       }
     };
 
-    frameRef.current = requestAnimationFrame(animate);
-  }, [text, revealDuration, characterSet]);
+    frameId.current = requestAnimationFrame(animate);
+  }, [text, revealDuration]);
 
   useEffect(() => {
     if (trigger === "mount" || trigger === "both") {
@@ -68,8 +115,8 @@ export function ScrambleText({
     }
 
     return () => {
-      if (frameRef.current) {
-        cancelAnimationFrame(frameRef.current);
+      if (frameId.current) {
+        cancelAnimationFrame(frameId.current);
       }
     };
   }, [startScramble, trigger]);
@@ -82,10 +129,34 @@ export function ScrambleText({
 
   return (
     <span
-      className={`inline-block font-sans ${className}`}
+      className={`inline-flex flex-wrap items-baseline font-sans ${className}`}
       onMouseEnter={handleMouseEnter}
     >
-      {displayText}
+      {chars.map((item, index) => {
+        if (item.current === " ") {
+          return (
+            <span key={index} className="inline-block whitespace-pre">
+              {" "}
+            </span>
+          );
+        }
+
+        return (
+          <span
+            key={index}
+            style={{
+              filter: item.isResolved ? "blur(0px)" : "blur(1.2px)",
+              opacity: item.isResolved ? 1 : 0.72,
+              transform: item.isResolved ? "translateY(0)" : "translateY(-0.5px)",
+              transition: "filter 220ms ease, opacity 220ms ease, transform 200ms ease",
+              willChange: "filter, opacity, transform",
+            }}
+            className="inline-block select-none"
+          >
+            {item.current}
+          </span>
+        );
+      })}
     </span>
   );
 }
