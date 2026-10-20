@@ -37,7 +37,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
     >
       <div className="p-6 sm:p-7">
         <div className="flex flex-col md:flex-row gap-6 items-start justify-between">
-          <div className="flex-1 max-w-lg">
+          <div className="flex-1 max-w-2xl lg:max-w-3xl">
             <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 font-sans text-[10px] uppercase tracking-wider text-white/60 mb-3">
               {project.category}
             </span>

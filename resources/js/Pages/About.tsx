@@ -10,8 +10,8 @@ export default function About({ auth }: PageProps) {
       <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-20">
         <MinimalNavbar />
 
-        <main className="mx-auto max-w-5xl px-6 pt-16 pb-16">
-          <div className="max-w-3xl">
+        <main className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-16 pb-20">
+          <div className="max-w-4xl">
             <p className="font-sans text-xs uppercase tracking-widest text-white/40 mb-2">
               <ScrambleText text="Profile" revealDuration={800} trigger="mount" />
             </p>
@@ -19,7 +19,7 @@ export default function About({ auth }: PageProps) {
               About <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">anderas</span> <ScrambleText text="singgih" revealDuration={1000} trigger="both" />
             </h1>
             
-            <div className="mt-8 space-y-6 text-sm sm:text-base text-white/65 font-light leading-relaxed text-justify">
+            <div className="mt-8 space-y-6 text-sm sm:text-base lg:text-lg text-white/65 font-light leading-relaxed text-justify">
               <p>
                 I am a fullstack software developer with a focus on building dependable backends with modern PHP and Laravel, coupled with responsive, interactive frontend experiences built on React and TypeScript.
               </p>
@@ -28,30 +28,30 @@ export default function About({ auth }: PageProps) {
               </p>
             </div>
 
-            <div className="mt-14 pt-10 border-t border-white/[0.08]">
-              <h2 className="font-sans text-xl font-medium text-white mb-6">
+            <div className="mt-16 pt-12 border-t border-white/[0.08]">
+              <h2 className="font-sans text-xl sm:text-2xl font-medium text-white mb-8">
                 Experience
               </h2>
               
               <div className="space-y-6 font-sans">
-                <div className="rounded-2xl border border-white/[0.08] bg-[#080808] p-6 shadow-xl">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-sans text-white/50 mb-1.5">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#080808] p-6 sm:p-8 shadow-xl">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-sans text-white/50 mb-2">
                     <span className="font-medium text-white/80">FULLSTACK DEVELOPER</span>
                     <span>2024 — PRESENT</span>
                   </div>
-                  <h3 className="text-base font-normal text-white">Independent & Client Projects</h3>
-                  <p className="mt-2.5 text-xs sm:text-sm text-white/60 font-light text-justify leading-relaxed">
+                  <h3 className="text-base sm:text-lg font-normal text-white">Independent & Client Projects</h3>
+                  <p className="mt-3 text-xs sm:text-sm text-white/60 font-light text-justify leading-relaxed">
                     Developing fullstack web applications, internal operational tools, automated reporting systems, and custom UI components using Laravel and React.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/[0.08] bg-[#080808] p-6 shadow-xl">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-sans text-white/50 mb-1.5">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#080808] p-6 sm:p-8 shadow-xl">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-sans text-white/50 mb-2">
                     <span className="font-medium text-white/80">WEB & SYSTEMS DEVELOPER</span>
                     <span>2022 — 2024</span>
                   </div>
-                  <h3 className="text-base font-normal text-white">Enterprise Systems & Integrations</h3>
-                  <p className="mt-2.5 text-xs sm:text-sm text-white/60 font-light text-justify leading-relaxed">
+                  <h3 className="text-base sm:text-lg font-normal text-white">Enterprise Systems & Integrations</h3>
+                  <p className="mt-3 text-xs sm:text-sm text-white/60 font-light text-justify leading-relaxed">
                     Built operations dashboards, ticket dispatch integrations, SLA monitoring tools, and database schemas for web infrastructure.
                   </p>
                 </div>

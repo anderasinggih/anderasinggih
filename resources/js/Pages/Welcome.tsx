@@ -97,17 +97,17 @@ export default function Welcome({ auth }: PageProps) {
       <div className="relative min-h-screen bg-black text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-20">
         <MinimalNavbar />
 
-        <section id="hero" className="mx-auto max-w-5xl px-6 pt-16 pb-12">
-          <div className="max-w-3xl">
+        <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-16 pb-14">
+          <div className="max-w-4xl">
             <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
               <ScrambleText text="Fullstack Software Engineer" revealDuration={1200} trigger="mount" />
             </p>
 
-            <h1 className="font-sans text-4xl sm:text-6xl font-normal leading-[1.1] tracking-tight text-white">
-              Building <ScrambleText text="robust web applications" revealDuration={1300} trigger="both" /> <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">&</span> maintainable systems.
+            <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight text-white">
+              Building <ScrambleText text="robust web applications" revealDuration={1300} trigger="both" /> <span className="font-script text-3xl sm:text-5xl lg:text-6xl text-white/80 lowercase">&</span> maintainable systems.
             </h1>
 
-            <p className="mt-6 font-sans text-sm sm:text-base leading-relaxed text-white/60 max-w-2xl font-light text-justify">
+            <p className="mt-6 font-sans text-sm sm:text-base lg:text-lg leading-relaxed text-white/60 max-w-3xl font-light text-justify">
               Hi, I'm <strong className="font-normal text-white"><ScrambleText text="Anderas Singgih" revealDuration={1000} trigger="hover" /></strong>. I build scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance, maintainability, and code quality.
             </p>
 
@@ -126,13 +126,13 @@ export default function Welcome({ auth }: PageProps) {
             </div>
           </div>
 
-          <div className="mt-14">
+          <div className="mt-16">
             <KpiStrip metrics={metrics} />
           </div>
         </section>
 
-        <section id="projects" className="mx-auto max-w-5xl px-6 py-14">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+        <section id="projects" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 py-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
             <div>
               <p className="font-sans text-xs uppercase tracking-widest text-white/40 mb-1">
                 Portfolio
@@ -149,15 +149,15 @@ export default function Welcome({ auth }: PageProps) {
             </Link>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-10">
             {projectsData.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         </section>
 
-        <section id="stack" className="mx-auto max-w-5xl px-6 py-14 border-t border-white/[0.06]">
-          <div className="mb-8">
+        <section id="stack" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 py-16 border-t border-white/[0.06]">
+          <div className="mb-10">
             <p className="font-sans text-xs uppercase tracking-widest text-white/40 mb-1">
               Skills
             </p>
@@ -166,26 +166,26 @@ export default function Welcome({ auth }: PageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {capabilities.map((cap, idx) => (
               <CapabilityCard key={idx} data={cap} />
             ))}
           </div>
         </section>
 
-        <section id="contact" className="mx-auto max-w-5xl px-6 py-16 border-t border-white/[0.06]">
-          <div className="rounded-[24px] border border-white/[0.08] bg-[#080808] p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-2xl">
+        <section id="contact" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 py-20 border-t border-white/[0.06]">
+          <div className="rounded-[24px] border border-white/[0.08] bg-[#080808] p-8 sm:p-14 text-center max-w-3xl mx-auto shadow-2xl">
             <p className="font-sans text-xs uppercase tracking-widest text-white/50">
               Contact
             </p>
             <h2 className="mt-3 font-sans text-2xl sm:text-4xl font-normal tracking-tight text-white">
               Let's start a <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">conversation</span>
             </h2>
-            <p className="mx-auto mt-3 max-w-md text-xs sm:text-sm text-white/60 font-light leading-relaxed text-justify">
+            <p className="mx-auto mt-3 max-w-xl text-xs sm:text-sm text-white/60 font-light leading-relaxed text-justify">
               Available for fullstack web development, backend engineering, and client projects. Feel free to reach out directly via email.
             </p>
 
-            <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
                 type="button"
                 onClick={copyEmail}
@@ -217,7 +217,7 @@ export default function Welcome({ auth }: PageProps) {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-[11px] text-white/40 border-t border-white/[0.04] pt-6">
+          <div className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-[11px] text-white/40 border-t border-white/[0.04] pt-6">
             <div>
               © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
             </div>

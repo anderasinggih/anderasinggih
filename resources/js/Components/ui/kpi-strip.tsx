@@ -18,7 +18,7 @@ export function KpiStrip({ metrics, className }: KpiStripProps) {
   return (
     <div
       className={cn(
-        "grid grid-cols-2 gap-px rounded-[20px] border border-white/[0.08] bg-white/[0.06] overflow-hidden sm:grid-cols-4 shadow-xl",
+        "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px rounded-[20px] border border-white/[0.08] bg-white/[0.06] overflow-hidden shadow-xl",
         className
       )}
     >
