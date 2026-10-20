@@ -1,40 +1,71 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
 interface ChromeStarProps {
   className?: string;
 }
 
-export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[480px] aspect-square' }: ChromeStarProps) {
+export function ChromeStar({ className = 'w-full max-w-[460px] sm:max-w-[500px] aspect-square' }: ChromeStarProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    let width = container.clientWidth || 440;
-    let height = container.clientHeight || 440;
+    let width = container.clientWidth || 460;
+    let height = container.clientHeight || 460;
 
     const pixelRatio = Math.min(window.devicePixelRatio, 2.5);
 
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-    camera.position.set(0, 0, 7.6);
+    camera.position.set(0, 0, 7.5);
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: true,
       powerPreference: 'high-performance',
-      premultipliedAlpha: false,
+      stencil: false,
     });
     renderer.setSize(width, height);
     renderer.setPixelRatio(pixelRatio);
-    renderer.setClearColor(0x000000, 0);
+    renderer.setClearColor(0x000000, 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.35;
+    renderer.domElement.className = 'w-full h-full mix-blend-screen pointer-events-auto';
 
     container.appendChild(renderer.domElement);
+
+    const renderTarget = new THREE.WebGLRenderTarget(
+      width * pixelRatio,
+      height * pixelRatio,
+      {
+        samples: 8,
+        type: THREE.HalfFloatType,
+        format: THREE.RGBAFormat,
+        minFilter: THREE.LinearFilter,
+        magFilter: THREE.LinearFilter,
+      }
+    );
+
+    const composer = new EffectComposer(renderer, renderTarget);
+    composer.setPixelRatio(pixelRatio);
+    composer.setSize(width, height);
+
+    const renderPass = new RenderPass(scene, camera);
+    composer.addPass(renderPass);
+
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(width * pixelRatio, height * pixelRatio),
+      1.15,
+      0.65,
+      0.68
+    );
+    composer.addPass(bloomPass);
 
     const envCanvas = document.createElement('canvas');
     envCanvas.width = 2048;
@@ -54,7 +85,7 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[480px] 
       const topBox = ctx.createLinearGradient(0, 0, 0, 380);
       topBox.addColorStop(0, '#ffffff');
       topBox.addColorStop(0.2, '#ffffff');
-      topBox.addColorStop(0.7, 'rgba(255, 255, 255, 0.9)');
+      topBox.addColorStop(0.7, 'rgba(255, 255, 255, 0.95)');
       topBox.addColorStop(1, 'rgba(255, 255, 255, 0)');
       ctx.fillStyle = topBox;
       ctx.fillRect(350, 0, 1348, 380);
@@ -96,19 +127,15 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[480px] 
     scene.environment = envTexture;
 
     const shape = new THREE.Shape();
-    const rTipLong = 2.45;
-    const rTipShort = 1.95;
-    const rWaist = 0.65;
-
     const pts = [
-      { r: rWaist, a: 0 },
-      { r: rTipLong, a: Math.PI * 0.25 },
-      { r: rWaist, a: Math.PI * 0.5 },
-      { r: rTipShort, a: Math.PI * 0.75 },
-      { r: rWaist, a: Math.PI * 1.0 },
-      { r: rTipLong, a: Math.PI * 1.25 },
-      { r: rWaist, a: Math.PI * 1.5 },
-      { r: rTipShort, a: Math.PI * 1.75 },
+      { r: 0.38, a: Math.PI * (70 / 180) },
+      { r: 3.5, a: Math.PI * (45 / 180) },
+      { r: 0.32, a: Math.PI * (345 / 180) },
+      { r: 1.1, a: Math.PI * (285 / 180) },
+      { r: 0.38, a: Math.PI * (250 / 180) },
+      { r: 3.7, a: Math.PI * (225 / 180) },
+      { r: 0.32, a: Math.PI * (165 / 180) },
+      { r: 1.1, a: Math.PI * (105 / 180) },
     ];
 
     const nodes = pts.map((p) => ({
@@ -121,7 +148,7 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[480px] 
     for (let i = 0; i < nodes.length; i++) {
       const next = nodes[(i + 1) % nodes.length];
       const midA = (pts[i].a + pts[(i + 1) % pts.length].a) / 2;
-      const ctrlR = rWaist * 0.82;
+      const ctrlR = 0.28;
       const cx = Math.cos(midA) * ctrlR;
       const cy = Math.sin(midA) * ctrlR;
       shape.quadraticCurveTo(cx, cy, next.x, next.y);
@@ -129,11 +156,10 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[480px] 
 
     const extrudeSettings = {
       steps: 1,
-      depth: 0.03,
+      depth: 0.02,
       bevelEnabled: true,
-      bevelThickness: 0.28,
-      bevelSize: 0.08,
-      bevelOffset: 0,
+      bevelThickness: 0.26,
+      bevelSize: 0.06,
       bevelSegments: 20,
       curveSegments: 64,
     };
@@ -144,30 +170,30 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[480px] 
 
     const material = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
-      metalness: 0.98,
-      roughness: 0.07,
+      metalness: 1.0,
+      roughness: 0.035,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.03,
+      clearcoatRoughness: 0.02,
       reflectivity: 1.0,
-      envMapIntensity: 2.6,
+      envMapIntensity: 2.8,
     });
 
     const mesh = new THREE.Mesh(geometry, material);
-    mesh.scale.set(0.72, 0.72, 0.72);
+    mesh.scale.set(0.68, 0.68, 0.68);
     scene.add(mesh);
 
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.4);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.8);
     keyLight.position.set(4, 5, 4);
     scene.add(keyLight);
 
-    const glintLight = new THREE.DirectionalLight(0xffffff, 2.8);
+    const glintLight = new THREE.DirectionalLight(0xffffff, 3.0);
     glintLight.position.set(-2, 3, 5);
     scene.add(glintLight);
 
-    const fillLight = new THREE.DirectionalLight(0x8fa3b8, 1.4);
+    const fillLight = new THREE.DirectionalLight(0x8fa3b8, 1.6);
     fillLight.position.set(-4, -3, 2);
     scene.add(fillLight);
 
@@ -208,20 +234,22 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[480px] 
       mesh.position.y = Math.sin(elapsedTime * 1.5) * 0.04;
       mesh.rotation.z = Math.sin(elapsedTime * 0.7) * 0.04;
 
-      renderer.render(scene, camera);
+      composer.render();
     };
 
     animate();
 
     const handleResize = () => {
       if (!container) return;
-      width = container.clientWidth || 440;
-      height = container.clientHeight || 440;
+      width = container.clientWidth || 460;
+      height = container.clientHeight || 460;
 
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
 
       renderer.setSize(width, height);
+      composer.setSize(width, height);
+      bloomPass.resolution.set(width * pixelRatio, height * pixelRatio);
     };
 
     const resizeObserver = new ResizeObserver(handleResize);
@@ -239,7 +267,9 @@ export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[480px] 
       geometry.dispose();
       material.dispose();
       envTexture.dispose();
+      renderTarget.dispose();
       renderer.dispose();
+      composer.dispose();
     };
   }, []);
 
