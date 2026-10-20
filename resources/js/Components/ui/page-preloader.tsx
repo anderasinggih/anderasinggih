@@ -15,7 +15,7 @@ export function PagePreloader() {
       hideTimer = setTimeout(() => {
         setIsMounted(false);
       }, 700);
-    }, 1100);
+    }, 1300);
 
     const removeStart = router.on('start', () => {
       showTimer = setTimeout(() => {
@@ -59,8 +59,9 @@ export function PagePreloader() {
         <ChromeStar
           className="w-[160px] h-[160px] sm:w-[200px] sm:h-[200px]"
           enableScrollParallax={false}
-          autoRotateSpeed={0.008}
           interactive={false}
+          loadingMode={true}
+          isExiting={isExiting}
         />
       </div>
     </aside>

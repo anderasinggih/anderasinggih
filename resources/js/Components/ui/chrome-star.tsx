@@ -9,6 +9,8 @@ interface ChromeStarProps {
   enableScrollParallax?: boolean;
   autoRotateSpeed?: number;
   interactive?: boolean;
+  loadingMode?: boolean;
+  isExiting?: boolean;
 }
 
 export function ChromeStar({
@@ -16,9 +18,16 @@ export function ChromeStar({
   enableScrollParallax = true,
   autoRotateSpeed = 0.0025,
   interactive = true,
+  loadingMode = false,
+  isExiting = false,
 }: ChromeStarProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const isExitingRef = useRef(isExiting);
+
+  useEffect(() => {
+    isExitingRef.current = isExiting;
+  }, [isExiting]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -225,6 +234,8 @@ export function ChromeStar({
     let targetScrollY = window.scrollY;
     let smoothScrollY = window.scrollY;
 
+    let currentLoadingSpeed = 0;
+
     const onScroll = () => {
       targetScrollY = window.scrollY;
     };
@@ -296,6 +307,31 @@ export function ChromeStar({
       animationFrameId = requestAnimationFrame(animate);
 
       const elapsedTime = clock.getElapsedTime();
+
+      if (loadingMode) {
+        const targetSpeed = isExitingRef.current ? 0.005 : 0.088;
+        currentLoadingSpeed += (targetSpeed - currentLoadingSpeed) * 0.07;
+
+        const pulseInterpolation = 1.0 + 0.42 * Math.sin(elapsedTime * 4.6);
+        const spinDelta = currentLoadingSpeed * pulseInterpolation;
+
+        rotationY += spinDelta;
+        rotationX += spinDelta * 0.22;
+
+        glintLight.position.set(
+          Math.cos(elapsedTime * 3.5) * 5,
+          Math.sin(elapsedTime * 3.5) * 3 + 2,
+          5
+        );
+
+        mesh.rotation.y = rotationY;
+        mesh.rotation.x = rotationX;
+        mesh.rotation.z = Math.sin(elapsedTime * 3.0) * 0.12;
+        mesh.position.y = Math.sin(elapsedTime * 2.5) * 0.07;
+
+        composer.render();
+        return;
+      }
 
       let inertiaTiltX = 0;
       let inertiaTiltZ = 0;
@@ -380,7 +416,7 @@ export function ChromeStar({
       renderer.dispose();
       composer.dispose();
     };
-  }, [enableScrollParallax, autoRotateSpeed, interactive]);
+  }, [enableScrollParallax, autoRotateSpeed, interactive, loadingMode]);
 
   return (
     <div className={`relative flex items-center justify-center select-none ${className}`}>
