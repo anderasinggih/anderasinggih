@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 
 import { BeamsBackground } from '@/Components/ui/beams-background';
+import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
 import { MacOsDock, DockApp, DockTile } from '@/Components/ui/mac-os-dock';
 import { MouseTrailCta } from '@/Components/ui/mouse-trail-cta';
 import { KpiStrip, KpiMetric } from '@/Components/ui/kpi-strip';
@@ -180,7 +181,7 @@ export default function Welcome({ auth }: PageProps) {
     {
       id: "hero",
       label: "Overview",
-      href: "#hero",
+      href: "/",
       icon: (
         <DockTile>
           <Terminal className="h-5 w-5 text-white/90" />
@@ -189,8 +190,8 @@ export default function Welcome({ auth }: PageProps) {
     },
     {
       id: "projects",
-      label: "Selected Works",
-      href: "#projects",
+      label: "Projects",
+      href: "/projects",
       icon: (
         <DockTile>
           <Layers className="h-5 w-5 text-sky-400" />
@@ -198,9 +199,9 @@ export default function Welcome({ auth }: PageProps) {
       ),
     },
     {
-      id: "stack",
-      label: "Capabilities",
-      href: "#stack",
+      id: "about",
+      label: "About",
+      href: "/about",
       icon: (
         <DockTile>
           <Cpu className="h-5 w-5 text-emerald-400" />
@@ -210,7 +211,7 @@ export default function Welcome({ auth }: PageProps) {
     {
       id: "contact",
       label: "Contact",
-      href: "#contact",
+      href: "/contact",
       icon: (
         <DockTile>
           <Mail className="h-5 w-5 text-amber-400" />
@@ -240,45 +241,11 @@ export default function Welcome({ auth }: PageProps) {
         {/* Main View Container */}
         <div className="relative min-h-screen text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-36">
           
-          {/* Top Header Bar */}
-          <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#08090d]/80 backdrop-blur-md">
-            <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
-              
-              {/* Identity Monogram */}
-              <div className="flex items-center gap-3">
-                <span className="font-sans text-sm font-bold tracking-tight text-white">
-                  AS<span className="text-white/40 font-mono">.2026</span>
-                </span>
-                <span className="hidden sm:inline-block h-3 w-px bg-white/20" />
-                <span className="hidden sm:inline-block font-mono text-[11px] text-white/50 tracking-wider">
-                  ANDERAS SINGGIH
-                </span>
-              </div>
-
-              {/* Live Status Pill */}
-              <div className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/[0.06] px-3 py-1 font-mono text-[11px] text-emerald-400">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                <span>AVAILABLE FOR WORK</span>
-              </div>
-
-              {/* Right Meta Info */}
-              <div className="flex items-center gap-4 text-xs font-mono text-white/60">
-                <span className="hidden md:inline-block">JAKARTA / GMT+7</span>
-                <a 
-                  href="#contact" 
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-white/80 transition-colors hover:border-white/30 hover:text-white"
-                >
-                  CONNECT
-                </a>
-              </div>
-            </div>
-          </header>
+          {/* Minimal Navbar (Tanpa Background) */}
+          <MinimalNavbar />
 
           {/* Hero Section */}
-          <section id="hero" className="relative z-10 mx-auto max-w-5xl px-6 pt-20 pb-12">
+          <section id="hero" className="relative z-10 mx-auto max-w-5xl px-6 pt-12 pb-12">
             <div className="max-w-3xl">
               
               {/* Archival metadata badge */}
@@ -288,14 +255,14 @@ export default function Welcome({ auth }: PageProps) {
                 <span>FULLSTACK SYSTEMS & DIGITAL CRAFT</span>
               </div>
 
-              {/* Main Headline: Arial base + subtle Luxury Font accent */}
+              {/* Main Headline: Arial base + subtle Luxury Font accent + Pinyon Script */}
               <h1 className="font-sans text-4xl sm:text-6xl font-normal leading-[1.08] tracking-tight text-white">
-                Engineering <span className="font-luxury italic font-medium text-white/95">high-precision</span> software & contemporary web products.
+                Engineering <span className="font-luxury italic font-medium text-white/95">high-precision</span> software <span className="font-script text-3xl sm:text-5xl text-white/80 lowercase">&</span> digital craft.
               </h1>
 
               {/* Lead description */}
               <p className="mt-5 font-sans text-sm sm:text-base leading-relaxed text-white/60 max-w-2xl font-light">
-                Hi, I'm <strong className="font-normal text-white">Anderas Singgih</strong>. I build scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance and craft.
+                Hi, I'm <strong className="font-normal text-white">Anderas Singgih</strong> <span className="font-script text-2xl text-white/80 ml-1">anderas</span>. I build scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance and craft.
               </p>
 
               {/* Action Buttons */}
