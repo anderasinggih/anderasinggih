@@ -3,6 +3,7 @@ import { PageProps } from '@/types';
 import { useState } from 'react';
 import { Copy, Check, ArrowUpRight } from 'lucide-react';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
+import { Footer } from '@/Components/ui/footer';
 
 function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -71,14 +72,7 @@ export default function Contact({ auth }: PageProps) {
             </div>
           </div>
 
-          <div className="mt-20 pt-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
-            <div>
-              © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
-            </div>
-            <div className="tracking-widest uppercase text-[10px] text-white/35">
-              UNDER VERACIOUS COMMUNITY
-            </div>
-          </div>
+          <Footer />
         </main>
       </div>
     </>

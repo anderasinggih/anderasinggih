@@ -30,6 +30,8 @@ export interface ProjectDetailData {
     name: string;
     description: string;
   }[];
+  liveUrl?: string;
+  githubUrl?: string;
 }
 
 export const projectsData: ProjectDetailData[] = [

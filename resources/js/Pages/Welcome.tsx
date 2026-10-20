@@ -11,11 +11,11 @@ import {
 } from 'lucide-react';
 
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
+import { Footer } from '@/Components/ui/footer';
 import { MouseTrailCta } from '@/Components/ui/mouse-trail-cta';
 import { KpiStrip, KpiMetric } from '@/Components/ui/kpi-strip';
 import { ProjectCard } from '@/Components/ui/project-card';
 import { CapabilityCard, CapabilityData } from '@/Components/ui/capability-card';
-import { ArchitectureTicker } from '@/Components/ui/architecture-ticker';
 import { ScrambleText } from '@/Components/ui/scramble-text';
 import { projectsData } from '@/data/projectsData';
 
@@ -132,8 +132,6 @@ export default function Welcome({ auth }: PageProps) {
           </div>
         </section>
 
-        <ArchitectureTicker />
-
         <section id="projects" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
             <div>
@@ -220,14 +218,7 @@ export default function Welcome({ auth }: PageProps) {
             </div>
           </div>
 
-          <div className="mt-20 pt-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
-            <div>
-              © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
-            </div>
-            <div className="tracking-widest uppercase text-[10px] text-white/35">
-              UNDER VERACIOUS COMMUNITY
-            </div>
-          </div>
+          <Footer />
         </section>
       </div>
     </>

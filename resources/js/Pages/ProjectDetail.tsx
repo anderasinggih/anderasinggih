@@ -13,6 +13,7 @@ import {
   Maximize2
 } from 'lucide-react';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
+import { Footer } from '@/Components/ui/footer';
 import { ScrambleText } from '@/Components/ui/scramble-text';
 import { projectsData, ProjectGalleryItem } from '@/data/projectsData';
 
@@ -101,7 +102,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
               <span className="inline-flex items-center rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 font-sans text-[11px] uppercase tracking-wider text-white/70">
                 <ScrambleText text={project.category} revealDuration={700} trigger="mount" />
               </span>
-              <span className="text-xs uppercase tracking-wider font-mono text-white/40">
+              <span className="text-xs uppercase tracking-wider font-sans text-white/40">
                 Technical Dossier
               </span>
             </div>
@@ -113,6 +114,33 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
             <p className="mt-5 font-sans text-base sm:text-lg lg:text-xl text-white/70 font-light leading-relaxed text-justify">
               {project.subtitle}
             </p>
+
+            {(project.liveUrl || project.githubUrl) && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/20 bg-white px-5 font-sans text-xs font-semibold uppercase tracking-wider text-black shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                  >
+                    <span>Visit Live Project</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-black" />
+                  </a>
+                )}
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 font-sans text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+                  >
+                    <span>Source Repository</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-white/50" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 sm:p-7 rounded-2xl border border-white/[0.08] bg-[#070707] mb-14 shadow-xl">
@@ -268,7 +296,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
 
             <div className="space-y-8">
               <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-7 shadow-xl">
-                <div className="text-xs uppercase tracking-widest text-white/40 mb-3 font-mono">
+                <div className="text-xs uppercase tracking-widest text-white/40 mb-3 font-sans">
                   Client Impact
                 </div>
                 <div className="text-sm font-medium text-white leading-relaxed">
@@ -281,7 +309,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
               </div>
 
               <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-7 shadow-xl">
-                <h3 className="font-sans text-xs uppercase tracking-widest text-white/50 mb-5 font-mono">
+                <h3 className="font-sans text-xs uppercase tracking-widest text-white/50 mb-5">
                   Technical Stack
                 </h3>
                 <div className="space-y-5">
@@ -352,7 +380,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
                       </div>
                     </div>
                     <div className="p-5 sm:p-6">
-                      <div className="flex items-center justify-between text-[11px] text-white/40 font-mono mb-1.5">
+                      <div className="flex items-center justify-between text-[11px] text-white/40 font-sans mb-1.5">
                         <span>EXHIBIT 0{index + 1}</span>
                         <span>HIGH RES</span>
                       </div>
@@ -383,7 +411,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
                 className="group inline-flex items-center gap-3 text-right"
               >
                 <div>
-                  <div className="text-[10px] uppercase tracking-wider text-white/40 font-mono">
+                  <div className="text-[10px] uppercase tracking-wider text-white/40 font-sans">
                     Next Case Study
                   </div>
                   <div className="font-sans text-sm font-medium text-white group-hover:text-white/80 transition-colors">
@@ -395,14 +423,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
             )}
           </div>
 
-          <div className="mt-20 pt-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
-            <div>
-              © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
-            </div>
-            <div className="tracking-widest uppercase text-[10px] text-white/35">
-              UNDER VERACIOUS COMMUNITY
-            </div>
-          </div>
+          <Footer />
         </main>
 
         {activePhotoIndex !== null && (

@@ -8,6 +8,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
+import { Footer } from '@/Components/ui/footer';
 import { ProjectCard } from '@/Components/ui/project-card';
 import { ScrambleText } from '@/Components/ui/scramble-text';
 import { projectsData } from '@/data/projectsData';
@@ -141,22 +142,7 @@ export default function Projects({ auth }: PageProps) {
             </div>
           )}
 
-          <div className="mt-20 pt-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
-            <div>
-              Curated by <strong className="font-normal text-white">Anderas Singgih</strong> <span className="font-script text-lg text-white/70 ml-1">craft</span>
-            </div>
-            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-              <span className="tracking-widest uppercase text-[10px] text-white/35">
-                UNDER VERACIOUS COMMUNITY
-              </span>
-              <Link
-                href="/contact"
-                className="text-white hover:underline underline-offset-4"
-              >
-                Start an engineering dialogue →
-              </Link>
-            </div>
-          </div>
+          <Footer />
         </main>
       </div>
     </>

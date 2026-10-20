@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
+import { Footer } from '@/Components/ui/footer';
 import { ScrambleText } from '@/Components/ui/scramble-text';
 import { ArrowRight, Terminal, Cpu, Database, CheckCircle2 } from 'lucide-react';
 
@@ -27,7 +28,7 @@ export default function About({ auth }: PageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             <div className="lg:col-span-5 space-y-8">
               <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-7 sm:p-8 shadow-xl">
-                <div className="text-xs uppercase tracking-widest text-white/40 mb-4 font-mono">
+                <div className="text-xs uppercase tracking-widest text-white/40 mb-4 font-sans">
                   Engineering Philosophy
                 </div>
                 <div className="space-y-4 text-sm text-white/65 font-light leading-relaxed text-justify">
@@ -100,14 +101,14 @@ export default function About({ auth }: PageProps) {
                 <h2 className="font-sans text-xl sm:text-2xl font-normal text-white">
                   Experience <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">&</span> milestones
                 </h2>
-                <span className="font-mono text-xs text-white/40">2022 — PRESENT</span>
+                <span className="font-sans text-xs text-white/40">2022 — PRESENT</span>
               </div>
 
               <div className="space-y-6 font-sans">
                 <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-7 sm:p-8 shadow-xl">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-sans text-white/50 mb-3">
                     <span className="font-medium text-white/90">FULLSTACK SOFTWARE DEVELOPER</span>
-                    <span className="font-mono text-[11px] text-white/40">2024 — PRESENT</span>
+                    <span className="font-sans text-[11px] text-white/40">2024 — PRESENT</span>
                   </div>
                   <h3 className="text-lg font-normal text-white">Independent & Client Engineering</h3>
                   <p className="mt-3 text-xs sm:text-sm text-white/60 font-light text-justify leading-relaxed">
@@ -125,7 +126,7 @@ export default function About({ auth }: PageProps) {
                 <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-7 sm:p-8 shadow-xl">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-sans text-white/50 mb-3">
                     <span className="font-medium text-white/90">WEB & SYSTEMS DEVELOPER</span>
-                    <span className="font-mono text-[11px] text-white/40">2022 — 2024</span>
+                    <span className="font-sans text-[11px] text-white/40">2022 — 2024</span>
                   </div>
                   <h3 className="text-lg font-normal text-white">Enterprise Systems & Integrations</h3>
                   <p className="mt-3 text-xs sm:text-sm text-white/60 font-light text-justify leading-relaxed">
@@ -141,7 +142,7 @@ export default function About({ auth }: PageProps) {
                 </div>
 
                 <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-7 sm:p-8 shadow-xl">
-                  <div className="text-xs uppercase tracking-widest text-white/40 mb-3 font-mono">
+                  <div className="text-xs uppercase tracking-widest text-white/40 mb-3 font-sans">
                     Core Technical Competencies
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans text-white/70">
@@ -167,14 +168,7 @@ export default function About({ auth }: PageProps) {
             </div>
           </div>
 
-          <div className="mt-20 pt-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
-            <div>
-              © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
-            </div>
-            <div className="tracking-widest uppercase text-[10px] text-white/35">
-              UNDER VERACIOUS COMMUNITY
-            </div>
-          </div>
+          <Footer />
         </main>
       </div>
     </>

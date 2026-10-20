@@ -157,7 +157,7 @@ export function ProjectCard({ project, layout = "editorial", className }: Projec
             <Layers className="h-3.5 w-3.5 text-white/40" />
             <span>{photoCount} Exhibits</span>
           </span>
-          <span className="text-white/40 font-mono">{project.year}</span>
+          <span className="text-white/40 font-sans">{project.year}</span>
         </div>
       </div>
 
@@ -173,7 +173,7 @@ export function ProjectCard({ project, layout = "editorial", className }: Projec
             <span className="bg-black/60 backdrop-blur-md px-2.5 py-1 rounded border border-white/10 group-hover:border-white/30 transition-colors">
               Click to view case study & exhibits
             </span>
-            <span className="bg-black/60 backdrop-blur-md px-2 py-1 rounded border border-white/10 text-white/50 font-mono">
+            <span className="bg-black/60 backdrop-blur-md px-2 py-1 rounded border border-white/10 text-white/50 font-sans">
               1 / {photoCount}
             </span>
           </div>
