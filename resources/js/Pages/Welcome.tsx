@@ -15,6 +15,7 @@ import { MouseTrailCta } from '@/Components/ui/mouse-trail-cta';
 import { KpiStrip, KpiMetric } from '@/Components/ui/kpi-strip';
 import { ProjectCard } from '@/Components/ui/project-card';
 import { CapabilityCard, CapabilityData } from '@/Components/ui/capability-card';
+import { ArchitectureTicker } from '@/Components/ui/architecture-ticker';
 import { ScrambleText } from '@/Components/ui/scramble-text';
 import { projectsData } from '@/data/projectsData';
 
@@ -130,6 +131,8 @@ export default function Welcome({ auth }: PageProps) {
             <KpiStrip metrics={metrics} />
           </div>
         </section>
+
+        <ArchitectureTicker />
 
         <section id="projects" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
