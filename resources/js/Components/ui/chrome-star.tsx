@@ -1,33 +1,25 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
 interface ChromeStarProps {
   className?: string;
 }
 
-export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[500px] aspect-square' }: ChromeStarProps) {
+export function ChromeStar({ className = 'w-full max-w-[440px] sm:max-w-[460px] aspect-square' }: ChromeStarProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasMountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = containerRef.current;
-    const canvasMount = canvasMountRef.current;
-    if (!container || !canvasMount) return;
+    if (!container) return;
 
-    let containerWidth = container.clientWidth || 440;
-    let canvasSize = Math.min(window.innerWidth, Math.max(780, Math.round(containerWidth * 1.85)));
-
-    canvasMount.style.width = `${canvasSize}px`;
-    canvasMount.style.height = `${canvasSize}px`;
+    let width = container.clientWidth || 440;
+    let height = container.clientHeight || 440;
 
     const pixelRatio = Math.min(window.devicePixelRatio, 2.0);
 
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
     camera.position.set(0, 0, 8.5);
 
     const renderer = new THREE.WebGLRenderer({
@@ -36,39 +28,17 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[500px] 
       powerPreference: 'high-performance',
       stencil: false,
     });
-    renderer.setSize(canvasSize, canvasSize);
+    renderer.setClearColor(0x000000, 0);
+    renderer.setSize(width, height);
     renderer.setPixelRatio(pixelRatio);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.35;
 
-    canvasMount.appendChild(renderer.domElement);
+    renderer.domElement.style.position = 'relative';
+    renderer.domElement.style.zIndex = '1';
+    renderer.domElement.style.display = 'block';
 
-    const renderTarget = new THREE.WebGLRenderTarget(
-      canvasSize * pixelRatio,
-      canvasSize * pixelRatio,
-      {
-        samples: 8,
-        type: THREE.HalfFloatType,
-        format: THREE.RGBAFormat,
-        minFilter: THREE.LinearFilter,
-        magFilter: THREE.LinearFilter,
-      }
-    );
-
-    const composer = new EffectComposer(renderer, renderTarget);
-    composer.setPixelRatio(pixelRatio);
-    composer.setSize(canvasSize, canvasSize);
-
-    const renderPass = new RenderPass(scene, camera);
-    composer.addPass(renderPass);
-
-    const bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(canvasSize * pixelRatio, canvasSize * pixelRatio),
-      0.55,
-      0.35,
-      0.85
-    );
-    composer.addPass(bloomPass);
+    container.appendChild(renderer.domElement);
 
     const envCanvas = document.createElement('canvas');
     envCanvas.width = 2048;
@@ -83,41 +53,41 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[500px] 
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, 2048, 1024);
 
-      const topGlow = ctx.createRadialGradient(1024, 60, 0, 1024, 60, 480);
+      const topGlow = ctx.createRadialGradient(1024, 60, 0, 1024, 60, 520);
       topGlow.addColorStop(0, '#ffffff');
-      topGlow.addColorStop(0.2, '#ffffff');
-      topGlow.addColorStop(0.5, 'rgba(240, 248, 255, 0.85)');
-      topGlow.addColorStop(0.8, 'rgba(180, 210, 255, 0.3)');
+      topGlow.addColorStop(0.25, '#ffffff');
+      topGlow.addColorStop(0.55, 'rgba(240, 248, 255, 0.95)');
+      topGlow.addColorStop(0.85, 'rgba(180, 215, 255, 0.35)');
       topGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = topGlow;
-      ctx.fillRect(0, 0, 2048, 520);
+      ctx.fillRect(0, 0, 2048, 560);
 
-      const flare1 = ctx.createRadialGradient(550, 360, 0, 550, 360, 220);
+      const flare1 = ctx.createRadialGradient(550, 340, 0, 550, 340, 260);
       flare1.addColorStop(0, '#ffffff');
-      flare1.addColorStop(0.35, '#ffffff');
-      flare1.addColorStop(0.7, 'rgba(230, 240, 255, 0.5)');
+      flare1.addColorStop(0.4, '#ffffff');
+      flare1.addColorStop(0.75, 'rgba(235, 245, 255, 0.6)');
       flare1.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = flare1;
-      ctx.fillRect(330, 140, 440, 440);
+      ctx.fillRect(290, 80, 520, 520);
 
       const strip1 = ctx.createLinearGradient(400, 0, 640, 0);
       strip1.addColorStop(0, 'rgba(0,0,0,0)');
-      strip1.addColorStop(0.4, 'rgba(255, 255, 255, 0.95)');
+      strip1.addColorStop(0.35, 'rgba(255, 255, 255, 0.98)');
       strip1.addColorStop(0.5, '#ffffff');
-      strip1.addColorStop(0.6, 'rgba(255, 255, 255, 0.95)');
+      strip1.addColorStop(0.65, 'rgba(255, 255, 255, 0.98)');
       strip1.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = strip1;
-      ctx.fillRect(400, 80, 240, 860);
+      ctx.fillRect(400, 40, 240, 940);
 
-      const strip2 = ctx.createLinearGradient(1480, 0, 1700, 0);
+      const strip2 = ctx.createLinearGradient(1480, 0, 1720, 0);
       strip2.addColorStop(0, 'rgba(0,0,0,0)');
       strip2.addColorStop(0.5, '#ffffff');
       strip2.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = strip2;
-      ctx.fillRect(1480, 120, 220, 800);
+      ctx.fillRect(1480, 80, 240, 880);
 
       const horizonGlint = ctx.createLinearGradient(0, 480, 0, 540);
-      horizonGlint.addColorStop(0, 'rgba(255,255,255,0.85)');
+      horizonGlint.addColorStop(0, 'rgba(255,255,255,0.9)');
       horizonGlint.addColorStop(0.5, '#ffffff');
       horizonGlint.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = horizonGlint;
@@ -127,6 +97,61 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[500px] 
     const envTexture = new THREE.CanvasTexture(envCanvas);
     envTexture.mapping = THREE.EquirectangularReflectionMapping;
     scene.environment = envTexture;
+
+    const flareCanvas = document.createElement('canvas');
+    flareCanvas.width = 512;
+    flareCanvas.height = 512;
+    const fCtx = flareCanvas.getContext('2d');
+    if (fCtx) {
+      const cx = 256;
+      const cy = 256;
+
+      const coreGlow = fCtx.createRadialGradient(cx, cy, 0, cx, cy, 220);
+      coreGlow.addColorStop(0, '#ffffff');
+      coreGlow.addColorStop(0.1, 'rgba(255, 255, 255, 1)');
+      coreGlow.addColorStop(0.3, 'rgba(230, 245, 255, 0.65)');
+      coreGlow.addColorStop(0.65, 'rgba(170, 210, 255, 0.18)');
+      coreGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      fCtx.fillStyle = coreGlow;
+      fCtx.fillRect(0, 0, 512, 512);
+
+      const hStreak = fCtx.createLinearGradient(0, cy, 512, cy);
+      hStreak.addColorStop(0, 'rgba(0,0,0,0)');
+      hStreak.addColorStop(0.3, 'rgba(210, 235, 255, 0.25)');
+      hStreak.addColorStop(0.48, 'rgba(255, 255, 255, 0.98)');
+      hStreak.addColorStop(0.5, '#ffffff');
+      hStreak.addColorStop(0.52, 'rgba(255, 255, 255, 0.98)');
+      hStreak.addColorStop(0.7, 'rgba(210, 235, 255, 0.25)');
+      hStreak.addColorStop(1, 'rgba(0,0,0,0)');
+      fCtx.fillStyle = hStreak;
+      fCtx.fillRect(0, cy - 8, 512, 16);
+
+      const vStreak = fCtx.createLinearGradient(cx, 0, cx, 512);
+      vStreak.addColorStop(0, 'rgba(0,0,0,0)');
+      vStreak.addColorStop(0.32, 'rgba(210, 235, 255, 0.25)');
+      vStreak.addColorStop(0.48, 'rgba(255, 255, 255, 0.98)');
+      vStreak.addColorStop(0.5, '#ffffff');
+      vStreak.addColorStop(0.52, 'rgba(255, 255, 255, 0.98)');
+      vStreak.addColorStop(0.68, 'rgba(210, 235, 255, 0.25)');
+      vStreak.addColorStop(1, 'rgba(0,0,0,0)');
+      fCtx.fillStyle = vStreak;
+      fCtx.fillRect(cx - 8, 0, 16, 512);
+
+      fCtx.save();
+      fCtx.translate(cx, cy);
+      fCtx.rotate(Math.PI / 4);
+      const dStreak = fCtx.createLinearGradient(-240, 0, 240, 0);
+      dStreak.addColorStop(0, 'rgba(0,0,0,0)');
+      dStreak.addColorStop(0.5, 'rgba(255, 255, 255, 0.85)');
+      dStreak.addColorStop(1, 'rgba(0,0,0,0)');
+      fCtx.fillStyle = dStreak;
+      fCtx.fillRect(-240, -5, 480, 10);
+
+      fCtx.rotate(Math.PI / 2);
+      fCtx.fillRect(-240, -5, 480, 10);
+      fCtx.restore();
+    }
+    const flareTexture = new THREE.CanvasTexture(flareCanvas);
 
     const shape = new THREE.Shape();
     const tip1R = 2.85;
@@ -175,35 +200,67 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[500px] 
     geometry.computeVertexNormals();
 
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0xdde3ed,
+      color: 0xffffff,
       metalness: 1.0,
-      roughness: 0.025,
+      roughness: 0.005,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.015,
+      clearcoatRoughness: 0.005,
       reflectivity: 1.0,
-      envMapIntensity: 2.2,
+      envMapIntensity: 3.2,
     });
 
     const mesh = new THREE.Mesh(geometry, material);
-    mesh.scale.set(0.92, 0.92, 0.92);
+    mesh.scale.set(0.72, 0.72, 0.72);
     scene.add(mesh);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
+    const centerFlareMaterial = new THREE.SpriteMaterial({
+      map: flareTexture,
+      blending: THREE.AdditiveBlending,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.85,
+    });
+    const centerFlare = new THREE.Sprite(centerFlareMaterial);
+    centerFlare.scale.set(3.4, 3.4, 1.0);
+    centerFlare.position.set(0, 0, 0.3);
+    mesh.add(centerFlare);
+
+    const tipFlares = [
+      { r: tip1R, a: Math.PI * 0.25, baseScale: 1.5 },
+      { r: tip2R, a: Math.PI * 0.75, baseScale: 1.1 },
+      { r: tip1R, a: Math.PI * 1.25, baseScale: 1.5 },
+      { r: tip2R, a: Math.PI * 1.75, baseScale: 1.1 },
+    ].map((item) => {
+      const tipMat = new THREE.SpriteMaterial({
+        map: flareTexture,
+        blending: THREE.AdditiveBlending,
+        transparent: true,
+        depthWrite: false,
+        opacity: 0.7,
+      });
+      const tipSprite = new THREE.Sprite(tipMat);
+      tipSprite.scale.set(item.baseScale, item.baseScale, 1.0);
+      tipSprite.position.set(Math.cos(item.a) * item.r, Math.sin(item.a) * item.r, 0.25);
+      mesh.add(tipSprite);
+      return { sprite: tipSprite, baseScale: item.baseScale };
+    });
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 4.2);
     keyLight.position.set(4, 5, 4);
     scene.add(keyLight);
 
-    const glintLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    const glintLight = new THREE.DirectionalLight(0xffffff, 3.2);
     glintLight.position.set(-2, 3, 5);
     scene.add(glintLight);
 
-    const fillLight = new THREE.DirectionalLight(0xa0b4c8, 1.2);
+    const fillLight = new THREE.DirectionalLight(0xb0c4de, 1.6);
     fillLight.position.set(-4, -3, 2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(0xffffff, 2.5, 15);
+    const rimLight = new THREE.PointLight(0xffffff, 3.5, 18);
     rimLight.position.set(0, 0, -4.0);
     scene.add(rimLight);
 
@@ -295,22 +352,31 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[500px] 
       mesh.position.y = Math.sin(elapsedTime * 1.5) * 0.04;
       mesh.rotation.z = Math.sin(elapsedTime * 0.7) * 0.04;
 
-      composer.render();
+      const pulse = 1.0 + Math.sin(elapsedTime * 2.2) * 0.12;
+      centerFlare.scale.set(3.4 * pulse, 3.4 * pulse, 1.0);
+      centerFlareMaterial.opacity = 0.72 + Math.sin(elapsedTime * 2.8) * 0.18;
+
+      tipFlares.forEach((item, idx) => {
+        const glint = Math.sin(elapsedTime * 3.2 + idx * 1.57 + mesh.rotation.y * 2.5);
+        const intensity = Math.max(0.15, Math.pow((glint + 1) / 2, 3));
+        item.sprite.material.opacity = intensity * 0.95;
+        item.sprite.scale.set(item.baseScale * (0.8 + intensity * 0.7), item.baseScale * (0.8 + intensity * 0.7), 1.0);
+      });
+
+      renderer.render(scene, camera);
     };
 
     animate();
 
     const handleResize = () => {
-      if (!container || !canvasMount) return;
-      containerWidth = container.clientWidth || 440;
-      canvasSize = Math.min(window.innerWidth, Math.max(780, Math.round(containerWidth * 1.85)));
+      if (!container) return;
+      width = container.clientWidth || 440;
+      height = container.clientHeight || 440;
 
-      canvasMount.style.width = `${canvasSize}px`;
-      canvasMount.style.height = `${canvasSize}px`;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
 
-      renderer.setSize(canvasSize, canvasSize);
-      composer.setSize(canvasSize, canvasSize);
-      bloomPass.resolution.set(canvasSize * pixelRatio, canvasSize * pixelRatio);
+      renderer.setSize(width, height);
     };
 
     const resizeObserver = new ResizeObserver(handleResize);
@@ -324,34 +390,31 @@ export function ChromeStar({ className = 'w-full max-w-[480px] sm:max-w-[500px] 
       cancelAnimationFrame(animationFrameId);
       resizeObserver.disconnect();
 
-      if (canvasMount.contains(renderer.domElement)) {
-        canvasMount.removeChild(renderer.domElement);
+      if (container.contains(renderer.domElement)) {
+        container.removeChild(renderer.domElement);
       }
 
       geometry.dispose();
       material.dispose();
       envTexture.dispose();
-      renderTarget.dispose();
+      flareTexture.dispose();
+      centerFlareMaterial.dispose();
+      tipFlares.forEach((item) => item.sprite.material.dispose());
       renderer.dispose();
-      composer.dispose();
     };
   }, []);
 
   return (
     <div
       ref={containerRef}
-      className={`relative flex items-center justify-center select-none overflow-visible ${className}`}
+      className={`relative isolate flex items-center justify-center select-none cursor-grab active:cursor-grabbing touch-none ${className}`}
     >
-      <div
-        ref={canvasMountRef}
-        className="absolute pointer-events-none flex items-center justify-center -z-0"
-        style={{
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-        }}
-      />
-      <div className="h-full w-full cursor-grab active:cursor-grabbing touch-none z-10" />
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+        <div className="w-[90%] h-[90%] rounded-full bg-[radial-gradient(circle,_rgba(255,255,255,0.22)_0%,_rgba(215,235,255,0.1)_35%,_rgba(150,190,255,0.03)_60%,_transparent_75%)] blur-2xl animate-pulse" style={{ animationDuration: '4s' }} />
+        <div className="w-[140%] h-[140%] rounded-full bg-[radial-gradient(circle,_rgba(190,220,255,0.08)_0%,_transparent_70%)] blur-3xl" />
+        <div className="w-[150%] h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent blur-sm rotate-12" />
+        <div className="w-[150%] h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent blur-sm -rotate-12" />
+      </div>
     </div>
   );
 }
