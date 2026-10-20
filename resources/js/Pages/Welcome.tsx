@@ -6,20 +6,20 @@ import {
   Terminal, 
   Layers, 
   Cpu, 
-  Sparkles, 
   Mail, 
-  ExternalLink,
-  Code2,
-  Database,
-  Server,
-  Workflow,
-  CheckCircle2,
-  Copy,
-  Check
+  Code2, 
+  Server, 
+  Workflow, 
+  Copy, 
+  Check 
 } from 'lucide-react';
+
+import { BeamsBackground } from '@/Components/ui/beams-background';
 import { MacOsDock, DockApp, DockTile } from '@/Components/ui/mac-os-dock';
-import { MockBrowserWindow } from '@/Components/ui/mock-browser-window';
 import { MouseTrailCta } from '@/Components/ui/mouse-trail-cta';
+import { KpiStrip, KpiMetric } from '@/Components/ui/kpi-strip';
+import { ProjectCard, ProjectData } from '@/Components/ui/project-card';
+import { CapabilityCard, CapabilityData } from '@/Components/ui/capability-card';
 
 function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -29,10 +29,7 @@ function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-
-export default function Welcome({
-  auth,
-}: PageProps) {
+export default function Welcome({ auth }: PageProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const copyEmail = () => {
@@ -40,6 +37,143 @@ export default function Welcome({
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
+
+  // Standardized KPI Metrics
+  const metrics: KpiMetric[] = [
+    {
+      tag: "FULLSTACK CORE",
+      value: "PHP & TS",
+      change: "v8.5 / v5.5",
+      isPositive: true,
+      label: "Laravel 13 · React 18 · Inertia",
+    },
+    {
+      tag: "DEPLOYMENT READY",
+      value: "Optimized",
+      change: "cPanel Ready",
+      isPositive: true,
+      label: "Shared hosting & VPS pipelines",
+    },
+    {
+      tag: "RELIABILITY",
+      value: "99.9%",
+      change: "SLA Compliant",
+      isPositive: true,
+      label: "Clean architecture & typing",
+    },
+    {
+      tag: "EXPERIENCE",
+      value: "3+ Years",
+      change: "Active Build",
+      isPositive: true,
+      label: "Enterprise & modern SaaS",
+    },
+  ];
+
+  // Standardized Projects Showcase Data
+  const projects: ProjectData[] = [
+    {
+      id: "omnipulse",
+      category: "TELEMETRY & MONITORING",
+      title: "OmniPulse — Cloud Infrastructure Telemetry",
+      description:
+        "High-performance incident management and real-time network telemetry system. Provides proactive fault detection, SLA tracking, and ticket escalation workflows.",
+      url: "https://omni-analytics.internal",
+      tags: ["Laravel 13", "React", "Inertia.js", "Tailwind CSS", "MySQL"],
+      liveUrl: "#",
+      stats: {
+        label: "NODE LATENCY",
+        value: "14ms",
+        sub: "+0.15% MoM",
+      },
+      metricsSnippet: (
+        <div className="mt-3 flex items-end gap-1 h-7">
+          {[45, 60, 52, 80, 72, 88, 78, 92, 100, 90, 85, 96].map((val, i) => (
+            <div
+              key={i}
+              className="flex-1 rounded-t-sm bg-white/20 hover:bg-emerald-400 transition-colors"
+              style={{ height: `${val}%` }}
+            />
+          ))}
+        </div>
+      ),
+    },
+    {
+      id: "vaultui",
+      category: "DESIGN SYSTEM & INTERACTIVE UI",
+      title: "VaultUI Studio — Precision Component Suite",
+      description:
+        "A collection of studio-grade interactive controls, canvas animations, and responsive layouts designed for high-end web applications and developer tools.",
+      url: "https://vault-components.anderas.id",
+      tags: ["React 18", "TypeScript", "Motion", "Tailwind CSS"],
+      liveUrl: "#",
+      stats: {
+        label: "DESIGN SYSTEM",
+        value: "60fps",
+        sub: "Zero Jank",
+      },
+      metricsSnippet: (
+        <div className="mt-3 flex items-center gap-1.5 font-mono text-[10px]">
+          <span className="flex-1 rounded bg-white/[0.06] py-1 text-center text-white/70">
+            Dock
+          </span>
+          <span className="flex-1 rounded bg-emerald-500/10 py-1 text-center text-emerald-400">
+            Beams
+          </span>
+          <span className="flex-1 rounded bg-white/[0.06] py-1 text-center text-white/70">
+            Browser
+          </span>
+        </div>
+      ),
+    },
+    {
+      id: "netportal",
+      category: "ENTERPRISE AUTOMATION",
+      title: "NetPortal B2B — Corporate Dispatch & SLA",
+      description:
+        "Multi-tenant corporate operations portal with automated SLA calculations, WhatsApp notification hooks, role-based security, and report generation.",
+      url: "https://portal-b2b.client.co.id",
+      tags: ["PHP 8.5", "Laravel Breeze", "MySQL", "REST API"],
+      liveUrl: "#",
+      stats: {
+        label: "AUTOMATION",
+        value: "100%",
+        sub: "Automated",
+      },
+      metricsSnippet: (
+        <div className="mt-3">
+          <div className="h-1.5 w-full bg-white/[0.08] rounded-full overflow-hidden">
+            <div className="h-full bg-emerald-400 rounded-full w-full" />
+          </div>
+        </div>
+      ),
+    },
+  ];
+
+  // Standardized Capabilities Data
+  const capabilities: CapabilityData[] = [
+    {
+      title: "Backend & Systems",
+      description:
+        "Clean, robust business logic with strict typing, secure authentications, and relational database designs.",
+      icon: <Server className="h-4 w-4 text-sky-400" />,
+      tags: ["PHP 8.5", "Laravel 13", "RESTful APIs", "MySQL", "PostgreSQL", "Queue Workers"],
+    },
+    {
+      title: "Frontend & Interaction",
+      description:
+        "Single-page apps, responsive interfaces, micro-interactions, and accessible UI with zero unnecessary bloat.",
+      icon: <Code2 className="h-4 w-4 text-emerald-400" />,
+      tags: ["React 18", "TypeScript", "Inertia.js", "Tailwind CSS", "Motion", "Vite"],
+    },
+    {
+      title: "Hosting & Operations",
+      description:
+        "Deployment setups across shared hosting cPanel environments, Linux servers, and Git-driven deployment pipelines.",
+      icon: <Workflow className="h-4 w-4 text-amber-400" />,
+      tags: ["cPanel / Shared Hosting", "Apache / Nginx", "Git", "Composer", "npm / Vite"],
+    },
+  ];
 
   // Dock items
   const dockItems: DockApp[] = [
@@ -100,434 +234,206 @@ export default function Welcome({
     <>
       <Head title="Anderas Singgih — Fullstack Engineer & Systems Developer" />
 
-      {/* Main Container */}
-      <div className="relative min-h-screen bg-[#08090d] text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-36">
+      {/* Cinematic Beams Background Wrapper */}
+      <BeamsBackground intensity="subtle">
         
-        {/* Subtle grid background */}
-        <div 
-          className="pointer-events-none fixed inset-0 z-0 opacity-[0.035]"
-          style={{
-            backgroundImage: `linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)`,
-            backgroundSize: '40px 40px',
-          }}
-        />
-
-        {/* Top Minimal Navigation Bar */}
-        <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#08090d]/80 backdrop-blur-md">
-          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-            
-            {/* Identity / Monogram */}
-            <div className="flex items-center gap-3">
-              <span className="font-sans text-sm font-bold tracking-tight text-white">
-                AS<span className="text-white/40 font-mono">.2026</span>
-              </span>
-              <span className="hidden sm:inline-block h-3 w-px bg-white/20" />
-              <span className="hidden sm:inline-block font-mono text-[11px] text-white/50 tracking-wider">
-                ANDINI ERASINGGIH
-              </span>
-            </div>
-
-            {/* Live Status Pill */}
-            <div className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/[0.06] px-3 py-1 font-mono text-[11px] text-emerald-400">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <span>AVAILABLE FOR WORK</span>
-            </div>
-
-            {/* Right Meta Info */}
-            <div className="flex items-center gap-4 text-xs font-mono text-white/60">
-              <span className="hidden md:inline-block">JAKARTA / GMT+7</span>
-              <a 
-                href="#contact" 
-                className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-white/80 transition-colors hover:border-white/30 hover:text-white"
-              >
-                CONNECT
-              </a>
-            </div>
-          </div>
-        </header>
-
-        {/* Hero Section */}
-        <section id="hero" className="relative z-10 mx-auto max-w-6xl px-6 pt-20 pb-16">
-          <div className="max-w-3xl">
-            {/* Archival metadata tag */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-white/50">
-              <span>[ INDEX // 01 ]</span>
-              <span>·</span>
-              <span>FULLSTACK SYSTEMS & DIGITAL CRAFT</span>
-            </div>
-
-            {/* Headline with Arial base + subtle Luxury Font accent */}
-            <h1 className="font-sans text-4xl sm:text-6xl font-normal leading-[1.08] tracking-tight text-white">
-              Engineering <span className="font-luxury italic font-medium text-white/95">high-precision</span> software & contemporary web products.
-            </h1>
-
-            {/* Lead description */}
-            <p className="mt-6 font-sans text-base sm:text-lg leading-relaxed text-white/60 max-w-2xl font-light">
-              Hi, I'm <strong className="font-normal text-white">Anderas Singgih</strong>. I build scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance and craft.
-            </p>
-
-            {/* Action Buttons */}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <MouseTrailCta 
-                label="Let's build together" 
-                href="#contact"
-              />
-              <a
-                href="#projects"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white/80 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
-              >
-                <span>View Archive</span>
-                <span className="font-mono text-white/40">↓</span>
-              </a>
-            </div>
-          </div>
-
-          {/* KPI Strip / Key Metrics Row */}
-          <div className="mt-20 grid grid-cols-2 gap-3 sm:grid-cols-4 border-t border-b border-white/[0.06] py-6 font-sans">
-            <div className="p-2">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-white/40">
-                PROVEN EXPERTISE
+        {/* Main View Container */}
+        <div className="relative min-h-screen text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-36">
+          
+          {/* Top Header Bar */}
+          <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#08090d]/80 backdrop-blur-md">
+            <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+              
+              {/* Identity Monogram */}
+              <div className="flex items-center gap-3">
+                <span className="font-sans text-sm font-bold tracking-tight text-white">
+                  AS<span className="text-white/40 font-mono">.2026</span>
+                </span>
+                <span className="hidden sm:inline-block h-3 w-px bg-white/20" />
+                <span className="hidden sm:inline-block font-mono text-[11px] text-white/50 tracking-wider">
+                  ANDERAS SINGGIH
+                </span>
               </div>
-              <div className="mt-1 font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-                Full-Stack
+
+              {/* Live Status Pill */}
+              <div className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/[0.06] px-3 py-1 font-mono text-[11px] text-emerald-400">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                </span>
+                <span>AVAILABLE FOR WORK</span>
               </div>
-              <div className="mt-0.5 text-xs text-white/50">
-                PHP · Laravel · React · TS
+
+              {/* Right Meta Info */}
+              <div className="flex items-center gap-4 text-xs font-mono text-white/60">
+                <span className="hidden md:inline-block">JAKARTA / GMT+7</span>
+                <a 
+                  href="#contact" 
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-white/80 transition-colors hover:border-white/30 hover:text-white"
+                >
+                  CONNECT
+                </a>
+              </div>
+            </div>
+          </header>
+
+          {/* Hero Section */}
+          <section id="hero" className="relative z-10 mx-auto max-w-5xl px-6 pt-20 pb-12">
+            <div className="max-w-3xl">
+              
+              {/* Archival metadata badge */}
+              <div className="mb-5 inline-flex items-center gap-2 rounded border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-white/50">
+                <span>[ INDEX // 01 ]</span>
+                <span>·</span>
+                <span>FULLSTACK SYSTEMS & DIGITAL CRAFT</span>
+              </div>
+
+              {/* Main Headline: Arial base + subtle Luxury Font accent */}
+              <h1 className="font-sans text-4xl sm:text-6xl font-normal leading-[1.08] tracking-tight text-white">
+                Engineering <span className="font-luxury italic font-medium text-white/95">high-precision</span> software & contemporary web products.
+              </h1>
+
+              {/* Lead description */}
+              <p className="mt-5 font-sans text-sm sm:text-base leading-relaxed text-white/60 max-w-2xl font-light">
+                Hi, I'm <strong className="font-normal text-white">Anderas Singgih</strong>. I build scalable fullstack architectures, interactive frontend applications, and clean interfaces with high attention to performance and craft.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <MouseTrailCta 
+                  label="Let's build together" 
+                  href="#contact"
+                />
+                <a
+                  href="#projects"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white/80 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
+                >
+                  <span>View Archive</span>
+                  <span className="font-mono text-white/40">↓</span>
+                </a>
               </div>
             </div>
 
-            <div className="p-2 border-l border-white/[0.06]">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-white/40">
-                SYSTEM ARCHITECTURE
+            {/* Standardized KPI Strip */}
+            <div className="mt-14">
+              <KpiStrip metrics={metrics} />
+            </div>
+          </section>
+
+          {/* Selected Works Section */}
+          <section id="projects" className="relative z-10 mx-auto max-w-5xl px-6 py-14">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-wider text-white/40 mb-1">
+                  [ 02 // SELECTED WORKS ]
+                </div>
+                <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-white">
+                  Curated <span className="font-luxury italic font-medium">projects</span> & releases
+                </h2>
               </div>
-              <div className="mt-1 font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-                Scalable
-              </div>
-              <div className="mt-0.5 text-xs text-white/50">
-                REST API · DB Schema · Auth
-              </div>
+              <p className="font-mono text-xs text-white/45">
+                ACTIVE CASE STUDIES & ARCHITECTURAL RELEASES
+              </p>
             </div>
 
-            <div className="p-2 border-t sm:border-t-0 sm:border-l border-white/[0.06]">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-white/40">
-                DEPLOYMENT READY
-              </div>
-              <div className="mt-1 font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-                Optimized
-              </div>
-              <div className="mt-0.5 text-xs text-white/50">
-                cPanel · VPS · Cloud Native
-              </div>
+            {/* Standardized Project Cards */}
+            <div className="space-y-8">
+              {projects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
             </div>
+          </section>
 
-            <div className="p-2 border-t sm:border-t-0 sm:border-l border-white/[0.06]">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-white/40">
-                INTERFACES
-              </div>
-              <div className="mt-1 font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-                Ultra-Clean
-              </div>
-              <div className="mt-0.5 text-xs text-white/50">
-                Tailwind · Motion · Micro-delight
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Selected Works Section */}
-        <section id="projects" className="relative z-10 mx-auto max-w-6xl px-6 py-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
+          {/* Capabilities & Tech Stack Section */}
+          <section id="stack" className="relative z-10 mx-auto max-w-5xl px-6 py-14 border-t border-white/[0.06]">
+            <div className="mb-8">
               <div className="font-mono text-[11px] uppercase tracking-wider text-white/40 mb-1">
-                [ 02 // SELECTED WORKS ]
+                [ 03 // TECHNICAL CAPABILITIES ]
               </div>
-              <h2 className="font-sans text-3xl font-normal tracking-tight text-white">
-                Curated <span className="font-luxury italic font-medium">projects</span> & releases
+              <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-white">
+                Core <span className="font-luxury italic font-medium">technologies</span> & disciplines
               </h2>
             </div>
-            <p className="font-mono text-xs text-white/50">
-              EXPLORE ACTIVE BUILDS AND ARCHITECTURAL CASE STUDIES
-            </p>
-          </div>
 
-          {/* Project Showcases */}
-          <div className="space-y-12">
-            
-            {/* Project 1 */}
-            <MockBrowserWindow
-              url="https://omni-analytics.internal"
-              title="OmniPulse — Cloud Infrastructure & Metrics Telemetry"
-              tags={["Laravel 13", "React", "Inertia.js", "Tailwind CSS", "MySQL"]}
-              liveUrl="#"
-            >
-              <div className="p-6 sm:p-8">
-                <div className="flex flex-col md:flex-row gap-6 items-start justify-between">
-                  <div className="max-w-md">
-                    <span className="inline-block rounded-full border border-sky-500/20 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[10px] text-sky-400 mb-3">
-                      ENTERPRISE MONITORING
-                    </span>
-                    <h3 className="font-sans text-xl font-medium text-white">
-                      Real-time Network Telemetry & Incident Dispatch
-                    </h3>
-                    <p className="mt-2 text-sm text-white/60 leading-relaxed font-light">
-                      Engineered a real-time event pipeline for network performance monitoring, automated ticket escalation, and system health status tracking.
-                    </p>
-                  </div>
-
-                  {/* UI Preview Card */}
-                  <div className="w-full md:w-80 rounded-xl border border-white/[0.08] bg-[#12131b] p-4 shadow-xl">
-                    <div className="flex items-center justify-between text-xs font-mono text-white/50 pb-2 border-b border-white/[0.06]">
-                      <span>NODE LATENCY</span>
-                      <span className="text-emerald-400">12ms · HEALTHY</span>
-                    </div>
-                    <div className="mt-3 flex items-baseline justify-between">
-                      <span className="font-sans text-2xl font-bold text-white">99.98%</span>
-                      <span className="font-mono text-xs text-emerald-400">+0.12% MoM</span>
-                    </div>
-                    {/* Simulated mini chart bars */}
-                    <div className="mt-3 flex items-end gap-1 h-8">
-                      {[40, 65, 55, 80, 70, 90, 85, 95, 100, 92, 88, 96].map((val, i) => (
-                        <div 
-                          key={i} 
-                          className="flex-1 rounded-t-sm bg-white/20 hover:bg-emerald-400 transition-colors"
-                          style={{ height: `${val}%` }} 
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </MockBrowserWindow>
-
-            {/* Project 2 */}
-            <MockBrowserWindow
-              url="https://vault-components.anderas.id"
-              title="VaultUI Studio — High-fidelity Fintech & Trading Component Kit"
-              tags={["React 18", "TypeScript", "Motion", "Tailwind"]}
-              liveUrl="#"
-            >
-              <div className="p-6 sm:p-8">
-                <div className="flex flex-col md:flex-row gap-6 items-start justify-between">
-                  <div className="max-w-md">
-                    <span className="inline-block rounded-full border border-amber-500/20 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-400 mb-3">
-                      DESIGN SYSTEM & UI VAULT
-                    </span>
-                    <h3 className="font-sans text-xl font-medium text-white">
-                      Precision UI Components & Interactive Micro-animations
-                    </h3>
-                    <p className="mt-2 text-sm text-white/60 leading-relaxed font-light">
-                      A specialized collection of studio-grade interactive controls, canvas animations, and responsive layouts designed for high-end web applications.
-                    </p>
-                  </div>
-
-                  {/* UI Preview Card */}
-                  <div className="w-full md:w-80 rounded-xl border border-white/[0.08] bg-[#12131b] p-4 shadow-xl">
-                    <div className="flex items-center justify-between text-xs font-mono text-white/50 pb-2 border-b border-white/[0.06]">
-                      <span>TOKEN ACCENT</span>
-                      <span className="font-mono text-white/70">#08090D · DARK</span>
-                    </div>
-                    <div className="mt-3 flex items-center justify-between gap-2">
-                      <div className="h-9 flex-1 rounded-lg border border-white/10 bg-white/[0.06] flex items-center justify-center font-mono text-xs text-white/80">
-                        Buttons
-                      </div>
-                      <div className="h-9 flex-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 flex items-center justify-center font-mono text-xs text-emerald-400">
-                        Charts
-                      </div>
-                      <div className="h-9 flex-1 rounded-lg border border-white/10 bg-white/[0.06] flex items-center justify-center font-mono text-xs text-white/80">
-                        Docks
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </MockBrowserWindow>
-
-            {/* Project 3 */}
-            <MockBrowserWindow
-              url="https://portal-b2b.client.co.id"
-              title="NetPortal B2B — Corporate Management & Trouble Ticket Automation"
-              tags={["PHP 8.5", "Laravel Breeze", "MySQL", "REST API"]}
-              liveUrl="#"
-            >
-              <div className="p-6 sm:p-8">
-                <div className="flex flex-col md:flex-row gap-6 items-start justify-between">
-                  <div className="max-w-md">
-                    <span className="inline-block rounded-full border border-purple-500/20 bg-purple-500/10 px-2.5 py-0.5 font-mono text-[10px] text-purple-400 mb-3">
-                      ENTERPRISE PORTAL
-                    </span>
-                    <h3 className="font-sans text-xl font-medium text-white">
-                      Automated SLA Auditing & Multi-tenant Dispatch
-                    </h3>
-                    <p className="mt-2 text-sm text-white/60 leading-relaxed font-light">
-                      Built for high-volume enterprise operations: automated report generation, WhatsApp and email hooks, multi-role access control, and SLA calculations.
-                    </p>
-                  </div>
-
-                  {/* UI Preview Card */}
-                  <div className="w-full md:w-80 rounded-xl border border-white/[0.08] bg-[#12131b] p-4 shadow-xl">
-                    <div className="flex items-center justify-between text-xs font-mono text-white/50 pb-2 border-b border-white/[0.06]">
-                      <span>DISPATCH STATUS</span>
-                      <span className="text-emerald-400">SYNCED</span>
-                    </div>
-                    <div className="mt-3 space-y-2">
-                      <div className="flex items-center justify-between text-xs text-white/70">
-                        <span>Incident Tickets</span>
-                        <span className="font-mono text-white">100% Processed</span>
-                      </div>
-                      <div className="h-1.5 w-full bg-white/[0.06] rounded-full overflow-hidden">
-                        <div className="h-full bg-white/80 rounded-full w-full" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </MockBrowserWindow>
-
-          </div>
-        </section>
-
-        {/* Capabilities & Tech Stack Section */}
-        <section id="stack" className="relative z-10 mx-auto max-w-6xl px-6 py-16 border-t border-white/[0.06]">
-          <div className="mb-10">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-white/40 mb-1">
-              [ 03 // TECHNICAL CAPABILITIES ]
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {capabilities.map((cap, idx) => (
+                <CapabilityCard key={idx} data={cap} />
+              ))}
             </div>
-            <h2 className="font-sans text-3xl font-normal tracking-tight text-white">
-              Core <span className="font-luxury italic font-medium">technologies</span> & architectural disciplines
-            </h2>
-          </div>
+          </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            
-            {/* Backend Column */}
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0d0e14] p-6 transition-colors hover:border-white/[0.15]">
-              <div className="flex items-center gap-2.5 text-white mb-4">
-                <Server className="h-5 w-5 text-sky-400" />
-                <h3 className="font-sans font-semibold text-base">Backend & Systems</h3>
-              </div>
-              <p className="text-xs text-white/60 leading-relaxed font-light mb-6">
-                Clean, robust business logic with strict typing, secure authentications, and relational database designs.
+          {/* Contact Section */}
+          <section id="contact" className="relative z-10 mx-auto max-w-5xl px-6 py-16 border-t border-white/[0.06]">
+            <div className="rounded-[24px] border border-white/[0.08] bg-gradient-to-b from-[#111219]/90 to-[#0a0b10]/95 p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-2xl backdrop-blur-md">
+              <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+                [ 04 // GET IN TOUCH ]
+              </span>
+              <h2 className="mt-3 font-sans text-2xl sm:text-4xl font-normal tracking-tight text-white">
+                Ready to start a <span className="font-luxury italic font-medium">conversation?</span>
+              </h2>
+              <p className="mx-auto mt-3 max-w-md text-xs sm:text-sm text-white/60 font-light leading-relaxed">
+                Available for fullstack development, freelance contracts, or engineering collaborations. Feel free to reach out directly.
               </p>
-              <div className="flex flex-wrap gap-1.5 font-mono text-xs">
-                {["PHP 8.5", "Laravel 13", "RESTful APIs", "MySQL", "PostgreSQL", "Queue Workers", "Eloquent ORM"].map((item) => (
-                  <span key={item} className="rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-white/80">
-                    {item}
-                  </span>
-                ))}
+
+              <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/20 bg-white px-7 font-sans text-xs font-semibold uppercase tracking-wider text-black shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="h-4 w-4 text-emerald-600" />
+                      <span>Email Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4 text-black/70" />
+                      <span>anderasinggih@gmail.com</span>
+                    </>
+                  )}
+                </button>
+
+                <a
+                  href="https://github.com/anderasinggih"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+                >
+                  <GithubIcon className="h-4 w-4" />
+                  <span>GitHub Profile</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-white/50" />
+                </a>
               </div>
             </div>
 
-            {/* Frontend Column */}
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0d0e14] p-6 transition-colors hover:border-white/[0.15]">
-              <div className="flex items-center gap-2.5 text-white mb-4">
-                <Code2 className="h-5 w-5 text-emerald-400" />
-                <h3 className="font-sans font-semibold text-base">Frontend & Interaction</h3>
+            {/* Footer metadata */}
+            <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-white/40 border-t border-white/[0.04] pt-6">
+              <div>
+                © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
               </div>
-              <p className="text-xs text-white/60 leading-relaxed font-light mb-6">
-                Single-page apps, responsive interfaces, micro-interactions, and accessible UI with zero unnecessary bloat.
-              </p>
-              <div className="flex flex-wrap gap-1.5 font-mono text-xs">
-                {["React 18", "TypeScript", "Inertia.js", "Tailwind CSS", "Motion / Animations", "Vite", "Next.js"].map((item) => (
-                  <span key={item} className="rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-white/80">
-                    {item}
-                  </span>
-                ))}
+              <div className="flex items-center gap-4">
+                <span>LARAVEL 13</span>
+                <span>·</span>
+                <span>REACT 18</span>
+                <span>·</span>
+                <span>BEAMS BACKGROUND</span>
+                <span>·</span>
+                <span>ARIAL TYPOGRAPHY</span>
               </div>
             </div>
+          </section>
 
-            {/* Tooling & Hosting */}
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0d0e14] p-6 transition-colors hover:border-white/[0.15]">
-              <div className="flex items-center gap-2.5 text-white mb-4">
-                <Workflow className="h-5 w-5 text-amber-400" />
-                <h3 className="font-sans font-semibold text-base">Hosting & Operations</h3>
-              </div>
-              <p className="text-xs text-white/60 leading-relaxed font-light mb-6">
-                Deployment setups across shared hosting cPanel environments, Linux servers, and Git-driven deployment pipelines.
-              </p>
-              <div className="flex flex-wrap gap-1.5 font-mono text-xs">
-                {["cPanel / Shared Hosting", "Apache / Nginx", "Git / GitHub Actions", "Composer", "npm / Vite Bundling", "Linux CLI"].map((item) => (
-                  <span key={item} className="rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-white/80">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section id="contact" className="relative z-10 mx-auto max-w-6xl px-6 py-20 border-t border-white/[0.06]">
-          <div className="rounded-3xl border border-white/[0.08] bg-gradient-to-b from-[#111219] to-[#0a0b10] p-8 sm:p-14 text-center max-w-3xl mx-auto shadow-2xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
-              [ 04 // GET IN TOUCH ]
-            </span>
-            <h2 className="mt-3 font-sans text-3xl sm:text-5xl font-normal tracking-tight text-white">
-              Ready to start a <span className="font-luxury italic font-medium">conversation?</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-lg text-sm sm:text-base text-white/60 font-light leading-relaxed">
-              Available for fullstack development, freelance contracts, or engineering collaborations. Feel free to reach out directly.
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white px-8 font-sans text-xs font-semibold uppercase tracking-wider text-black shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="h-4 w-4 text-emerald-600" />
-                    <span>Email Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4 text-black/70" />
-                    <span>anderasinggih@gmail.com</span>
-                  </>
-                )}
-              </button>
-
-              <a
-                href="https://github.com/anderasinggih"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-6 font-sans text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
-              >
-                <GithubIcon className="h-4 w-4" />
-                <span>GitHub Profile</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-white/50" />
-              </a>
-            </div>
+          {/* Floating macOS Dock at Bottom Center */}
+          <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
+            <MacOsDock 
+              items={dockItems}
+              activeIds={["hero"]}
+            />
           </div>
 
-          {/* Footer credits */}
-          <div className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-white/40 border-t border-white/[0.04] pt-6">
-            <div>
-              © 2026 ANDERAS SINGGIH. ALL RIGHTS RESERVED.
-            </div>
-            <div className="flex items-center gap-4">
-              <span>LARAVEL 13</span>
-              <span>·</span>
-              <span>REACT 18</span>
-              <span>·</span>
-              <span>ARIAL TYPOGRAPHY</span>
-            </div>
-          </div>
-        </section>
-
-        {/* Floating macOS Dock at Bottom Center */}
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
-          <MacOsDock 
-            items={dockItems}
-            activeIds={["hero"]}
-          />
         </div>
-
-      </div>
+      </BeamsBackground>
     </>
   );
 }

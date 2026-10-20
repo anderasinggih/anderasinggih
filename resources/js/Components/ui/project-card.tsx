@@ -1,0 +1,71 @@
+import React from "react";
+import { MockBrowserWindow } from "./mock-browser-window";
+import { cn } from "@/lib/utils";
+
+export interface ProjectData {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  url: string;
+  tags: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+  stats?: {
+    label: string;
+    value: string;
+    sub: string;
+  };
+  metricsSnippet?: React.ReactNode;
+}
+
+interface ProjectCardProps {
+  project: ProjectData;
+  className?: string;
+}
+
+export function ProjectCard({ project, className }: ProjectCardProps) {
+  return (
+    <MockBrowserWindow
+      url={project.url}
+      title={project.title}
+      tags={project.tags}
+      liveUrl={project.liveUrl}
+      className={cn("w-full", className)}
+    >
+      <div className="p-6 sm:p-7">
+        <div className="flex flex-col md:flex-row gap-6 items-start justify-between">
+          <div className="flex-1 max-w-lg">
+            <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/60 mb-3">
+              {project.category}
+            </span>
+            <h3 className="font-sans text-xl sm:text-2xl font-normal tracking-tight text-white">
+              {project.title}
+            </h3>
+            <p className="mt-2.5 text-xs sm:text-sm text-white/60 leading-relaxed font-light">
+              {project.description}
+            </p>
+          </div>
+
+          {project.stats && (
+            <div className="w-full md:w-72 shrink-0 rounded-xl border border-white/[0.08] bg-[#12131b]/90 p-4 shadow-xl backdrop-blur-sm">
+              <div className="flex items-center justify-between text-[11px] font-mono text-white/50 pb-2 border-b border-white/[0.06]">
+                <span>{project.stats.label}</span>
+                <span className="text-emerald-400 font-medium">VERIFIED</span>
+              </div>
+              <div className="mt-3 flex items-baseline justify-between">
+                <span className="font-sans text-2xl font-semibold tracking-tight text-white tabular-nums">
+                  {project.stats.value}
+                </span>
+                <span className="font-mono text-xs text-emerald-400">
+                  {project.stats.sub}
+                </span>
+              </div>
+              {project.metricsSnippet}
+            </div>
+          )}
+        </div>
+      </div>
+    </MockBrowserWindow>
+  );
+}
