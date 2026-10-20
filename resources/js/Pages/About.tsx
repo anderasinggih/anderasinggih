@@ -27,6 +27,30 @@ export default function About({ auth }: PageProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             <div className="lg:col-span-5 space-y-8">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] overflow-hidden shadow-xl">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#040404]">
+                  <img
+                    src="/images/anderas-portrait.jpg"
+                    alt="Anderas Singgih"
+                    className="h-full w-full object-cover grayscale contrast-105 transition-transform duration-700 hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                    <div>
+                      <div className="text-[10px] uppercase tracking-widest text-white/50 font-sans">
+                        Fullstack Software Developer
+                      </div>
+                      <div className="font-sans text-base font-normal text-white">
+                        Anderas Singgih
+                      </div>
+                    </div>
+                    <span className="rounded-full border border-white/15 bg-black/60 px-2.5 py-1 text-[10px] uppercase tracking-wider text-white/60 font-sans backdrop-blur-md">
+                      Indonesia
+                    </span>
+                  </div>
+                </div>
+              </div>
+
               <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-7 sm:p-8 shadow-xl">
                 <div className="text-xs uppercase tracking-widest text-white/40 mb-4 font-sans">
                   Engineering Philosophy
