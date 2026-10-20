@@ -30,7 +30,7 @@ export default function Contact({ auth }: PageProps) {
         <main className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-16 pb-20">
           <div className="max-w-3xl mx-auto text-center pt-8">
             <p className="font-sans text-xs uppercase tracking-widest text-white/40 mb-2">
-              Direct <span className="font-script text-base text-white/50 lowercase">inquiries</span>
+              Direct Inquiries
             </p>
             <h1 className="mt-3 font-sans text-3xl sm:text-5xl lg:text-6xl font-normal leading-tight tracking-tight text-white">
               Initiate a <span className="font-script text-4xl sm:text-6xl text-white/85 lowercase">dialogue</span> with anderas

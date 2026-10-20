@@ -100,7 +100,7 @@ export default function Welcome({ auth }: PageProps) {
         <section id="hero" className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 pt-16 pb-14">
           <div className="max-w-4xl">
             <p className="mb-4 font-sans text-xs uppercase tracking-widest text-white/50">
-              <ScrambleText text="Fullstack Software Engineer" revealDuration={1000} trigger="mount" /> <span className="font-script text-xl text-white/70 lowercase ml-1">& craftsman</span>
+              <ScrambleText text="Fullstack Software Engineer & Systems Architect" revealDuration={1000} trigger="mount" />
             </p>
 
             <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight text-white">
@@ -151,7 +151,7 @@ export default function Welcome({ auth }: PageProps) {
 
           <div className="space-y-10">
             {projectsData.map((project) => (
-              <ProjectCard key={project.id} project={project} layout="browser" />
+              <ProjectCard key={project.id} project={project} layout="editorial" />
             ))}
           </div>
         </section>

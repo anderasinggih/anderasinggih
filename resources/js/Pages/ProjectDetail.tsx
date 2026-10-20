@@ -1,10 +1,20 @@
 import { Head, Link } from '@inertiajs/react';
 import { PageProps } from '@/types';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Layers, ExternalLink } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { 
+  ArrowLeft, 
+  ArrowRight, 
+  ArrowUpRight, 
+  CheckCircle2, 
+  Layers, 
+  X, 
+  ChevronLeft, 
+  ChevronRight,
+  Maximize2
+} from 'lucide-react';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
-import { MockBrowserWindow } from '@/Components/ui/mock-browser-window';
 import { ScrambleText } from '@/Components/ui/scramble-text';
-import { projectsData } from '@/data/projectsData';
+import { projectsData, ProjectGalleryItem } from '@/data/projectsData';
 
 interface ProjectDetailProps extends PageProps {
   slug: string;
@@ -14,6 +24,59 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
   const project = projectsData.find((p) => p.id === slug) || projectsData[0];
   const nextProjectIndex = (projectsData.findIndex((p) => p.id === project.id) + 1) % projectsData.length;
   const nextProject = projectsData[nextProjectIndex];
+
+  const allPhotos: ProjectGalleryItem[] = [
+    {
+      id: "hero-cover",
+      url: project.coverImage,
+      title: project.title,
+      caption: project.subtitle
+    },
+    ...(project.gallery || [])
+  ];
+
+  const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+
+  const handlePrevPhoto = useCallback(() => {
+    setActivePhotoIndex((prev) => {
+      if (prev === null) return null;
+      return prev === 0 ? allPhotos.length - 1 : prev - 1;
+    });
+  }, [allPhotos.length]);
+
+  const handleNextPhoto = useCallback(() => {
+    setActivePhotoIndex((prev) => {
+      if (prev === null) return null;
+      return prev === allPhotos.length - 1 ? 0 : prev + 1;
+    });
+  }, [allPhotos.length]);
+
+  const handleCloseLightbox = useCallback(() => {
+    setActivePhotoIndex(null);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (activePhotoIndex === null) return;
+      if (e.key === "Escape") handleCloseLightbox();
+      if (e.key === "ArrowLeft") handlePrevPhoto();
+      if (e.key === "ArrowRight") handleNextPhoto();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activePhotoIndex, handleCloseLightbox, handlePrevPhoto, handleNextPhoto]);
+
+  useEffect(() => {
+    if (activePhotoIndex !== null) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [activePhotoIndex]);
 
   return (
     <>
@@ -34,12 +97,12 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
           </div>
 
           <div className="mb-12 max-w-4xl">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 font-sans text-[11px] uppercase tracking-wider text-white/60">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="inline-flex items-center rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 font-sans text-[11px] uppercase tracking-wider text-white/70">
                 <ScrambleText text={project.category} revealDuration={700} trigger="mount" />
               </span>
-              <span className="font-script text-base text-white/50 lowercase">
-                case dossier
+              <span className="text-xs uppercase tracking-wider font-mono text-white/40">
+                Technical Dossier
               </span>
             </div>
 
@@ -52,7 +115,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 sm:p-7 rounded-2xl border border-white/[0.08] bg-[#080808] mb-14 shadow-xl">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 sm:p-7 rounded-2xl border border-white/[0.08] bg-[#070707] mb-14 shadow-xl">
             <div>
               <div className="text-[11px] font-sans uppercase tracking-wider text-white/40 mb-1">
                 Year
@@ -64,7 +127,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
 
             <div>
               <div className="text-[11px] font-sans uppercase tracking-wider text-white/40 mb-1">
-                Role
+                Engineering Role
               </div>
               <div className="text-sm sm:text-base font-medium text-white">
                 {project.role}
@@ -82,7 +145,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
 
             <div>
               <div className="text-[11px] font-sans uppercase tracking-wider text-white/40 mb-1">
-                Architecture
+                Key Stat
               </div>
               <div className="text-sm sm:text-base font-medium text-white">
                 {project.stats.value}
@@ -91,56 +154,86 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
           </div>
 
           <div className="mb-20">
-            <MockBrowserWindow
-              url={project.url}
-              title={project.title}
-              tags={project.tags}
-              liveUrl={project.liveUrl}
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#040404]">
+            <div className="overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#070707] shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
+              <div className="flex items-center justify-between border-b border-white/[0.06] bg-[#0c0c0c] px-6 py-3.5 text-xs font-sans text-white/50">
+                <div className="flex items-center gap-3">
+                  <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-white/80">
+                    {project.category}
+                  </span>
+                  <span className="text-white/40">•</span>
+                  <span>Primary Architectural Exhibit</span>
+                </div>
+
+                <div className="flex items-center gap-4 text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 text-white/50">
+                    <Layers className="h-3.5 w-3.5 text-white/40" />
+                    <span>{allPhotos.length} High-Res Exhibits</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setActivePhotoIndex(0)}
+                    className="inline-flex items-center gap-1 text-white/70 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" />
+                    <span className="hidden sm:inline">Fullscreen</span>
+                  </button>
+                </div>
+              </div>
+
+              <div 
+                onClick={() => setActivePhotoIndex(0)}
+                className="group relative aspect-[16/9] w-full overflow-hidden bg-[#040404] cursor-pointer"
+              >
                 <img
                   src={project.coverImage}
                   alt={project.title}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6 sm:p-10">
-                  <div className="max-w-xl">
-                    <span className="font-script text-2xl sm:text-3xl text-white/90 lowercase">
-                      interface preview
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-6 sm:p-10">
+                  <div className="max-w-2xl">
+                    <span className="font-sans text-[11px] uppercase tracking-wider text-white/60 block mb-1">
+                      Click image to inspect in full resolution ({allPhotos.length} exhibits available)
                     </span>
-                    <h3 className="font-sans text-lg sm:text-2xl font-normal text-white mt-1">
+                    <h3 className="font-sans text-lg sm:text-2xl font-normal text-white">
                       {project.title}
                     </h3>
                   </div>
                 </div>
               </div>
-            </MockBrowserWindow>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 mb-20">
             <div className="lg:col-span-2 space-y-14">
               <section>
                 <h2 className="font-sans text-xl sm:text-2xl font-normal text-white mb-5">
-                  Overview <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">&</span> background
+                  Overview <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">&</span> architectural context
                 </h2>
-                <div className="space-y-5 text-sm sm:text-base text-white/65 font-light leading-relaxed text-justify">
-                  {project.overview.map((paragraph, idx) => (
-                    <p key={idx}>{paragraph}</p>
+                <div className="space-y-4">
+                  {project.overview.map((para, idx) => (
+                    <p key={idx} className="font-sans text-sm sm:text-base text-white/65 font-light leading-relaxed text-justify">
+                      {para}
+                    </p>
                   ))}
                 </div>
               </section>
 
               <section>
                 <h2 className="font-sans text-xl sm:text-2xl font-normal text-white mb-5">
-                  The <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">challenges</span>
+                  Engineering <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">challenges</span>
                 </h2>
-                <div className="space-y-4">
-                  {project.challenges.map((c, idx) => (
+                <div className="space-y-3">
+                  {project.challenges.map((item, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl border border-white/[0.06] bg-[#080808] p-5 text-xs sm:text-sm text-white/60 font-light text-justify leading-relaxed"
+                      className="rounded-xl border border-white/[0.06] bg-[#070707] p-5 shadow-lg"
                     >
-                      {c}
+                      <div className="font-sans text-xs uppercase tracking-wider text-white/40 mb-1">
+                        Challenge 0{idx + 1}
+                      </div>
+                      <p className="font-sans text-xs sm:text-sm text-white/70 font-light text-justify leading-relaxed">
+                        {item}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -148,18 +241,25 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
 
               <section>
                 <h2 className="font-sans text-xl sm:text-2xl font-normal text-white mb-5">
-                  Architectural <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">solutions</span>
+                  Applied <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">solutions</span>
                 </h2>
-                <div className="space-y-4">
-                  {project.solutions.map((s, idx) => (
+                <div className="space-y-3">
+                  {project.solutions.map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3.5 rounded-xl border border-white/[0.06] bg-[#080808] p-5"
+                      className="rounded-xl border border-white/[0.06] bg-[#070707] p-5 shadow-lg flex items-start gap-4"
                     >
-                      <CheckCircle2 className="h-4 w-4 text-white/80 shrink-0 mt-0.5" />
-                      <p className="text-xs sm:text-sm text-white/70 font-light text-justify leading-relaxed">
-                        {s}
-                      </p>
+                      <div className="rounded-full bg-white/[0.06] p-1.5 mt-0.5 shrink-0">
+                        <CheckCircle2 className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <div className="font-sans text-xs uppercase tracking-wider text-white/40 mb-1">
+                          Solution 0{idx + 1}
+                        </div>
+                        <p className="font-sans text-xs sm:text-sm text-white/70 font-light text-justify leading-relaxed">
+                          {item}
+                        </p>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -167,9 +267,22 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
             </div>
 
             <div className="space-y-8">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#080808] p-7 shadow-xl">
-                <h3 className="font-sans text-sm uppercase tracking-wider text-white/50 mb-5">
-                  Technical <span className="font-script text-lg text-white/75 lowercase">stack</span>
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-7 shadow-xl">
+                <div className="text-xs uppercase tracking-widest text-white/40 mb-3 font-mono">
+                  Client Impact
+                </div>
+                <div className="text-sm font-medium text-white leading-relaxed">
+                  {project.impact}
+                </div>
+                <div className="mt-4 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-white/50">
+                  <span>{project.stats.label}</span>
+                  <span className="text-white font-medium">{project.stats.value}</span>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-7 shadow-xl">
+                <h3 className="font-sans text-xs uppercase tracking-widest text-white/50 mb-5 font-mono">
+                  Technical Stack
                 </h3>
                 <div className="space-y-5">
                   {project.stack.map((item, idx) => (
@@ -185,18 +298,19 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.08] bg-[#080808] p-7 text-center shadow-xl">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-7 text-center shadow-xl">
                 <h3 className="font-sans text-base font-normal text-white">
-                  Have <span className="font-script text-xl text-white/80 lowercase">inquiries?</span>
+                  Engage for High-Impact Projects
                 </h3>
                 <p className="mt-2 text-xs text-white/50 font-light leading-relaxed text-justify">
-                  Need a similar system or technical consultation? Reach out anytime.
+                  Have an architecture, fullstack system, or bespoke design requirement? Let's discuss your timeline and execution plan.
                 </p>
                 <Link
                   href="/contact"
-                  className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-white px-5 font-sans text-xs font-semibold uppercase tracking-wider text-black transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white px-5 font-sans text-xs font-semibold uppercase tracking-wider text-black transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 >
-                  Contact Anderas
+                  <span>Start a Conversation</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-black" />
                 </Link>
               </div>
             </div>
@@ -205,19 +319,25 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
           {project.gallery && project.gallery.length > 0 && (
             <section className="mb-20 pt-10 border-t border-white/[0.08]">
               <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/[0.06]">
-                <h2 className="font-sans text-xl sm:text-2xl font-normal text-white">
-                  Visual <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">gallery</span> & interface exhibits
-                </h2>
+                <div>
+                  <h2 className="font-sans text-xl sm:text-2xl font-normal text-white">
+                    Visual <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">gallery</span> & interface exhibits
+                  </h2>
+                  <p className="text-xs text-white/40 font-light mt-1">
+                    Click any image to inspect high-resolution details in fullscreen mode
+                  </p>
+                </div>
                 <span className="font-sans text-xs text-white/40">
                   {project.gallery.length} Exhibits
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {project.gallery.map((item) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {project.gallery.map((item, index) => (
                   <div
                     key={item.id}
-                    className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#080808] flex flex-col justify-between shadow-xl transition-all duration-300 hover:border-white/[0.18]"
+                    onClick={() => setActivePhotoIndex(index + 1)}
+                    className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070707] flex flex-col justify-between shadow-xl transition-all duration-300 hover:border-white/[0.2] hover:bg-[#0c0c0c] cursor-pointer"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-[#040404]">
                       <img
@@ -225,8 +345,17 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
                         alt={item.title}
                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
+                      <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="rounded-full bg-black/70 px-3 py-1 font-sans text-[11px] text-white border border-white/20 backdrop-blur-md">
+                          Click to expand
+                        </span>
+                      </div>
                     </div>
                     <div className="p-5 sm:p-6">
+                      <div className="flex items-center justify-between text-[11px] text-white/40 font-mono mb-1.5">
+                        <span>EXHIBIT 0{index + 1}</span>
+                        <span>HIGH RES</span>
+                      </div>
                       <h4 className="font-sans text-sm font-medium text-white group-hover:text-white/85 transition-colors">
                         {item.title}
                       </h4>
@@ -254,8 +383,8 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
                 className="group inline-flex items-center gap-3 text-right"
               >
                 <div>
-                  <div className="text-[10px] uppercase tracking-wider text-white/40">
-                    Next Project
+                  <div className="text-[10px] uppercase tracking-wider text-white/40 font-mono">
+                    Next Case Study
                   </div>
                   <div className="font-sans text-sm font-medium text-white group-hover:text-white/80 transition-colors">
                     {nextProject.title}
@@ -275,6 +404,67 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
             </div>
           </div>
         </main>
+
+        {activePhotoIndex !== null && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 sm:p-8 animate-in fade-in duration-200">
+            <div className="absolute top-6 left-6 right-6 flex items-center justify-between text-xs font-sans text-white/60 z-20">
+              <div className="flex items-center gap-3">
+                <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] uppercase tracking-wider text-white">
+                  Exhibit {activePhotoIndex + 1} of {allPhotos.length}
+                </span>
+                <span className="hidden sm:inline font-medium text-white">
+                  {allPhotos[activePhotoIndex].title}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleCloseLightbox}
+                aria-label="Close Lightbox"
+                className="rounded-full border border-white/20 bg-white/10 p-2 text-white transition-all hover:bg-white hover:text-black cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={handlePrevPhoto}
+              aria-label="Previous Exhibit"
+              className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-20 rounded-full border border-white/20 bg-black/60 p-3 text-white transition-all hover:bg-white hover:text-black cursor-pointer"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleNextPhoto}
+              aria-label="Next Exhibit"
+              className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-20 rounded-full border border-white/20 bg-black/60 p-3 text-white transition-all hover:bg-white hover:text-black cursor-pointer"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+
+            <div className="flex flex-col items-center justify-center max-w-6xl max-h-[85vh] w-full z-10 px-4 sm:px-12">
+              <div className="relative max-h-[70vh] w-full flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#020202]">
+                <img
+                  src={allPhotos[activePhotoIndex].url}
+                  alt={allPhotos[activePhotoIndex].title}
+                  className="max-h-[70vh] w-auto max-w-full object-contain"
+                />
+              </div>
+
+              <div className="mt-4 max-w-2xl text-center">
+                <h3 className="font-sans text-base sm:text-lg font-normal text-white">
+                  {allPhotos[activePhotoIndex].title}
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm text-white/60 font-light text-justify leading-relaxed">
+                  {allPhotos[activePhotoIndex].caption}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
