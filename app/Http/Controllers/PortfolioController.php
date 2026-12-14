@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\IndexingService;
 use App\Services\PortfolioService;
 use App\Services\SeoService;
 use Illuminate\Http\Response as HttpResponse;
@@ -12,7 +13,8 @@ class PortfolioController extends Controller
 {
     public function __construct(
         private readonly PortfolioService $portfolioService,
-        private readonly SeoService $seoService
+        private readonly SeoService $seoService,
+        private readonly IndexingService $indexingService
     ) {}
 
     public function index(): Response
@@ -50,6 +52,20 @@ class PortfolioController extends Controller
     public function llms(): HttpResponse
     {
         return response($this->seoService->buildLlmsTxt(), 200, [
+            'Content-Type' => 'text/plain; charset=UTF-8',
+        ]);
+    }
+
+    public function streamFeed(): HttpResponse
+    {
+        return response($this->indexingService->buildStreamRssXml(), 200, [
+            'Content-Type' => 'application/rss+xml; charset=UTF-8',
+        ]);
+    }
+
+    public function indexNowKey(): HttpResponse
+    {
+        return response($this->indexingService->getIndexNowKey(), 200, [
             'Content-Type' => 'text/plain; charset=UTF-8',
         ]);
     }

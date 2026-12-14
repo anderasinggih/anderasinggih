@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Experience;
 use App\Models\Project;
 use App\Models\SiteSetting;
+use App\Models\Thread;
 use Illuminate\Support\Str;
 
 class PortfolioService
@@ -23,8 +24,22 @@ class PortfolioService
             ->values()
             ->all();
 
+        $latestThreads = Thread::roots()
+            ->published()
+            ->whereNotNull('slug')
+            ->withCount(['replies' => fn ($q) => $q->where('is_hidden', false)])
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->take(3)
+            ->get()
+            ->map(fn (Thread $t) => $t->toFrontendArray(false))
+            ->values()
+            ->all();
+
         return [
             'projects' => $projects,
+            'latestThreads' => $latestThreads,
             'metrics' => SiteSetting::get('metrics', []),
             'capabilities' => SiteSetting::get('capabilities', []),
         ];

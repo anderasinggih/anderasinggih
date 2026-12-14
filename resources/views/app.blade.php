@@ -19,6 +19,7 @@
         <meta name="robots" content="{{ $seo['isPrivateRoute'] ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
         <meta name="author" content="{{ $seo['siteName'] }}">
         <link rel="canonical" href="{{ $seo['canonicalUrl'] }}">
+        <link rel="alternate" type="application/rss+xml" title="{{ $seo['siteName'] }} — Stream RSS" href="{{ url('/stream/feed.xml') }}">
         @if($seo['description'])
             <meta name="description" content="{{ $seo['description'] }}">
         @endif
@@ -70,6 +71,27 @@
                         <a href="/about">About</a> |
                         <a href="/contact">Contact</a>
                     </nav>
+                    @if(!empty($seo['noscriptThreadDetail']))
+                        <article>
+                            <h2>{{ $seo['noscriptThreadDetail']['title'] ?: \Illuminate\Support\Str::limit($seo['noscriptThreadDetail']['body'], 90) }}</h2>
+                            <p>{{ $seo['noscriptThreadDetail']['body'] }}</p>
+                            @foreach(($seo['noscriptThreadDetail']['media'] ?? []) as $mediaItem)
+                                @if(!empty($mediaItem['url']) && !preg_match('/\.(mp4|webm|mov|ogg|m4v)(\?.*)?$/i', $mediaItem['url']))
+                                    <img src="{{ $mediaItem['url'] }}" alt="{{ $mediaItem['alt'] ?? $seo['title'] }}">
+                                @endif
+                            @endforeach
+                            @foreach(($seo['noscriptThreadDetail']['replies'] ?? []) as $replyItem)
+                                <section>
+                                    <p>{{ $replyItem['body'] }}</p>
+                                    @foreach(($replyItem['media'] ?? []) as $replyMedia)
+                                        @if(!empty($replyMedia['url']) && !preg_match('/\.(mp4|webm|mov|ogg|m4v)(\?.*)?$/i', $replyMedia['url']))
+                                            <img src="{{ $replyMedia['url'] }}" alt="{{ $replyMedia['alt'] ?? $seo['title'] }}">
+                                        @endif
+                                    @endforeach
+                                </section>
+                            @endforeach
+                        </article>
+                    @endif
                     @if(!empty($seo['noscriptProjects']))
                         <h2>Selected Projects</h2>
                         <ul>

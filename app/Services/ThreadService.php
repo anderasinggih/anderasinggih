@@ -8,7 +8,8 @@ use Illuminate\Support\Str;
 class ThreadService
 {
     public function __construct(
-        private readonly MediaUploadService $mediaUploadService
+        private readonly MediaUploadService $mediaUploadService,
+        private readonly IndexingService $indexingService
     ) {}
 
     public function getPublishedFeed(?string $topic = null): array
@@ -111,7 +112,7 @@ class ThreadService
             $slug = $this->generateUniqueSlug($slugSource);
         }
 
-        return Thread::create([
+        $thread = Thread::create([
             'parent_id' => $parentId,
             'slug' => $slug,
             'title' => $title,
@@ -122,6 +123,10 @@ class ThreadService
             'is_hidden' => (bool) ($validated['is_hidden'] ?? false),
             'published_at' => now(),
         ]);
+
+        $this->notifyPublishedThread($thread);
+
+        return $thread;
     }
 
     public function updateThread(Thread $thread, array $validated): Thread
@@ -157,7 +162,10 @@ class ThreadService
             'is_hidden' => array_key_exists('is_hidden', $validated) ? (bool) $validated['is_hidden'] : $thread->is_hidden,
         ]);
 
-        return $thread->fresh();
+        $fresh = $thread->fresh();
+        $this->notifyPublishedThread($fresh);
+
+        return $fresh;
     }
 
     public function deleteThread(Thread $thread): void
@@ -199,5 +207,26 @@ class ThreadService
         }
 
         return $slug;
+    }
+
+    private function notifyPublishedThread(Thread $thread): void
+    {
+        if ($thread->is_hidden) {
+            return;
+        }
+
+        $root = $thread->parent_id === null ? $thread : Thread::find($thread->parent_id);
+        if (!$root || $root->is_hidden || empty($root->slug)) {
+            return;
+        }
+
+        $baseUrl = app()->bound('request') && app('request')
+            ? rtrim(url('/'), '/')
+            : rtrim((string) config('app.url'), '/');
+        $this->indexingService->notifyUrls([
+            $baseUrl . '/stream/' . rawurlencode($root->slug),
+            $baseUrl . '/stream',
+            $baseUrl . '/',
+        ]);
     }
 }

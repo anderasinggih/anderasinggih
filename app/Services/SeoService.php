@@ -100,10 +100,10 @@ class SeoService
             $description = self::truncate((string) $propThread['body'], 158);
             $ogType = 'article';
 
-            $firstImage = self::firstThreadImage($propThread['media'] ?? []);
-            if ($firstImage) {
-                $image = self::absoluteUrl($firstImage, $siteUrl);
-                $imageAlt = $threadTitle;
+            $allThreadImages = self::collectThreadImages($propThread, $siteUrl);
+            if (!empty($allThreadImages)) {
+                $image = $allThreadImages[0]['url'];
+                $imageAlt = $allThreadImages[0]['alt'] ?: $threadTitle;
             }
 
             $breadcrumbs = [
@@ -219,19 +219,24 @@ class SeoService
             ];
         } elseif ($component === 'ThreadDetail' && is_array($propThread) && !empty($propThread['body'])) {
             $fullBody = trim((string) $propThread['body']);
+            $replyCount = 0;
             if (!empty($propThread['replies']) && is_array($propThread['replies'])) {
+                $replyCount = count($propThread['replies']);
                 foreach ($propThread['replies'] as $reply) {
                     if (!empty($reply['body'])) {
                         $fullBody .= "\n\n" . trim((string) $reply['body']);
                     }
                 }
             }
+            $threadImages = array_map(fn ($img) => $img['url'], self::collectThreadImages($propThread, $siteUrl));
             $graph[] = array_filter([
                 '@type' => 'SocialMediaPosting',
                 'headline' => !empty($propThread['title']) ? trim((string) $propThread['title']) : self::truncate((string) $propThread['body'], 110),
                 'articleBody' => $fullBody,
+                'wordCount' => str_word_count($fullBody),
+                'commentCount' => $replyCount > 0 ? $replyCount : null,
                 'url' => $canonicalUrl,
-                'image' => $image ?: null,
+                'image' => !empty($threadImages) ? (count($threadImages) === 1 ? $threadImages[0] : $threadImages) : ($image ?: null),
                 'author' => ['@id' => $siteUrl . '/#person'],
                 'publisher' => ['@id' => $siteUrl . '/#person'],
                 'datePublished' => !empty($propThread['published_at']) ? $propThread['published_at'] : null,
@@ -311,6 +316,7 @@ class SeoService
             ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
             'noscriptProjects' => $noscriptProjects,
             'noscriptThreads' => $noscriptThreads,
+            'noscriptThreadDetail' => ($component === 'ThreadDetail' && is_array($propThread)) ? $propThread : null,
         ];
     }
 
@@ -356,18 +362,34 @@ class SeoService
         $threads = Thread::roots()
             ->published()
             ->whereNotNull('slug')
+            ->with(['replies' => fn ($q) => $q->where('is_hidden', false)->orderBy('created_at')])
             ->orderByDesc('published_at')
-            ->get(['slug', 'title', 'body', 'media', 'updated_at']);
+            ->get(['id', 'slug', 'title', 'body', 'media', 'updated_at']);
 
         foreach ($threads as $thread) {
-            $firstImg = self::firstThreadImage($thread->media ?? []);
+            $defaultImgTitle = $thread->title ?: self::truncate($thread->body, 70);
+            $images = [];
+            $allMedia = is_array($thread->media) ? $thread->media : [];
+            foreach ($thread->replies as $reply) {
+                if (is_array($reply->media)) {
+                    $allMedia = array_merge($allMedia, $reply->media);
+                }
+            }
+            foreach ($allMedia as $mediaItem) {
+                if (is_array($mediaItem) && !empty($mediaItem['url']) && is_string($mediaItem['url']) && !self::isVideo($mediaItem['url'])) {
+                    $images[] = [
+                        'loc' => self::absoluteUrl($mediaItem['url'], $baseUrl),
+                        'title' => !empty($mediaItem['alt']) && is_string($mediaItem['alt']) ? $mediaItem['alt'] : $defaultImgTitle,
+                    ];
+                }
+            }
+
             $urls[] = [
                 'loc' => $baseUrl . '/stream/' . rawurlencode($thread->slug),
                 'lastmod' => ($thread->updated_at ?? now())->toAtomString(),
                 'changefreq' => 'weekly',
                 'priority' => '0.8',
-                'image' => $firstImg ? self::absoluteUrl($firstImg, $baseUrl) : null,
-                'imageTitle' => $thread->title ?: self::truncate($thread->body, 70),
+                'images' => $images,
             ];
         }
 
@@ -391,6 +413,18 @@ class SeoService
                     $xml .= "            <image:title>{$imgTitle}</image:title>\n";
                 }
                 $xml .= "        </image:image>\n";
+            }
+            if (!empty($item['images']) && is_array($item['images'])) {
+                foreach ($item['images'] as $img) {
+                    $imgLoc = htmlspecialchars($img['loc'], ENT_XML1, 'UTF-8');
+                    $imgTitle = htmlspecialchars($img['title'] ?? '', ENT_XML1, 'UTF-8');
+                    $xml .= "        <image:image>\n";
+                    $xml .= "            <image:loc>{$imgLoc}</image:loc>\n";
+                    if ($imgTitle !== '') {
+                        $xml .= "            <image:title>{$imgTitle}</image:title>\n";
+                    }
+                    $xml .= "        </image:image>\n";
+                }
             }
             $xml .= "    </url>\n";
         }
@@ -531,17 +565,26 @@ class SeoService
         return $result;
     }
 
-    private static function firstThreadImage($media): ?string
+    private static function collectThreadImages(array $thread, string $siteUrl): array
     {
-        if (!is_array($media)) {
-            return null;
-        }
-        foreach ($media as $item) {
-            if (is_array($item) && !empty($item['url']) && is_string($item['url']) && !self::isVideo($item['url'])) {
-                return $item['url'];
+        $items = is_array($thread['media'] ?? null) ? $thread['media'] : [];
+        if (!empty($thread['replies']) && is_array($thread['replies'])) {
+            foreach ($thread['replies'] as $reply) {
+                if (is_array($reply['media'] ?? null)) {
+                    $items = array_merge($items, $reply['media']);
+                }
             }
         }
-        return null;
+        $images = [];
+        foreach ($items as $item) {
+            if (is_array($item) && !empty($item['url']) && is_string($item['url']) && !self::isVideo($item['url'])) {
+                $images[] = [
+                    'url' => self::absoluteUrl($item['url'], $siteUrl),
+                    'alt' => is_string($item['alt'] ?? null) ? trim($item['alt']) : '',
+                ];
+            }
+        }
+        return $images;
     }
 
     private static function truncate(string $text, int $limit): string

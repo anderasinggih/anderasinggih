@@ -18,6 +18,8 @@ import { CapabilityCard, CapabilityData } from '@/Components/ui/capability-card'
 import { ScrambleText } from '@/Components/ui/scramble-text';
 import { ChromeStar } from '@/Components/ui/chrome-star';
 import { useSiteConfig } from '@/data/siteConfig';
+import { ThreadItem } from '@/types/thread';
+import { formatRelativeDate } from '@/lib/media';
 
 function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -29,11 +31,12 @@ function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
 
 interface WelcomeProps extends PageProps {
   projects?: any[];
+  latestThreads?: ThreadItem[];
   metrics?: any[];
   capabilities?: any[];
 }
 
-export default function Welcome({ auth, projects: dbProjects, metrics: dbMetrics, capabilities: dbCapabilities }: WelcomeProps) {
+export default function Welcome({ auth, projects: dbProjects, latestThreads = [], metrics: dbMetrics, capabilities: dbCapabilities }: WelcomeProps) {
   const { config } = useSiteConfig();
   const [isDesktop, setIsDesktop] = useState(true);
 
@@ -148,6 +151,52 @@ export default function Welcome({ auth, projects: dbProjects, metrics: dbMetrics
             ))}
           </div>
         </section>
+
+        {latestThreads.length > 0 && (
+          <section id="stream" className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 py-14 border-t border-white/[0.06]">
+            <div className="flex items-end justify-between gap-3 mb-8">
+              <div>
+                <p className="font-sans text-xs text-white/45 mb-1">
+                  Stream
+                </p>
+                <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-white">
+                  Latest <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">notes</span>
+                </h2>
+              </div>
+              <Link
+                href="/stream"
+                className="font-sans text-xs text-white/55 hover:text-white transition-colors"
+              >
+                View all →
+              </Link>
+            </div>
+
+            <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {latestThreads.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/stream/${item.slug}`}
+                  className="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 py-4 transition-colors hover:bg-white/[0.02]"
+                >
+                  <div className="min-w-0 flex-1 pr-4">
+                    <p className="font-sans text-sm sm:text-base text-white/85 group-hover:text-white transition-colors truncate">
+                      {item.title || item.body}
+                    </p>
+                    {item.title && (
+                      <p className="mt-1 font-sans text-xs text-white/50 line-clamp-1">
+                        {item.body}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0 font-sans text-xs text-white/40">
+                    {item.topic && <span>{item.topic}</span>}
+                    <span>{formatRelativeDate(item.published_at || item.created_at)}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section id="stack" className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 py-16 border-t border-white/[0.06]">
           <div className="mb-10">

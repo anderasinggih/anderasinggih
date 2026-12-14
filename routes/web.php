@@ -10,6 +10,8 @@ use Inertia\Inertia;
 
 Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('sitemap');
 Route::get('/llms.txt', [PortfolioController::class, 'llms'])->name('llms');
+Route::get('/stream/feed.xml', [PortfolioController::class, 'streamFeed'])->name('stream.feed');
+Route::get('/a8f3d9e2c4b7410f9e6a2d8c5b1f7a3e.txt', [PortfolioController::class, 'indexNowKey'])->name('indexnow.key');
 
 Route::get('/', [PortfolioController::class, 'index'])->name('home');
 Route::get('/projects', [PortfolioController::class, 'projects'])->name('projects');

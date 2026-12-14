@@ -106,6 +106,15 @@ export function ThreadComposer({
     setSubmitting(true);
     setError(null);
 
+    const fallbackAlt = title.trim()
+      || body.trim().split(/\s+/).slice(0, 12).join(' ')
+      || 'Stream media by Andera Singgih';
+
+    const preparedMedia = media.map((item) => ({
+      ...item,
+      alt: fallbackAlt,
+    }));
+
     router.post(
       '/owner/threads',
       {
@@ -113,7 +122,7 @@ export function ThreadComposer({
         title: !parentId && title.trim() ? title.trim() : null,
         body: body.trim(),
         topic: !parentId && topic.trim() ? topic.trim() : null,
-        media: media as any,
+        media: preparedMedia as any,
       },
       {
         preserveScroll: true,

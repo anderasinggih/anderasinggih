@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, router } from '@inertiajs/react';
-import { Pin, Eye, EyeOff, Trash2, Link2, Check, MessageCircle, Send } from 'lucide-react';
+import { Pin, Eye, EyeOff, Trash2, Link2, Check, MessageCircle, Send, Search } from 'lucide-react';
 import { ThreadItem } from '@/types/thread';
 import { formatRelativeDate } from '@/lib/media';
 import { ThreadMediaGrid } from './ThreadMediaGrid';
@@ -29,6 +29,9 @@ export function ThreadCard({
   const [showReplyBox, setShowReplyBox] = useState(false);
 
   const postHref = thread.slug ? `/stream/${thread.slug}` : null;
+  const gscInspectUrl = postHref && typeof window !== 'undefined'
+    ? `https://search.google.com/search-console/inspect?resource_id=${encodeURIComponent(`sc-domain:${window.location.hostname}`)}&id=${encodeURIComponent(`${window.location.origin}${postHref}`)}`
+    : null;
 
   const handleCopyLink = () => {
     if (!postHref || typeof window === 'undefined') return;
@@ -164,6 +167,17 @@ export function ThreadCard({
                   >
                     + Add
                   </button>
+                )}
+                {thread.parent_id === null && gscInspectUrl && (
+                  <a
+                    href={gscInspectUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Inspect & Request Indexing in Google Search Console"
+                    className="p-1.5 rounded-full hover:bg-white/[0.06] hover:text-white transition-colors"
+                  >
+                    <Search className="h-3.5 w-3.5" />
+                  </a>
                 )}
                 {thread.parent_id === null && (
                   <button
