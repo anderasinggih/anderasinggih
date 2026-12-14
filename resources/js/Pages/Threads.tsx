@@ -41,76 +41,76 @@ export default function Threads({ threads, topics, activeTopic, isOwner }: Threa
       <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-24 selection:bg-white selection:text-black">
         <MinimalNavbar />
 
-        <main className="mx-auto max-w-3xl px-4 sm:px-8 pt-14 pb-20">
-          <div className="mb-10">
-            <p className="font-sans text-xs text-white/40 mb-2">
-              <ScrambleText text="Public Stream" revealDuration={700} trigger="mount" />
-            </p>
-            <h1 className="font-sans text-3xl sm:text-5xl font-normal leading-tight tracking-tight text-white">
-              Engineering <span className="font-script text-4xl sm:text-6xl text-white/85 lowercase">threads</span> & field notes
-            </h1>
-            <p className="mt-4 font-sans text-sm sm:text-base text-white/60 font-light leading-relaxed text-justify">
-              Concise engineering notes, architecture observations, and build logs published directly by {authorName}. Each thread carries its own permanent link.
-            </p>
-          </div>
-
-          {isOwner && (
-            <div className="mb-10">
-              <ThreadComposer />
+        <main className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 pt-4 sm:pt-8 pb-20">
+          <div className="max-w-3xl">
+            <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-white/[0.08]">
+              <h1 className="font-sans text-xl sm:text-3xl font-normal tracking-tight text-white">
+                <ScrambleText text="Threads" revealDuration={600} trigger="mount" />{' '}
+                <span className="font-script text-2xl sm:text-4xl text-white/80 lowercase">notes</span>
+              </h1>
+              <span className="font-sans text-xs text-white/35">
+                {threads.length} {threads.length === 1 ? 'post' : 'posts'}
+              </span>
             </div>
-          )}
 
-          {topics.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 py-4 mb-2 border-y border-white/[0.08]">
-              {allTopics.map((topic) => (
-                <button
-                  key={topic}
-                  type="button"
-                  onClick={() => handleTopicChange(topic)}
-                  className={`rounded-full px-3.5 py-1 font-sans text-xs transition-colors cursor-pointer ${
-                    activeTopic === topic
-                      ? 'bg-white text-black font-medium'
-                      : 'bg-white/[0.04] text-white/60 hover:text-white hover:bg-white/[0.08]'
-                  }`}
-                >
-                  {topic === 'All' ? 'All Notes' : topic}
-                </button>
-              ))}
-            </div>
-          )}
+            {topics.length > 0 && (
+              <div className="flex items-center gap-2 py-3 border-b border-white/[0.08] overflow-x-auto scrollbar-none">
+                {allTopics.map((topic) => (
+                  <button
+                    key={topic}
+                    type="button"
+                    onClick={() => handleTopicChange(topic)}
+                    className={`shrink-0 rounded-full px-3.5 py-1 font-sans text-xs transition-colors cursor-pointer ${
+                      activeTopic === topic
+                        ? 'bg-white text-black font-medium'
+                        : 'bg-white/[0.04] text-white/60 hover:text-white hover:bg-white/[0.08]'
+                    }`}
+                  >
+                    {topic === 'All' ? 'All' : topic}
+                  </button>
+                ))}
+              </div>
+            )}
 
-          {threads.length === 0 ? (
-            <div className="rounded-2xl border border-white/[0.08] bg-[#050505] p-12 text-center my-8">
-              <p className="font-sans text-sm text-white/50">
-                No threads published yet.
-              </p>
-              {isOwner && (
-                <p className="mt-2 font-sans text-xs text-white/35">
-                  Use the composer above to publish your first indexed thread.
+            {isOwner && (
+              <div className="pt-5 pb-2">
+                <ThreadComposer />
+              </div>
+            )}
+
+            {threads.length === 0 ? (
+              <div className="rounded-2xl border border-white/[0.08] bg-[#050505] p-10 text-center my-6">
+                <p className="font-sans text-sm text-white/50">
+                  No threads published yet.
                 </p>
-              )}
-            </div>
-          ) : (
-            <section>
-              {threads.map((thread) => (
-                <ThreadCard
-                  key={thread.id}
-                  thread={thread}
-                  authorName={authorName}
-                  authorRole={authorRole}
-                  isOwner={isOwner}
-                />
-              ))}
-            </section>
-          )}
+                {isOwner && (
+                  <p className="mt-2 font-sans text-xs text-white/35">
+                    Use the composer above to publish your first indexed thread.
+                  </p>
+                )}
+              </div>
+            ) : (
+              <section>
+                {threads.map((thread) => (
+                  <ThreadCard
+                    key={thread.id}
+                    thread={thread}
+                    authorName={authorName}
+                    authorRole={authorRole}
+                    isOwner={isOwner}
+                  />
+                ))}
+              </section>
+            )}
 
-          <div className="mt-12 flex items-center justify-between border-t border-white/[0.08] pt-6 font-sans text-xs text-white/45">
-            <Link href="/projects" className="hover:text-white transition-colors">
-              Explore Projects →
-            </Link>
-            <Link href="/about" className="hover:text-white transition-colors">
-              About {authorName} →
-            </Link>
+            <div className="mt-10 flex items-center justify-between border-t border-white/[0.08] pt-6 font-sans text-xs text-white/45">
+              <Link href="/projects" className="hover:text-white transition-colors">
+                Explore Projects →
+              </Link>
+              <Link href="/about" className="hover:text-white transition-colors">
+                About {authorName} →
+              </Link>
+            </div>
           </div>
 
           <Footer />

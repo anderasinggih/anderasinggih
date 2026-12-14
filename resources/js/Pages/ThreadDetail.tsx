@@ -33,76 +33,78 @@ export default function ThreadDetail({ thread, relatedThreads, isOwner }: Thread
       <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-24 selection:bg-white selection:text-black">
         <MinimalNavbar />
 
-        <main className="mx-auto max-w-3xl px-4 sm:px-8 pt-10 pb-20">
-          <Link
-            href="/threads"
-            className="inline-flex items-center gap-2 font-sans text-xs text-white/50 hover:text-white transition-colors mb-6"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to all threads</span>
-          </Link>
+        <main className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 pt-4 sm:pt-8 pb-20">
+          <div className="max-w-3xl">
+            <Link
+              href="/threads"
+              className="inline-flex items-center gap-2 font-sans text-xs text-white/50 hover:text-white transition-colors mb-4"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Back to threads</span>
+            </Link>
 
-          <section>
-            <ThreadCard
-              thread={thread}
-              authorName={authorName}
-              authorRole={authorRole}
-              isOwner={isOwner}
-              isDetail
-              hasConnectorBelow={replies.length > 0}
-            />
-
-            {replies.map((reply, idx) => (
+            <section>
               <ThreadCard
-                key={reply.id}
-                thread={reply}
+                thread={thread}
                 authorName={authorName}
                 authorRole={authorRole}
                 isOwner={isOwner}
                 isDetail
-                hasConnectorBelow={idx < replies.length - 1}
+                hasConnectorBelow={replies.length > 0}
               />
-            ))}
-          </section>
 
-          {isOwner && (
-            <div className="mt-8">
-              <p className="mb-3 font-sans text-xs text-white/45">
-                Add continuation to this thread
-              </p>
-              <ThreadComposer
-                parentId={thread.id}
-                placeholder="Continue this thread..."
-                submitLabel="Add to thread"
-                compact
-              />
-            </div>
-          )}
-
-          {relatedThreads.length > 0 && (
-            <section className="mt-16 border-t border-white/[0.08] pt-10">
-              <h2 className="font-sans text-xs uppercase tracking-widest text-white/40 mb-6">
-                More Threads
-              </h2>
-              <div className="space-y-4">
-                {relatedThreads.map((item) => (
-                  <Link
-                    key={item.id}
-                    href={`/threads/${item.slug}`}
-                    className="block rounded-xl border border-white/[0.08] bg-[#050505] p-4 transition-colors hover:border-white/25"
-                  >
-                    <div className="flex items-center justify-between gap-2 font-sans text-xs text-white/40 mb-1.5">
-                      <span>{item.topic || 'Note'}</span>
-                      <span>{formatRelativeDate(item.published_at || item.created_at)}</span>
-                    </div>
-                    <p className="font-sans text-sm text-white/85 line-clamp-2">
-                      {item.title || item.body}
-                    </p>
-                  </Link>
-                ))}
-              </div>
+              {replies.map((reply, idx) => (
+                <ThreadCard
+                  key={reply.id}
+                  thread={reply}
+                  authorName={authorName}
+                  authorRole={authorRole}
+                  isOwner={isOwner}
+                  isDetail
+                  hasConnectorBelow={idx < replies.length - 1}
+                />
+              ))}
             </section>
-          )}
+
+            {isOwner && (
+              <div className="mt-6">
+                <p className="mb-3 font-sans text-xs text-white/45">
+                  Add continuation to this thread
+                </p>
+                <ThreadComposer
+                  parentId={thread.id}
+                  placeholder="Continue this thread..."
+                  submitLabel="Add to thread"
+                  compact
+                />
+              </div>
+            )}
+
+            {relatedThreads.length > 0 && (
+              <section className="mt-14 border-t border-white/[0.08] pt-8">
+                <h2 className="font-sans text-xs uppercase tracking-widest text-white/40 mb-5">
+                  More Threads
+                </h2>
+                <div className="space-y-3">
+                  {relatedThreads.map((item) => (
+                    <Link
+                      key={item.id}
+                      href={`/threads/${item.slug}`}
+                      className="block rounded-xl border border-white/[0.08] bg-[#050505] p-4 transition-colors hover:border-white/25"
+                    >
+                      <div className="flex items-center justify-between gap-2 font-sans text-xs text-white/40 mb-1">
+                        <span>{item.topic || 'Note'}</span>
+                        <span>{formatRelativeDate(item.published_at || item.created_at)}</span>
+                      </div>
+                      <p className="font-sans text-sm text-white/85 line-clamp-2">
+                        {item.title || item.body}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
 
           <Footer />
         </main>
