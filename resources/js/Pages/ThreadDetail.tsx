@@ -33,14 +33,14 @@ export default function ThreadDetail({ thread, relatedThreads, isOwner }: Thread
       <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-24 selection:bg-white selection:text-black">
         <MinimalNavbar />
 
-        <main className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 pt-4 sm:pt-8 pb-20">
-          <div className="max-w-3xl">
+        <main className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 pt-3 sm:pt-6 pb-20">
+          <div className="mx-auto max-w-[620px]">
             <Link
-              href="/threads"
-              className="inline-flex items-center gap-2 font-sans text-xs text-white/50 hover:text-white transition-colors mb-4"
+              href="/stream"
+              className="inline-flex items-center gap-2 font-sans text-xs text-white/50 hover:text-white transition-colors mb-3"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to threads</span>
+              <span>Back to Stream</span>
             </Link>
 
             <section>
@@ -68,28 +68,25 @@ export default function ThreadDetail({ thread, relatedThreads, isOwner }: Thread
 
             {isOwner && (
               <div className="mt-6">
-                <p className="mb-3 font-sans text-xs text-white/45">
-                  Add continuation to this thread
-                </p>
                 <ThreadComposer
                   parentId={thread.id}
-                  placeholder="Continue this thread..."
-                  submitLabel="Add to thread"
+                  placeholder="Add to this stream..."
+                  submitLabel="Post"
                   compact
                 />
               </div>
             )}
 
             {relatedThreads.length > 0 && (
-              <section className="mt-14 border-t border-white/[0.08] pt-8">
-                <h2 className="font-sans text-xs uppercase tracking-widest text-white/40 mb-5">
-                  More Threads
+              <section className="mt-12 border-t border-white/[0.08] pt-8">
+                <h2 className="font-sans text-xs uppercase tracking-widest text-white/40 mb-4">
+                  More from Stream
                 </h2>
                 <div className="space-y-3">
                   {relatedThreads.map((item) => (
                     <Link
                       key={item.id}
-                      href={`/threads/${item.slug}`}
+                      href={`/stream/${item.slug}`}
                       className="block rounded-xl border border-white/[0.08] bg-[#050505] p-4 transition-colors hover:border-white/25"
                     >
                       <div className="flex items-center justify-between gap-2 font-sans text-xs text-white/40 mb-1">

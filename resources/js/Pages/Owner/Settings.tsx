@@ -583,7 +583,7 @@ export default function Settings({ systemInfo, categories: dbCategories, project
               { id: 'metrics', label: 'KPI Strip Metrics' },
               { id: 'capabilities', label: 'Capabilities Stack' },
               { id: 'projects', label: 'Portfolio Matrix' },
-              { id: 'threads', label: 'Threads' },
+              { id: 'threads', label: 'Stream' },
               { id: 'categories', label: 'Categories' },
               { id: 'engine', label: '3D Engine & Star' },
               { id: 'system', label: 'Telemetry & Ops' },

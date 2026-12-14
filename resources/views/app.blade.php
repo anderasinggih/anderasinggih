@@ -61,7 +61,7 @@
                     <nav>
                         <a href="/">Home</a> |
                         <a href="/projects">Projects</a> |
-                        <a href="/threads">Threads</a> |
+                        <a href="/stream">Stream</a> |
                         <a href="/about">About</a> |
                         <a href="/contact">Contact</a>
                     </nav>
@@ -79,11 +79,11 @@
                         </ul>
                     @endif
                     @if(!empty($seo['noscriptThreads']))
-                        <h2>Recent Threads</h2>
+                        <h2>Recent Stream</h2>
                         <ul>
                             @foreach($seo['noscriptThreads'] as $item)
                                 <li>
-                                    <a href="/threads/{{ rawurlencode($item['slug']) }}">{{ !empty($item['title']) ? $item['title'] : \Illuminate\Support\Str::limit($item['body'], 90) }}</a>
+                                    <a href="/stream/{{ rawurlencode($item['slug']) }}">{{ !empty($item['title']) ? $item['title'] : \Illuminate\Support\Str::limit($item['body'], 90) }}</a>
                                 </li>
                             @endforeach
                         </ul>

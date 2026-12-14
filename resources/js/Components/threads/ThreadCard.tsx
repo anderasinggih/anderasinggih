@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, router } from '@inertiajs/react';
-import { Pin, Eye, EyeOff, Trash2, Link2, Check, MessageSquarePlus } from 'lucide-react';
+import { Pin, Eye, EyeOff, Trash2, Link2, Check, MessageCircle, Send } from 'lucide-react';
 import { ThreadItem } from '@/types/thread';
 import { formatRelativeDate } from '@/lib/media';
 import { ThreadMediaGrid } from './ThreadMediaGrid';
@@ -18,7 +18,6 @@ interface ThreadCardProps {
 export function ThreadCard({
   thread,
   authorName,
-  authorRole,
   isOwner,
   isDetail = false,
   hasConnectorBelow = false,
@@ -26,25 +25,17 @@ export function ThreadCard({
   const [copied, setCopied] = useState(false);
   const [showReplyBox, setShowReplyBox] = useState(false);
 
-  const initials = authorName
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((p) => p[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-
-  const threadHref = thread.slug ? `/threads/${thread.slug}` : null;
+  const postHref = thread.slug ? `/stream/${thread.slug}` : null;
 
   const handleCopyLink = () => {
-    if (!threadHref || typeof window === 'undefined') return;
-    navigator.clipboard.writeText(`${window.location.origin}${threadHref}`);
+    if (!postHref || typeof window === 'undefined') return;
+    navigator.clipboard.writeText(`${window.location.origin}${postHref}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
 
   const handleDelete = () => {
-    if (!window.confirm('Delete this thread permanently?')) return;
+    if (!window.confirm('Delete this post permanently?')) return;
     router.delete(`/owner/threads/${thread.id}`, { preserveScroll: true });
   };
 
@@ -59,71 +50,70 @@ export function ThreadCard({
   const showConnector = hasConnectorBelow || (!isDetail && (thread.replies_count > 0 || (thread.replies && thread.replies.length > 0)));
 
   return (
-    <article className="relative py-6 border-b border-white/[0.08]">
-      <div className="flex gap-3.5 sm:gap-4">
+    <article className="relative py-5 border-b border-white/[0.08]">
+      <div className="flex gap-3">
         <div className="flex flex-col items-center shrink-0">
-          <div className="flex size-10 items-center justify-center rounded-full border border-white/15 bg-black font-sans text-xs font-semibold text-white">
-            {initials || 'AS'}
-          </div>
+          <Link href="/about" className="block size-9 sm:size-10 overflow-hidden rounded-full border border-white/15 bg-[#0a0a0a]">
+            <img
+              src="/images/anderas-portrait.jpg"
+              alt={authorName}
+              className="h-full w-full object-cover"
+            />
+          </Link>
           {showConnector && (
-            <div className="mt-2 w-px flex-1 min-h-[24px] bg-white/[0.14]" />
+            <div className="mt-2 w-[1.5px] flex-1 min-h-[20px] rounded-full bg-white/[0.15]" />
           )}
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-baseline gap-2">
-              <span className="font-sans text-sm font-semibold text-white">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-sans text-[14px] font-semibold text-white truncate">
                 {authorName}
               </span>
-              {authorRole && (
-                <span className="hidden sm:inline font-sans text-xs text-white/35">
-                  {authorRole}
-                </span>
-              )}
-              <span className="font-sans text-xs text-white/40">
-                · {formatRelativeDate(thread.published_at || thread.created_at)}
+              <span className="font-sans text-xs text-white/40 shrink-0">
+                {formatRelativeDate(thread.published_at || thread.created_at)}
               </span>
               {thread.is_pinned && (
-                <span className="font-sans text-[11px] text-white/55">
+                <span className="font-sans text-[11px] text-white/45 shrink-0">
                   · Pinned
                 </span>
               )}
               {thread.is_hidden && (
-                <span className="font-sans text-[11px] text-white/45">
+                <span className="font-sans text-[11px] text-white/40 shrink-0">
                   · Hidden
                 </span>
               )}
             </div>
 
             {thread.topic && (
-              <span className="font-sans text-xs text-white/45">
+              <span className="font-sans text-xs text-white/40 shrink-0">
                 {thread.topic}
               </span>
             )}
           </div>
 
           {thread.title && (
-            isDetail || !threadHref ? (
-              <h2 className="mt-2 font-sans text-lg sm:text-xl font-medium tracking-tight text-white">
+            isDetail || !postHref ? (
+              <h2 className="mt-1.5 font-sans text-base sm:text-lg font-semibold tracking-tight text-white">
                 {thread.title}
               </h2>
             ) : (
-              <Link href={threadHref} className="block mt-2 group">
-                <h2 className="font-sans text-lg sm:text-xl font-medium tracking-tight text-white group-hover:text-white/80 transition-colors">
+              <Link href={postHref} className="block mt-1.5 group">
+                <h2 className="font-sans text-base sm:text-lg font-semibold tracking-tight text-white group-hover:text-white/80 transition-colors">
                   {thread.title}
                 </h2>
               </Link>
             )
           )}
 
-          {isDetail || !threadHref ? (
-            <p className="mt-2.5 whitespace-pre-line font-sans text-sm sm:text-[15px] leading-relaxed text-white/80 text-justify">
+          {isDetail || !postHref ? (
+            <p className="mt-1.5 whitespace-pre-line font-sans text-[15px] leading-[1.55] text-white/90 text-justify">
               {thread.body}
             </p>
           ) : (
-            <Link href={threadHref} className="block mt-2.5">
-              <p className="whitespace-pre-line font-sans text-sm sm:text-[15px] leading-relaxed text-white/80 hover:text-white transition-colors text-justify">
+            <Link href={postHref} className="block mt-1.5">
+              <p className="whitespace-pre-line font-sans text-[15px] leading-[1.55] text-white/90 hover:text-white transition-colors text-justify">
                 {thread.body}
               </p>
             </Link>
@@ -131,50 +121,57 @@ export function ThreadCard({
 
           <ThreadMediaGrid media={thread.media} />
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-4 font-sans text-xs text-white/45">
-              {!isDetail && threadHref && (
+          <div className="mt-3.5 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-4 text-white/45">
+              {!isDetail && postHref && (
                 <Link
-                  href={threadHref}
-                  className="hover:text-white transition-colors"
+                  href={postHref}
+                  className="inline-flex items-center gap-1.5 font-sans text-xs hover:text-white transition-colors"
                 >
-                  {thread.replies_count > 0
-                    ? `Read thread (${thread.replies_count + 1} parts)`
-                    : 'Open thread'}
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{thread.replies_count > 0 ? thread.replies_count : ''}</span>
                 </Link>
               )}
 
-              {threadHref && (
+              {postHref && (
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
+                  title="Copy link"
+                  className="inline-flex items-center gap-1.5 font-sans text-xs hover:text-white transition-colors cursor-pointer"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-white" /> : <Link2 className="h-3.5 w-3.5" />}
-                  <span>{copied ? 'Copied' : 'Copy link'}</span>
+                  {copied ? <Check className="h-4 w-4 text-white" /> : <Send className="h-3.5 w-3.5" />}
+                  {copied && <span className="text-white">Copied</span>}
                 </button>
+              )}
+
+              {!isDetail && postHref && (
+                <Link
+                  href={postHref}
+                  className="inline-flex items-center gap-1 font-sans text-xs hover:text-white transition-colors"
+                >
+                  <Link2 className="h-3.5 w-3.5" />
+                </Link>
               )}
             </div>
 
             {isOwner && (
-              <div className="flex items-center gap-2 text-white/45">
+              <div className="flex items-center gap-1.5 text-white/45">
                 {thread.parent_id === null && (
                   <button
                     type="button"
                     onClick={() => setShowReplyBox((v) => !v)}
-                    title="Add continuation to thread"
-                    className="inline-flex items-center gap-1 rounded-full border border-white/[0.1] px-2.5 py-1 text-[11px] hover:border-white/30 hover:text-white transition-colors cursor-pointer"
+                    className="rounded-full border border-white/[0.1] px-2.5 py-1 font-sans text-[11px] hover:border-white/30 hover:text-white transition-colors cursor-pointer"
                   >
-                    <MessageSquarePlus className="h-3 w-3" />
-                    <span>Continue</span>
+                    + Add
                   </button>
                 )}
                 {thread.parent_id === null && (
                   <button
                     type="button"
                     onClick={handleTogglePin}
-                    title={thread.is_pinned ? 'Unpin thread' : 'Pin thread'}
-                    className={`p-1.5 rounded-full border border-white/[0.08] hover:border-white/30 hover:text-white transition-colors cursor-pointer ${thread.is_pinned ? 'text-white border-white/30' : ''}`}
+                    title={thread.is_pinned ? 'Unpin' : 'Pin'}
+                    className={`p-1.5 rounded-full hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer ${thread.is_pinned ? 'text-white' : ''}`}
                   >
                     <Pin className="h-3.5 w-3.5" />
                   </button>
@@ -182,16 +179,16 @@ export function ThreadCard({
                 <button
                   type="button"
                   onClick={handleToggleVisibility}
-                  title={thread.is_hidden ? 'Show thread' : 'Hide thread'}
-                  className="p-1.5 rounded-full border border-white/[0.08] hover:border-white/30 hover:text-white transition-colors cursor-pointer"
+                  title={thread.is_hidden ? 'Show' : 'Hide'}
+                  className="p-1.5 rounded-full hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
                 >
                   {thread.is_hidden ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
                 </button>
                 <button
                   type="button"
                   onClick={handleDelete}
-                  title="Delete thread"
-                  className="p-1.5 rounded-full border border-white/[0.08] hover:border-red-400/50 hover:text-red-400 transition-colors cursor-pointer"
+                  title="Delete"
+                  className="p-1.5 rounded-full hover:bg-white/[0.06] hover:text-red-400 transition-colors cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -203,8 +200,8 @@ export function ThreadCard({
             <div className="mt-4">
               <ThreadComposer
                 parentId={thread.id}
-                placeholder="Continue this thread..."
-                submitLabel="Add to thread"
+                placeholder="Add to this stream..."
+                submitLabel="Post"
                 compact
                 onSuccess={() => setShowReplyBox(false)}
               />

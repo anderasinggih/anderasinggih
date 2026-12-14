@@ -89,8 +89,8 @@ class ThreadController extends Controller
         $wasRoot = $thread->parent_id === null;
         $this->threadService->deleteThread($thread);
 
-        if ($wasRoot && str_contains((string) url()->previous(), '/threads/')) {
-            return redirect()->route('threads.index')->with('success', 'Thread deleted.');
+        if ($wasRoot && str_contains((string) url()->previous(), '/stream/')) {
+            return redirect()->route('threads.index')->with('success', 'Post deleted.');
         }
 
         return back()->with('success', 'Thread deleted.');

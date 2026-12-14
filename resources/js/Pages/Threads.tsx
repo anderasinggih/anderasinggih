@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
 import { Footer } from '@/Components/ui/footer';
@@ -22,7 +22,7 @@ export default function Threads({ threads, topics, activeTopic, isOwner }: Threa
   const allTopics = ['All', ...topics];
 
   const handleTopicChange = (topic: string) => {
-    router.get('/threads', topic === 'All' ? {} : { topic }, {
+    router.get('/stream', topic === 'All' ? {} : { topic }, {
       preserveState: true,
       preserveScroll: true,
     });
@@ -30,23 +30,23 @@ export default function Threads({ threads, topics, activeTopic, isOwner }: Threa
 
   return (
     <>
-      <Head title={`Threads & Engineering Notes — ${authorName}`}>
+      <Head title={`Stream — ${authorName}`}>
         <meta
           head-key="description"
           name="description"
-          content={`Short-form notes, software engineering thoughts, architecture insights, and daily updates by ${authorName}.`}
+          content={`Real-time engineering notes, build logs, visual updates, and architecture thoughts by ${authorName}.`}
         />
       </Head>
 
       <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-24 selection:bg-white selection:text-black">
         <MinimalNavbar />
 
-        <main className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 pt-4 sm:pt-8 pb-20">
-          <div className="max-w-3xl">
-            <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-white/[0.08]">
-              <h1 className="font-sans text-xl sm:text-3xl font-normal tracking-tight text-white">
-                <ScrambleText text="Threads" revealDuration={600} trigger="mount" />{' '}
-                <span className="font-script text-2xl sm:text-4xl text-white/80 lowercase">notes</span>
+        <main className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 pt-3 sm:pt-6 pb-20">
+          <div className="mx-auto max-w-[620px]">
+            <div className="flex items-baseline justify-between gap-4 pb-3.5 border-b border-white/[0.08]">
+              <h1 className="font-sans text-lg sm:text-2xl font-normal tracking-tight text-white">
+                <ScrambleText text="Stream" revealDuration={600} trigger="mount" />{' '}
+                <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">live</span>
               </h1>
               <span className="font-sans text-xs text-white/35">
                 {threads.length} {threads.length === 1 ? 'post' : 'posts'}
@@ -73,21 +73,16 @@ export default function Threads({ threads, topics, activeTopic, isOwner }: Threa
             )}
 
             {isOwner && (
-              <div className="pt-5 pb-2">
-                <ThreadComposer />
+              <div className="py-4 border-b border-white/[0.08]">
+                <ThreadComposer placeholder="What's new?" />
               </div>
             )}
 
             {threads.length === 0 ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-[#050505] p-10 text-center my-6">
-                <p className="font-sans text-sm text-white/50">
-                  No threads published yet.
+              <div className="py-16 text-center">
+                <p className="font-sans text-sm text-white/45">
+                  No posts yet.
                 </p>
-                {isOwner && (
-                  <p className="mt-2 font-sans text-xs text-white/35">
-                    Use the composer above to publish your first indexed thread.
-                  </p>
-                )}
               </div>
             ) : (
               <section>
@@ -102,15 +97,6 @@ export default function Threads({ threads, topics, activeTopic, isOwner }: Threa
                 ))}
               </section>
             )}
-
-            <div className="mt-10 flex items-center justify-between border-t border-white/[0.08] pt-6 font-sans text-xs text-white/45">
-              <Link href="/projects" className="hover:text-white transition-colors">
-                Explore Projects →
-              </Link>
-              <Link href="/about" className="hover:text-white transition-colors">
-                About {authorName} →
-              </Link>
-            </div>
           </div>
 
           <Footer />

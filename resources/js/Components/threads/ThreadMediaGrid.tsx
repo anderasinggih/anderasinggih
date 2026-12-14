@@ -12,42 +12,64 @@ export function ThreadMediaGrid({ media }: ThreadMediaGridProps) {
 
   if (!media || media.length === 0) return null;
 
-  const gridClass = media.length === 1
-    ? 'grid-cols-1'
-    : 'grid-cols-2';
-
   return (
     <>
-      <div className={`mt-4 grid ${gridClass} gap-2`}>
-        {media.map((item, idx) => {
-          const isVideo = isVideoMedia(item.url, item.type);
-          return (
-            <div
-              key={`${item.url}-${idx}`}
-              onClick={() => !isVideo && setLightboxIndex(idx)}
-              className={`relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#060606] ${
-                media.length === 1 ? 'max-h-[460px]' : 'aspect-[4/3]'
-              } ${!isVideo ? 'cursor-pointer group' : ''}`}
+      {media.length === 1 ? (
+        <div className="mt-3">
+          {isVideoMedia(media[0].url, media[0].type) ? (
+            <video
+              src={media[0].url}
+              controls
+              playsInline
+              className="max-h-[540px] max-w-full w-auto h-auto rounded-xl border border-white/[0.1] bg-[#060606]"
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(0)}
+              className="block max-w-full overflow-hidden rounded-xl border border-white/[0.1] bg-[#060606] cursor-pointer text-left"
             >
-              {isVideo ? (
-                <video
-                  src={item.url}
-                  controls
-                  playsInline
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <img
-                  src={item.url}
-                  alt={item.alt || 'Thread media'}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                />
-              )}
-            </div>
-          );
-        })}
-      </div>
+              <img
+                src={media[0].url}
+                alt={media[0].alt || 'Stream media'}
+                loading="lazy"
+                className="block max-h-[540px] max-w-full w-auto h-auto"
+              />
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="mt-3 flex gap-2 overflow-x-auto scrollbar-none snap-x pb-1">
+          {media.map((item, idx) => {
+            const isVideo = isVideoMedia(item.url, item.type);
+            return (
+              <div
+                key={`${item.url}-${idx}`}
+                onClick={() => !isVideo && setLightboxIndex(idx)}
+                className={`shrink-0 snap-start overflow-hidden rounded-xl border border-white/[0.1] bg-[#060606] ${
+                  !isVideo ? 'cursor-pointer' : ''
+                }`}
+              >
+                {isVideo ? (
+                  <video
+                    src={item.url}
+                    controls
+                    playsInline
+                    className="h-[280px] sm:h-[340px] w-auto max-w-[82vw]"
+                  />
+                ) : (
+                  <img
+                    src={item.url}
+                    alt={item.alt || 'Stream media'}
+                    loading="lazy"
+                    className="block h-[280px] sm:h-[340px] w-auto max-w-none"
+                  />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {lightboxIndex !== null && media[lightboxIndex] && (
         <div
@@ -92,9 +114,9 @@ export function ThreadMediaGrid({ media }: ThreadMediaGridProps) {
 
           <img
             src={media[lightboxIndex].url}
-            alt={media[lightboxIndex].alt || 'Thread media'}
+            alt={media[lightboxIndex].alt || 'Stream media'}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[88vh] max-w-[92vw] rounded-xl object-contain"
+            className="max-h-[90vh] max-w-[94vw] rounded-xl object-contain"
           />
         </div>
       )}

@@ -14,8 +14,10 @@ Route::get('/llms.txt', [PortfolioController::class, 'llms'])->name('llms');
 Route::get('/', [PortfolioController::class, 'index'])->name('home');
 Route::get('/projects', [PortfolioController::class, 'projects'])->name('projects');
 Route::get('/projects/{slug}', [PortfolioController::class, 'projectDetail'])->name('projects.detail');
-Route::get('/threads', [ThreadController::class, 'index'])->name('threads.index');
-Route::get('/threads/{slug}', [ThreadController::class, 'show'])->name('threads.show');
+Route::get('/stream', [ThreadController::class, 'index'])->name('threads.index');
+Route::get('/stream/{slug}', [ThreadController::class, 'show'])->name('threads.show');
+Route::permanentRedirect('/threads', '/stream');
+Route::get('/threads/{slug}', fn (string $slug) => redirect()->route('threads.show', ['slug' => $slug], 301));
 Route::get('/about', [PortfolioController::class, 'about'])->name('about');
 Route::get('/contact', [PortfolioController::class, 'contact'])->name('contact');
 

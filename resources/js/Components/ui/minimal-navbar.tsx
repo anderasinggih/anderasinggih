@@ -30,7 +30,7 @@ export function MinimalNavbar({ className }: MinimalNavbarProps) {
   const navItems: NavItem[] = [
     { label: "Overview", href: "/", active: url === "/" },
     { label: "Projects", href: "/projects", active: url.startsWith("/projects") },
-    { label: "Threads", href: "/threads", active: url.startsWith("/threads") },
+    { label: "Stream", href: "/stream", active: url.startsWith("/stream") },
     { label: "About", href: "/about", active: url.startsWith("/about") },
     { label: "Contact", href: "/contact", active: url.startsWith("/contact") },
   ];

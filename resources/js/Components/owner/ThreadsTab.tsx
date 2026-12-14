@@ -16,15 +16,15 @@ export function ThreadsTab({ threads, authorName, authorRole }: ThreadsTabProps)
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
         <div>
           <div className="text-xs font-medium text-white/60">
-            Threads & Engineering Stream
+            Stream & Engineering Notes
           </div>
           <div className="font-sans text-sm text-white/70 mt-0.5">
-            {threads.length} root threads managed. Each published thread gets its own indexed URL at /threads/slug.
+            {threads.length} root posts managed. Each published post gets its own indexed URL at /stream/slug.
           </div>
         </div>
 
         <Link
-          href="/threads"
+          href="/stream"
           className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 px-4 font-sans text-xs text-white/80 hover:border-white/40 hover:text-white transition-colors"
         >
           <span>View Public Stream</span>

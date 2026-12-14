@@ -86,11 +86,11 @@ class SeoService
                 ['name' => $projectTitle, 'url' => $canonicalUrl],
             ];
         } elseif ($component === 'Threads') {
-            $title = 'Threads & Engineering Notes — ' . $siteName;
-            $description = self::truncate('Short-form notes, software engineering thoughts, architecture insights, and daily updates by ' . $siteName . '.', 158);
+            $title = 'Stream — ' . $siteName;
+            $description = self::truncate('Real-time engineering notes, build logs, visual updates, and architecture thoughts by ' . $siteName . '.', 158);
             $breadcrumbs = [
                 ['name' => 'Home', 'url' => $siteUrl . '/'],
-                ['name' => 'Threads', 'url' => $siteUrl . '/threads'],
+                ['name' => 'Stream', 'url' => $siteUrl . '/stream'],
             ];
         } elseif ($component === 'ThreadDetail' && is_array($propThread) && !empty($propThread['body'])) {
             $threadTitle = !empty($propThread['title'])
@@ -108,7 +108,7 @@ class SeoService
 
             $breadcrumbs = [
                 ['name' => 'Home', 'url' => $siteUrl . '/'],
-                ['name' => 'Threads', 'url' => $siteUrl . '/threads'],
+                ['name' => 'Stream', 'url' => $siteUrl . '/stream'],
                 ['name' => $threadTitle, 'url' => $canonicalUrl],
             ];
         } elseif ($component === 'About') {
@@ -208,7 +208,7 @@ class SeoService
                             '@type' => 'ListItem',
                             'position' => $idx + 1,
                             'name' => $label,
-                            'url' => $siteUrl . '/threads/' . rawurlencode((string) ($item['slug'] ?? '')),
+                            'url' => $siteUrl . '/stream/' . rawurlencode((string) ($item['slug'] ?? '')),
                         ];
                     }, $threadsList, array_keys($threadsList)),
                 ],
@@ -325,7 +325,7 @@ class SeoService
         $urls = [
             ['loc' => $baseUrl . '/', 'lastmod' => $defaultLastmod, 'changefreq' => 'weekly', 'priority' => '1.0'],
             ['loc' => $baseUrl . '/projects', 'lastmod' => $defaultLastmod, 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => $baseUrl . '/threads', 'lastmod' => $threadsLastmod, 'changefreq' => 'daily', 'priority' => '0.9'],
+            ['loc' => $baseUrl . '/stream', 'lastmod' => $threadsLastmod, 'changefreq' => 'daily', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/about', 'lastmod' => $defaultLastmod, 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/contact', 'lastmod' => $defaultLastmod, 'changefreq' => 'monthly', 'priority' => '0.7'],
         ];
@@ -358,7 +358,7 @@ class SeoService
         foreach ($threads as $thread) {
             $firstImg = self::firstThreadImage($thread->media ?? []);
             $urls[] = [
-                'loc' => $baseUrl . '/threads/' . rawurlencode($thread->slug),
+                'loc' => $baseUrl . '/stream/' . rawurlencode($thread->slug),
                 'lastmod' => ($thread->updated_at ?? now())->toAtomString(),
                 'changefreq' => 'weekly',
                 'priority' => '0.8',
@@ -423,7 +423,7 @@ class SeoService
         $lines[] = '## Core Pages';
         $lines[] = '- Home: ' . $baseUrl . '/';
         $lines[] = '- Projects Archive: ' . $baseUrl . '/projects';
-        $lines[] = '- Threads & Notes: ' . $baseUrl . '/threads';
+        $lines[] = '- Stream & Notes: ' . $baseUrl . '/stream';
         $lines[] = '- About & Experience: ' . $baseUrl . '/about';
         $lines[] = '- Contact: ' . $baseUrl . '/contact';
         $lines[] = '- Sitemap: ' . $baseUrl . '/sitemap.xml';
@@ -452,11 +452,11 @@ class SeoService
             ->get(['slug', 'title', 'body', 'topic']);
 
         if ($threads->isNotEmpty()) {
-            $lines[] = '## Recent Threads';
+            $lines[] = '## Recent Stream Posts';
             foreach ($threads as $thread) {
                 $label = $thread->title ?: self::truncate($thread->body, 90);
                 $topicPart = $thread->topic ? ' [' . $thread->topic . ']' : '';
-                $lines[] = '- [' . $label . '](' . $baseUrl . '/threads/' . rawurlencode($thread->slug) . ')' . $topicPart;
+                $lines[] = '- [' . $label . '](' . $baseUrl . '/stream/' . rawurlencode($thread->slug) . ')' . $topicPart;
             }
             $lines[] = '';
         }
