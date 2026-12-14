@@ -2,6 +2,8 @@ import { useState, useRef } from 'react';
 import { router } from '@inertiajs/react';
 import { ImagePlus, X, Send, Loader2 } from 'lucide-react';
 import { ThreadMediaItem } from '@/types/thread';
+import { compressImageToHD } from '@/lib/image-compressor';
+import { isVideoMedia } from '@/lib/media';
 
 interface ThreadComposerProps {
   parentId?: number | null;
@@ -23,6 +25,7 @@ export function ThreadComposer({
   const [topic, setTopic] = useState('');
   const [media, setMedia] = useState<ThreadMediaItem[]>([]);
   const [uploading, setUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -39,46 +42,57 @@ export function ThreadComposer({
     setError(null);
 
     try {
-      const csrfToken = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content
-        || decodeURIComponent(
-          document.cookie
-            .split('; ')
-            .find((row) => row.startsWith('XSRF-TOKEN='))
-            ?.split('=')[1] || ''
-        );
-
       const uploaded: ThreadMediaItem[] = [];
-      for (const file of toUpload) {
+      for (const rawFile of toUpload) {
+        const isVideo = rawFile.type.startsWith('video/') || isVideoMedia(rawFile.name);
+        let fileToUpload: File = rawFile;
+
+        if (!isVideo && rawFile.type.startsWith('image/')) {
+          setUploadStatus('Compressing...');
+          try {
+            const compressed = await compressImageToHD(rawFile, 1.8 * 1024 * 1024);
+            fileToUpload = compressed.file;
+          } catch {
+            fileToUpload = rawFile;
+          }
+        }
+
+        setUploadStatus('Uploading...');
         const formData = new FormData();
-        formData.append('file', file);
+        formData.append('file', fileToUpload);
 
         const res = await fetch('/api/upload-media', {
           method: 'POST',
           body: formData,
           headers: {
-            'X-XSRF-TOKEN': csrfToken,
             Accept: 'application/json',
           },
           credentials: 'same-origin',
         });
 
         if (!res.ok) {
-          throw new Error('Upload failed');
+          let detail = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson?.message) detail = errJson.message;
+          } catch {}
+          throw new Error(detail);
         }
 
         const data = await res.json();
         uploaded.push({
           url: data.url,
           type: data.type === 'video' ? 'video' : 'image',
-          alt: title || file.name,
+          alt: title || rawFile.name,
         });
       }
 
       setMedia((prev) => [...prev, ...uploaded]);
-    } catch {
-      setError('Failed to upload media. Please check file size or login session.');
+    } catch (err: any) {
+      setError(`Upload failed: ${err?.message || 'Unable to process file.'}`);
     } finally {
       setUploading(false);
+      setUploadStatus('');
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
@@ -197,7 +211,7 @@ export function ThreadComposer({
             className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] px-3 py-1.5 font-sans text-xs text-white/65 transition-colors hover:border-white/30 hover:text-white disabled:opacity-40 cursor-pointer"
           >
             {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ImagePlus className="h-3.5 w-3.5" />}
-            <span>{uploading ? 'Uploading...' : `Media (${media.length}/4)`}</span>
+            <span>{uploading ? (uploadStatus || 'Uploading...') : `Media (${media.length}/4)`}</span>
           </button>
         </div>
 

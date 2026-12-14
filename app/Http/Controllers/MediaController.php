@@ -15,7 +15,7 @@ class MediaController extends Controller
     public function upload(Request $request): JsonResponse
     {
         $request->validate([
-            'file' => 'required|file|mimes:jpeg,png,jpg,webp,gif,svg,mp4,webm,mov,ogg,m4v|max:102400',
+            'file' => 'required|file|mimes:jpeg,png,jpg,webp,gif,svg,heic,heif,mp4,webm,mov,ogg,m4v',
         ]);
 
         return response()->json(

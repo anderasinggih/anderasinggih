@@ -1,13 +1,13 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { useState, useEffect } from 'react';
-import { 
-  ArrowLeft, 
-  Save, 
-  Check, 
-  ExternalLink, 
-  Trash2, 
-  Plus, 
+import {
+  ArrowLeft,
+  Save,
+  Check,
+  ExternalLink,
+  Trash2,
+  Plus,
   AlertCircle,
   Eye
 } from 'lucide-react';
@@ -35,16 +35,16 @@ export default function ProjectEditor({ slug, project: dbProject, categories: db
 
   const availableCategories: CategoryItem[] = (dbCategories && dbCategories.length > 0)
     ? dbCategories.map((cat: any, idx: number) => {
-        if (typeof cat === 'string') {
-          return { id: idx + 1, name: cat, slug: cat.toLowerCase().replace(/\s+/g, '-') };
-        }
-        return cat;
-      })
+      if (typeof cat === 'string') {
+        return { id: idx + 1, name: cat, slug: cat.toLowerCase().replace(/\s+/g, '-') };
+      }
+      return cat;
+    })
     : (config.projectCategories || []).map((cat, idx) => ({
-        id: idx + 1,
-        name: cat,
-        slug: cat.toLowerCase().replace(/\s+/g, '-'),
-      }));
+      id: idx + 1,
+      name: cat,
+      slug: cat.toLowerCase().replace(/\s+/g, '-'),
+    }));
 
   const emptyTemplate: ProjectDetailData = {
     id: '',
@@ -196,8 +196,8 @@ export default function ProjectEditor({ slug, project: dbProject, categories: db
 
     const finalSolutions = solutionsRaw
       .split('\n')
-      .map((line: string) => line.trim())
-      .filter(Boolean);
+        .map((line: string) => line.trim())
+        .filter(Boolean);
 
     const preparedProject: ProjectDetailData = {
       ...formData,
@@ -440,11 +440,10 @@ export default function ProjectEditor({ slug, project: dbProject, categories: db
                                 category: cat.name,
                               }));
                             }}
-                            className={`px-2.5 py-1 rounded-full text-[11px] font-sans transition-colors cursor-pointer ${
-                              isSelected
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-sans transition-colors cursor-pointer ${isSelected
                                 ? 'bg-white text-black font-semibold shadow-md'
                                 : 'bg-white/[0.04] text-white/60 hover:text-white hover:bg-white/10 border border-white/10'
-                            }`}
+                              }`}
                           >
                             {cat.name}
                           </button>
