@@ -40,7 +40,11 @@ class OwnerSettingsService
     public function updateSettings(array $data): void
     {
         if (isset($data['identity'])) {
-            SiteSetting::set('identity', $data['identity']);
+            $identity = $data['identity'];
+            if (!empty($identity['avatar']) && is_string($identity['avatar']) && str_starts_with($identity['avatar'], 'data:image/')) {
+                $identity['avatar'] = $this->mediaUploadService->saveBase64Image($identity['avatar'], 'avatar');
+            }
+            SiteSetting::set('identity', $identity);
         }
         if (isset($data['hero'])) {
             SiteSetting::set('hero', $data['hero']);

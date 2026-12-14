@@ -43,6 +43,7 @@ export interface SiteConfig {
   identity: {
     fullName: string;
     roleTitle: string;
+    avatar: string;
     email: string;
     phone: string;
     location: string;
@@ -82,6 +83,7 @@ export const defaultSiteConfig: SiteConfig = {
   identity: {
     fullName: "",
     roleTitle: "",
+    avatar: "",
     email: "",
     phone: "",
     location: "",

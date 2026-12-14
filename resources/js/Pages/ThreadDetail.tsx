@@ -2,7 +2,6 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { PageProps } from '@/types';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
-import { Footer } from '@/Components/ui/footer';
 import { ThreadCard } from '@/Components/threads/ThreadCard';
 import { ThreadComposer } from '@/Components/threads/ThreadComposer';
 import { ThreadItem } from '@/types/thread';
@@ -48,6 +47,7 @@ export default function ThreadDetail({ thread, relatedThreads, isOwner }: Thread
                 thread={thread}
                 authorName={authorName}
                 authorRole={authorRole}
+                authorAvatar={config.identity.avatar}
                 isOwner={isOwner}
                 isDetail
                 hasConnectorBelow={replies.length > 0}
@@ -59,6 +59,7 @@ export default function ThreadDetail({ thread, relatedThreads, isOwner }: Thread
                   thread={reply}
                   authorName={authorName}
                   authorRole={authorRole}
+                  authorAvatar={config.identity.avatar}
                   isOwner={isOwner}
                   isDetail
                   hasConnectorBelow={idx < replies.length - 1}
@@ -102,8 +103,6 @@ export default function ThreadDetail({ thread, relatedThreads, isOwner }: Thread
               </section>
             )}
           </div>
-
-          <Footer />
         </main>
       </div>
     </>

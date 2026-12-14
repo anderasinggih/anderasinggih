@@ -5,11 +5,13 @@ import { ThreadItem } from '@/types/thread';
 import { formatRelativeDate } from '@/lib/media';
 import { ThreadMediaGrid } from './ThreadMediaGrid';
 import { ThreadComposer } from './ThreadComposer';
+import { AuthorAvatar } from '@/Components/ui/author-avatar';
 
 interface ThreadCardProps {
   thread: ThreadItem;
   authorName: string;
   authorRole: string;
+  authorAvatar?: string;
   isOwner: boolean;
   isDetail?: boolean;
   hasConnectorBelow?: boolean;
@@ -18,6 +20,7 @@ interface ThreadCardProps {
 export function ThreadCard({
   thread,
   authorName,
+  authorAvatar,
   isOwner,
   isDetail = false,
   hasConnectorBelow = false,
@@ -53,12 +56,8 @@ export function ThreadCard({
     <article className="relative py-5 border-b border-white/[0.08]">
       <div className="flex gap-3">
         <div className="flex flex-col items-center shrink-0">
-          <Link href="/about" className="block size-9 sm:size-10 overflow-hidden rounded-full border border-white/15 bg-[#0a0a0a]">
-            <img
-              src="/images/anderas-portrait.jpg"
-              alt={authorName}
-              className="h-full w-full object-cover"
-            />
+          <Link href="/about" className="block">
+            <AuthorAvatar src={authorAvatar} name={authorName} sizeClass="size-9 sm:size-10" />
           </Link>
           {showConnector && (
             <div className="mt-2 w-[1.5px] flex-1 min-h-[20px] rounded-full bg-white/[0.15]" />

@@ -1,4 +1,5 @@
 import { Link, router } from '@inertiajs/react';
+import { AuthorAvatar } from '@/Components/ui/author-avatar';
 import {
   ChevronRight,
   MessageSquare,
@@ -30,6 +31,7 @@ interface OwnerMenuProps {
   onSelect: (section: StudioSectionId) => void;
   authorName: string;
   authorRole: string;
+  authorAvatar?: string;
   counts: {
     threads: number;
     projects: number;
@@ -42,6 +44,7 @@ export function OwnerMenu({
   onSelect,
   authorName,
   authorRole,
+  authorAvatar,
   counts,
 }: OwnerMenuProps) {
   const groups: {
@@ -126,11 +129,14 @@ export function OwnerMenu({
     <div className="space-y-6">
       <div className="studio-card p-4">
         <div className="flex items-center gap-3.5">
-          <img
-            src="/images/anderas-portrait.jpg"
-            alt={authorName}
-            className="size-12 rounded-full border border-white/15 object-cover shrink-0"
-          />
+          <button
+            type="button"
+            onClick={() => onSelect('identity')}
+            title="Edit profile photo"
+            className="shrink-0 cursor-pointer"
+          >
+            <AuthorAvatar src={authorAvatar} name={authorName} sizeClass="size-12" />
+          </button>
           <div className="min-w-0 flex-1">
             <p className="font-sans text-sm font-semibold text-white truncate">
               {authorName}

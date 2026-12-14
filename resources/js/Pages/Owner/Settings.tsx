@@ -70,6 +70,7 @@ export default function Settings({
   const desktopSection: StudioSectionId = activeSection || 'stream';
   const authorName = config.identity.fullName || 'Andera Singgih';
   const authorRole = config.identity.roleTitle || '';
+  const authorAvatar = formState.identity.avatar || config.identity.avatar || '';
 
   const renderSection = (section: StudioSectionId) => {
     switch (section) {
@@ -79,6 +80,7 @@ export default function Settings({
             threads={threads}
             authorName={authorName}
             authorRole={authorRole}
+            authorAvatar={authorAvatar}
           />
         );
       case 'projects':
@@ -178,6 +180,7 @@ export default function Settings({
                 onSelect={setActiveSection}
                 authorName={authorName}
                 authorRole={authorRole}
+                authorAvatar={authorAvatar}
                 counts={{
                   threads: threads.length,
                   projects: projects.length,
@@ -196,6 +199,7 @@ export default function Settings({
                 onSelect={setActiveSection}
                 authorName={authorName}
                 authorRole={authorRole}
+                authorAvatar={authorAvatar}
                 counts={{
                   threads: threads.length,
                   projects: projects.length,

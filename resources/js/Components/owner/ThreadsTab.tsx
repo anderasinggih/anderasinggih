@@ -8,9 +8,10 @@ interface ThreadsTabProps {
   threads: ThreadItem[];
   authorName: string;
   authorRole: string;
+  authorAvatar?: string;
 }
 
-export function ThreadsTab({ threads, authorName, authorRole }: ThreadsTabProps) {
+export function ThreadsTab({ threads, authorName, authorRole, authorAvatar }: ThreadsTabProps) {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-3">
@@ -37,6 +38,7 @@ export function ThreadsTab({ threads, authorName, authorRole }: ThreadsTabProps)
               thread={thread}
               authorName={authorName}
               authorRole={authorRole}
+              authorAvatar={authorAvatar}
               isOwner
             />
           ))}

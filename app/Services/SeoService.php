@@ -129,13 +129,17 @@ class SeoService
             ];
         }
 
+        $avatarUrl = !empty($identity['avatar']) && is_string($identity['avatar'])
+            ? self::absoluteUrl(trim($identity['avatar']), $siteUrl)
+            : '';
+
         $personNode = array_filter([
             '@type' => 'Person',
             '@id' => $siteUrl . '/#person',
             'name' => $siteName,
             'jobTitle' => $siteRole ?: null,
             'url' => $siteUrl,
-            'image' => $defaultOgImage ?: null,
+            'image' => $avatarUrl ?: ($defaultOgImage ?: null),
             'description' => $siteBio ?: null,
             'sameAs' => !empty($socials) ? $socials : null,
             'knowsAbout' => !empty($knowsAbout) ? $knowsAbout : null,

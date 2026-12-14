@@ -1,7 +1,6 @@
 import { Head, router } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { MinimalNavbar } from '@/Components/ui/minimal-navbar';
-import { Footer } from '@/Components/ui/footer';
 import { ScrambleText } from '@/Components/ui/scramble-text';
 import { ThreadCard } from '@/Components/threads/ThreadCard';
 import { ThreadComposer } from '@/Components/threads/ThreadComposer';
@@ -92,14 +91,13 @@ export default function Threads({ threads, topics, activeTopic, isOwner }: Threa
                     thread={thread}
                     authorName={authorName}
                     authorRole={authorRole}
+                    authorAvatar={config.identity.avatar}
                     isOwner={isOwner}
                   />
                 ))}
               </section>
             )}
           </div>
-
-          <Footer />
         </main>
       </div>
     </>
