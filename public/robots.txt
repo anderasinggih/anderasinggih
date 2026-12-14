@@ -1,2 +1,9 @@
 User-agent: *
-Disallow:
+Disallow: /owner
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+
+Sitemap: https://anderasinggih.my.id/sitemap.xml

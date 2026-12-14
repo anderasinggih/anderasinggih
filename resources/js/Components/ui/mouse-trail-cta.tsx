@@ -172,10 +172,9 @@ export function MouseTrailCta({
         ref={pillRef}
         href={href}
         onClick={onClick}
-        className="relative z-10 inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/20 bg-white px-7 font-sans text-xs font-semibold uppercase tracking-wider text-black shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+        className="relative z-10 inline-flex h-11 items-center justify-center rounded-full border border-white/20 bg-white px-7 font-sans text-xs font-semibold text-black shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
       >
         <span>{label}</span>
-        <span className="text-black/60">→</span>
       </a>
     </div>
   );

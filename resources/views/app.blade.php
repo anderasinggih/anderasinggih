@@ -3,7 +3,44 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <meta name="theme-color" content="#000000">
+        <link rel="icon" type="image/png" sizes="192x192" href="/favicon-dark.png" media="(prefers-color-scheme: dark)">
+        <link rel="icon" type="image/png" sizes="192x192" href="/favicon-light.png" media="(prefers-color-scheme: light)">
+        <link rel="icon" href="/favicon.ico" sizes="48x48">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        @php
+            $seo = \App\Services\SeoService::resolve($page);
+        @endphp
+        <meta name="robots" content="{{ $seo['isPrivateRoute'] ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
+        <meta name="author" content="{{ $seo['siteName'] }}">
+        <link rel="canonical" href="{{ $seo['canonicalUrl'] }}">
+        @if($seo['description'])
+            <meta name="description" content="{{ $seo['description'] }}">
+        @endif
+        <meta property="og:locale" content="en_US">
+        <meta property="og:site_name" content="{{ $seo['siteName'] }}">
+        <meta property="og:type" content="{{ $seo['ogType'] }}">
+        <meta property="og:url" content="{{ $seo['canonicalUrl'] }}">
+        <meta property="og:title" content="{{ $seo['title'] }}">
+        @if($seo['description'])
+            <meta property="og:description" content="{{ $seo['description'] }}">
+        @endif
+        @if($seo['image'])
+            <meta property="og:image" content="{{ $seo['image'] }}">
+            <meta property="og:image:width" content="1200">
+            <meta property="og:image:height" content="630">
+            <meta property="og:image:alt" content="{{ $seo['imageAlt'] }}">
+            <meta name="twitter:image" content="{{ $seo['image'] }}">
+        @endif
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $seo['title'] }}">
+        @if($seo['description'])
+            <meta name="twitter:description" content="{{ $seo['description'] }}">
+        @endif
+        @if(!$seo['isPrivateRoute'])
+            <script type="application/ld+json">{!! $seo['jsonLd'] !!}</script>
+        @endif
+        <title inertia>{{ $seo['title'] }}</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -14,5 +51,45 @@
     </head>
     <body class="font-sans antialiased">
         @inertia
+        @if(!$seo['isPrivateRoute'])
+            <noscript>
+                <main style="background:#000;color:#fff;font-family:Arial;padding:32px;max-width:860px;margin:0 auto;">
+                    <h1>{{ $seo['title'] }}</h1>
+                    @if($seo['siteBio'])
+                        <p>{{ $seo['siteBio'] }}</p>
+                    @endif
+                    <nav>
+                        <a href="/">Home</a> |
+                        <a href="/projects">Projects</a> |
+                        <a href="/threads">Threads</a> |
+                        <a href="/about">About</a> |
+                        <a href="/contact">Contact</a>
+                    </nav>
+                    @if(!empty($seo['noscriptProjects']))
+                        <h2>Selected Projects</h2>
+                        <ul>
+                            @foreach($seo['noscriptProjects'] as $item)
+                                <li>
+                                    <a href="/projects/{{ rawurlencode($item['slug']) }}">{{ $item['title'] }}</a>
+                                    @if(!empty($item['subtitle']))
+                                        — {{ $item['subtitle'] }}
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+                    @if(!empty($seo['noscriptThreads']))
+                        <h2>Recent Threads</h2>
+                        <ul>
+                            @foreach($seo['noscriptThreads'] as $item)
+                                <li>
+                                    <a href="/threads/{{ rawurlencode($item['slug']) }}">{{ !empty($item['title']) ? $item['title'] : \Illuminate\Support\Str::limit($item['body'], 90) }}</a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </main>
+            </noscript>
+        @endif
     </body>
 </html>

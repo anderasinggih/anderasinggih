@@ -2,37 +2,34 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
-    /**
-     * The root template that is loaded on the first page visit.
-     *
-     * @var string
-     */
     protected $rootView = 'app';
 
-    /**
-     * Determine the current asset version.
-     */
     public function version(Request $request): ?string
     {
         return parent::version($request);
     }
 
-    /**
-     * Define the props that are shared by default.
-     *
-     * @return array<string, mixed>
-     */
     public function share(Request $request): array
     {
         return [
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user(),
+            ],
+            'siteConfig' => [
+                'identity' => SiteSetting::get('identity'),
+                'hero' => SiteSetting::get('hero'),
+                'metrics' => SiteSetting::get('metrics'),
+                'capabilities' => SiteSetting::get('capabilities'),
+                'aboutPhotos' => SiteSetting::get('about_photos'),
+                'aboutContent' => SiteSetting::get('about_content'),
+                'footer' => SiteSetting::get('footer'),
             ],
         ];
     }

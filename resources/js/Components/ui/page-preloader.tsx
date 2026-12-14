@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { router } from '@inertiajs/react';
 import { ChromeStar } from './chrome-star';
+import { useSiteConfig } from '@/data/siteConfig';
 
 export function PagePreloader() {
+  const { config } = useSiteConfig();
   const [isExiting, setIsExiting] = useState(false);
   const [isMounted, setIsMounted] = useState(true);
 
   useEffect(() => {
+    if (!config.engine.preloaderEnabled) {
+      setIsMounted(false);
+      return;
+    }
+
     let hideTimer: ReturnType<typeof setTimeout>;
     let showTimer: ReturnType<typeof setTimeout>;
 
@@ -18,6 +25,7 @@ export function PagePreloader() {
     }, 2200);
 
     const removeStart = router.on('start', () => {
+      if (!config.engine.preloaderEnabled) return;
       showTimer = setTimeout(() => {
         setIsMounted(true);
         setIsExiting(false);
@@ -39,9 +47,9 @@ export function PagePreloader() {
       removeStart();
       removeFinish();
     };
-  }, []);
+  }, [config.engine.preloaderEnabled]);
 
-  if (!isMounted) return null;
+  if (!config.engine.preloaderEnabled || !isMounted) return null;
 
   return (
     <aside
