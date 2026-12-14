@@ -138,7 +138,7 @@ export default function Settings({
       <Head title={`Studio — ${authorName}`} />
 
       <div className="min-h-screen bg-black text-[#f4f4f7] font-sans pb-16 selection:bg-white selection:text-black">
-        <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-black/90 backdrop-blur-md">
+        <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-black/95 backdrop-blur-md safe-top">
           <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-3.5 sm:px-8 lg:px-12">
             <div className="flex items-center gap-3 min-w-0">
               {activeSection ? (

@@ -38,7 +38,7 @@ export function MinimalNavbar({ className }: MinimalNavbarProps) {
   ];
 
   return (
-    <header className={cn("relative z-40 w-full bg-transparent py-6", className)}>
+    <header className={cn("relative z-40 w-full bg-transparent pb-6 safe-top-nav", className)}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-3.5 sm:px-8 lg:px-12">
         <Link href="/" className="group flex items-baseline gap-2 outline-none">
           {initials && (
@@ -84,7 +84,7 @@ export function MinimalNavbar({ className }: MinimalNavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[76px] z-50 border-b border-white/[0.08] bg-black/95 backdrop-blur-xl px-4 sm:px-8 py-8 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden fixed inset-x-0 safe-mobile-menu-top z-50 border-b border-white/[0.08] bg-black/95 backdrop-blur-xl px-4 sm:px-8 py-8 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col space-y-5 font-sans text-sm">
             {navItems.map((item) => (
               <Link
