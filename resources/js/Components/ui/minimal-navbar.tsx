@@ -17,9 +17,10 @@ interface MinimalNavbarProps {
 }
 
 export function MinimalNavbar({ className }: MinimalNavbarProps) {
-  const { url } = usePage();
+  const { url, props } = usePage<any>();
   const { config } = useSiteConfig();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isOwner = Boolean(props?.auth?.user);
 
   const nameParts = (config.identity.fullName || '').trim().split(/\s+/);
   const initials = nameParts.length > 0 && nameParts[0]
@@ -33,6 +34,7 @@ export function MinimalNavbar({ className }: MinimalNavbarProps) {
     { label: "Stream", href: "/stream", active: url.startsWith("/stream") },
     { label: "About", href: "/about", active: url.startsWith("/about") },
     { label: "Contact", href: "/contact", active: url.startsWith("/contact") },
+    ...(isOwner ? [{ label: "Studio", href: "/owner/settings", active: url.startsWith("/owner") }] : []),
   ];
 
   return (

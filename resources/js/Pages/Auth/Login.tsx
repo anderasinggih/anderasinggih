@@ -17,7 +17,7 @@ export default function Login({
   const { data, setData, post, processing, errors, reset } = useForm({
     email: '',
     password: '',
-    remember: false as boolean,
+    remember: true as boolean,
   });
 
   const submit: FormEventHandler = (e) => {
@@ -104,7 +104,7 @@ export default function Login({
                     className="h-3.5 w-3.5 rounded border-white/25 bg-black text-white focus:ring-0 focus:ring-offset-0"
                   />
                   <span className="font-sans text-xs text-white/55">
-                    Remember session
+                    Keep me signed in
                   </span>
                 </label>
 

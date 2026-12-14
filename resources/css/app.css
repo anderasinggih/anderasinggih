@@ -53,6 +53,40 @@
   }
 }
 
+@layer components {
+  .studio-card {
+    @apply rounded-2xl border border-white/[0.08] bg-[#050505];
+  }
+
+  .studio-row {
+    @apply flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-white/[0.04] active:bg-white/[0.06] cursor-pointer;
+  }
+
+  .studio-input {
+    @apply w-full rounded-xl border border-white/[0.1] bg-black px-3.5 py-2.5 font-sans text-sm text-white placeholder:text-white/30 focus:border-white/40 focus:outline-none focus:ring-0;
+  }
+
+  .studio-textarea {
+    @apply w-full resize-none rounded-xl border border-white/[0.1] bg-black px-3.5 py-2.5 font-sans text-sm leading-relaxed text-white placeholder:text-white/30 focus:border-white/40 focus:outline-none focus:ring-0;
+  }
+
+  .studio-label {
+    @apply block font-sans text-xs text-white/55 mb-1.5;
+  }
+
+  .studio-btn-primary {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white px-5 font-sans text-xs font-semibold text-black transition-opacity hover:opacity-90 disabled:opacity-40 cursor-pointer;
+  }
+
+  .studio-btn-secondary {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 font-sans text-xs font-medium text-white/85 transition-colors hover:border-white/30 hover:text-white cursor-pointer;
+  }
+
+  .studio-section-label {
+    @apply font-sans text-[11px] uppercase tracking-widest text-white/40 px-1 mb-2;
+  }
+}
+
 @layer utilities {
   .scrollbar-none::-webkit-scrollbar {
     display: none;

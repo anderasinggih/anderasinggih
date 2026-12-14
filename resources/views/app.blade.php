@@ -2,8 +2,13 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="theme-color" content="#000000">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="Andera">
+        <link rel="manifest" href="/manifest.webmanifest">
         <link rel="icon" type="image/png" sizes="192x192" href="/favicon-dark.png" media="(prefers-color-scheme: dark)">
         <link rel="icon" type="image/png" sizes="192x192" href="/favicon-light.png" media="(prefers-color-scheme: light)">
         <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -53,7 +58,7 @@
         @inertia
         @if(!$seo['isPrivateRoute'])
             <noscript>
-                <main style="background:#000;color:#fff;font-family:Arial;padding:32px;max-width:860px;margin:0 auto;">
+                <main class="bg-black text-white font-sans p-8 max-w-3xl mx-auto">
                     <h1>{{ $seo['title'] }}</h1>
                     @if($seo['siteBio'])
                         <p>{{ $seo['siteBio'] }}</p>
@@ -91,5 +96,12 @@
                 </main>
             </noscript>
         @endif
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('/sw.js').catch(function () {});
+                });
+            }
+        </script>
     </body>
 </html>
