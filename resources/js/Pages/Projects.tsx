@@ -54,16 +54,16 @@ export default function Projects({ auth, projects: dbProjects, categories: dbCat
         <MinimalNavbar />
 
         <main className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 pt-14 pb-20">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <p className="font-sans text-xs text-white/40 mb-2">
-                <ScrambleText text="Curated Archive" revealDuration={700} trigger="mount" />
+              <p className="font-sans text-xs text-white/45 mb-2">
+                <ScrambleText text="Projects" revealDuration={700} trigger="mount" />
               </p>
-              <h1 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-normal leading-tight tracking-tight text-white">
-                Visual <span className="font-script text-4xl sm:text-6xl lg:text-7xl text-white/85 lowercase">archive</span> & curated <span className="font-script text-4xl sm:text-6xl lg:text-7xl text-white/85 lowercase">works</span>
+              <h1 className="font-sans text-3xl sm:text-5xl font-normal leading-tight tracking-tight text-white">
+                Selected <span className="font-script text-4xl sm:text-6xl text-white/85 lowercase">work</span>
               </h1>
-              <p className="mt-4 text-sm sm:text-base text-white/60 font-light max-w-2xl leading-relaxed text-justify">
-                A curated collection of web applications, systems architecture, and technical projects engineered for high-performance operations.
+              <p className="mt-3 text-sm sm:text-base text-white/75 max-w-xl leading-7 text-justify">
+                Web applications, internal monitoring tools, and client projects I have built.
               </p>
             </div>
 
@@ -72,7 +72,7 @@ export default function Projects({ auth, projects: dbProjects, categories: dbCat
                 href="/contact"
                 className="inline-flex h-10 items-center justify-center rounded-full border border-white/20 bg-white px-5 font-sans text-xs font-semibold text-black shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98]"
               >
-                <span>Hire For Project</span>
+                <span>Get in touch</span>
               </Link>
             </div>
           </div>

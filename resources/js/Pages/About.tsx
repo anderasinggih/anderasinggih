@@ -74,16 +74,16 @@ export default function About({ auth, photos: propPhotos, aboutContent: propAbou
         <MinimalNavbar />
 
         <main className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 pt-14 pb-20">
-          <div className="max-w-4xl mb-12 sm:mb-14">
-            <p className="font-sans text-xs text-white/40 mb-2">
-              <ScrambleText text="Engineer Profile" revealDuration={800} trigger="mount" />
+          <div className="max-w-2xl mb-12">
+            <p className="font-sans text-xs text-white/45 mb-2">
+              <ScrambleText text="About" revealDuration={700} trigger="mount" />
             </p>
-            <h1 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white">
-              About {firstName && <span className="font-script text-4xl sm:text-6xl text-white/85 lowercase">{firstName.toLowerCase()}</span>}{' '}
-              {lastName && <ScrambleText text={lastName.toLowerCase()} revealDuration={1000} trigger="both" />}
+            <h1 className="font-sans text-3xl sm:text-5xl font-normal tracking-tight text-white">
+              {firstName && <span className="font-script text-4xl sm:text-6xl text-white/85 lowercase">{firstName.toLowerCase()}</span>}{' '}
+              {lastName && <ScrambleText text={lastName} revealDuration={900} trigger="both" />}
             </h1>
             {config.identity.bio && (
-              <p className="mt-4 font-sans text-base sm:text-lg text-white/70 font-light leading-relaxed text-justify">
+              <p className="mt-4 font-sans text-sm sm:text-base text-white/75 leading-7 text-justify">
                 {config.identity.bio}
               </p>
             )}
@@ -156,11 +156,11 @@ export default function About({ auth, photos: propPhotos, aboutContent: propAbou
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-20">
             <div className="lg:col-span-8 space-y-8">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-4 sm:p-7 lg:p-9 shadow-xl">
-                <div className="text-xs text-white/40 mb-3 font-sans">
-                  Engineering Philosophy
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-5 sm:p-8">
+                <div className="text-xs text-white/45 mb-3 font-sans">
+                  How I work
                 </div>
-                <div className="space-y-4 text-sm sm:text-base text-white/65 font-light leading-relaxed text-justify">
+                <div className="space-y-4 text-sm sm:text-[15px] text-white/80 leading-7 text-justify">
                   {philosophyText.split('\n\n').map((para: string, pIdx: number) => (
                     <p key={pIdx}>
                       {para}
@@ -171,7 +171,7 @@ export default function About({ auth, photos: propPhotos, aboutContent: propAbou
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {pillars.map((pillar: { title: string; description: string; icon: string }, pilIdx: number) => (
-                  <div key={pilIdx} className="rounded-xl border border-white/[0.06] bg-[#070707] p-4 sm:p-5 shadow-lg flex flex-col justify-between">
+                  <div key={pilIdx} className="rounded-xl border border-white/[0.08] bg-[#070707] p-5 flex flex-col justify-between">
                     <div>
                       <div className="rounded-full bg-white/[0.06] p-2 w-fit mb-3">
                         {pillar.icon === 'Terminal' && <Terminal className="h-4 w-4 text-white/80" />}
@@ -180,7 +180,7 @@ export default function About({ auth, photos: propPhotos, aboutContent: propAbou
                         {pillar.icon !== 'Terminal' && pillar.icon !== 'Cpu' && pillar.icon !== 'Database' && <Layers className="h-4 w-4 text-white/80" />}
                       </div>
                       <h3 className="font-sans text-sm font-medium text-white mb-1.5">{pillar.title}</h3>
-                      <p className="text-xs text-white/55 font-light leading-relaxed text-justify">
+                      <p className="text-xs sm:text-sm text-white/70 leading-relaxed text-justify">
                         {pillar.description}
                       </p>
                     </div>
@@ -189,36 +189,32 @@ export default function About({ auth, photos: propPhotos, aboutContent: propAbou
               </div>
 
               <div className="pt-8 border-t border-white/[0.08]">
-                <div className="flex items-baseline justify-between pb-3 border-b border-white/[0.06] mb-8">
+                <div className="flex items-baseline justify-between pb-3 border-b border-white/[0.06] mb-6">
                   <h2 className="font-sans text-xl sm:text-2xl font-normal text-white">
-                    Experience <span className="font-script text-2xl sm:text-3xl text-white/80 lowercase">&</span> milestones
+                    Experience
                   </h2>
                   {experiences.length > 0 && (
-                    <span className="font-sans text-xs text-white/40">
-                      {experiences[experiences.length - 1]?.period?.split('—')?.[0]?.trim() || '2019'} — Present
+                    <span className="font-sans text-xs text-white/45">
+                      {experiences[experiences.length - 1]?.period?.split('—')?.[0]?.trim() || '2022'} — Present
                     </span>
                   )}
                 </div>
 
-                <div className="space-y-6 font-sans">
+                <div className="space-y-5 font-sans">
                   {experiences.map((exp: any) => (
-                    <div key={exp.id} className="rounded-2xl border border-white/[0.08] bg-[#070707] p-4 sm:p-7 lg:p-8 shadow-xl">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-sans text-white/50 mb-3">
-                        <span className="font-medium text-white/90">{exp.role}</span>
-                        <span className="font-sans text-[11px] text-white/40">{exp.period}</span>
+                    <div key={exp.id} className="rounded-2xl border border-white/[0.08] bg-[#070707] p-5 sm:p-7">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-sans text-white/55 mb-2">
+                        <span className="font-medium text-white">{exp.role}</span>
+                        <span className="font-sans text-xs text-white/45">{exp.period}</span>
                       </div>
-                      <h3 className="text-lg font-normal text-white">{exp.company}</h3>
-                      <p className="mt-3 text-xs sm:text-sm text-white/60 font-light text-justify leading-relaxed">
+                      <h3 className="text-base font-normal text-white/85">{exp.company}</h3>
+                      <p className="mt-3 text-sm text-white/75 text-justify leading-7">
                         {exp.description}
                       </p>
                       {Array.isArray(exp.tags) && exp.tags.length > 0 && (
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {exp.tags.map((tag: string) => (
-                            <span key={tag} className="rounded border border-white/[0.06] bg-white/[0.02] px-2.5 py-1 text-[11px] text-white/60 font-sans">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
+                        <p className="mt-4 font-sans text-xs text-white/45">
+                          {exp.tags.join(' · ')}
+                        </p>
                       )}
                     </div>
                   ))}
@@ -227,26 +223,26 @@ export default function About({ auth, photos: propPhotos, aboutContent: propAbou
             </div>
 
             <div className="lg:col-span-4 space-y-6">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-4 sm:p-7 shadow-xl space-y-4">
-                <h3 className="font-sans text-base font-normal text-white">
-                  Available for Select Engagements
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-5 sm:p-7 space-y-4">
+                <h3 className="font-sans text-base font-medium text-white">
+                  Work together
                 </h3>
-                <p className="text-xs text-white/50 font-light text-justify leading-relaxed">
-                  {config.identity.availabilityText || 'Open for technical architecture consultations, fullstack client web systems, and custom operational tools.'}
+                <p className="text-sm text-white/70 text-justify leading-relaxed">
+                  {config.identity.availabilityText || 'Open for fullstack projects and engineering collaborations.'}
                 </p>
                 <Link
                   href="/contact"
                   className="inline-flex h-11 w-full items-center justify-center rounded-full bg-white px-6 font-sans text-xs font-semibold text-black transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 >
-                  <span>Start a Dialogue</span>
+                  <span>Get in touch</span>
                 </Link>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-4 sm:p-7 lg:p-8 shadow-xl">
-                <div className="text-xs text-white/40 mb-3 font-sans">
-                  Core Technical Competencies
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-5 sm:p-7">
+                <div className="text-xs text-white/45 mb-4 font-sans">
+                  Skills
                 </div>
-                <div className="space-y-3 text-xs font-sans text-white/70">
+                <div className="space-y-3 text-sm font-sans text-white/80">
                   {competencies.map((comp: string, compIdx: number) => (
                     <div key={compIdx} className="flex items-start gap-2.5">
                       <CheckCircle2 className="h-4 w-4 text-white/50 shrink-0 mt-0.5" />
@@ -256,8 +252,8 @@ export default function About({ auth, photos: propPhotos, aboutContent: propAbou
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-6 shadow-xl space-y-3">
-                <div className="text-xs text-white/40 font-sans">Direct Engineering Channels</div>
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070707] p-5 sm:p-6 space-y-3">
+                <div className="text-xs text-white/45 font-sans">Direct links</div>
                 <div className="space-y-2 text-xs">
                   <div className="flex items-center justify-between py-1 border-b border-white/[0.04]">
                     <span className="text-white/40 font-sans">Location</span>

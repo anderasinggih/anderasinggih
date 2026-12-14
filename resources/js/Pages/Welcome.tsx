@@ -93,7 +93,7 @@ export default function Welcome({ auth, projects: dbProjects, metrics: dbMetrics
                   {config.hero.headlineTail}
                 </h1>
 
-                <p className="mt-6 font-sans text-sm sm:text-base lg:text-lg leading-relaxed text-white/60 max-w-3xl font-light text-justify">
+                <p className="mt-6 font-sans text-sm sm:text-base leading-7 text-white/75 max-w-xl text-justify">
                   {config.identity.bio}
                 </p>
 
@@ -131,14 +131,14 @@ export default function Welcome({ auth, projects: dbProjects, metrics: dbMetrics
                 Portfolio
               </p>
               <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-white">
-                Selected <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">works</span> & visual <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">archive</span>
+                Selected <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">work</span>
               </h2>
             </div>
             <Link
               href="/projects"
-              className="font-sans text-xs text-white/45 hover:text-white transition-colors"
+              className="font-sans text-xs text-white/55 hover:text-white transition-colors"
             >
-              All Projects & Archive
+              View all →
             </Link>
           </div>
 
@@ -151,11 +151,11 @@ export default function Welcome({ auth, projects: dbProjects, metrics: dbMetrics
 
         <section id="stack" className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 py-16 border-t border-white/[0.06]">
           <div className="mb-10">
-            <p className="font-sans text-xs text-white/40 mb-1">
-              Skills
+            <p className="font-sans text-xs text-white/45 mb-1">
+              What I do
             </p>
             <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-white">
-              Core <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">technologies</span> & architectural <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">craft</span>
+              Tools & <span className="font-script text-3xl sm:text-4xl text-white/85 lowercase">focus</span>
             </h2>
           </div>
 
@@ -172,10 +172,10 @@ export default function Welcome({ auth, projects: dbProjects, metrics: dbMetrics
               Contact
             </p>
             <h2 className="mt-3 font-sans text-2xl sm:text-4xl font-normal tracking-tight text-white">
-              Let's start a <span className="font-script text-4xl sm:text-6xl text-white/85 lowercase">conversation</span>
+              Say <span className="font-script text-4xl sm:text-5xl text-white/85 lowercase">hello</span>
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-xs sm:text-sm text-white/60 font-light leading-relaxed text-justify">
-              {config.identity.availabilityText || 'Available for software engineering engagements & fullstack systems.'}
+            <p className="mx-auto mt-3 max-w-md text-sm text-white/75 leading-7 text-justify">
+              {config.identity.availabilityText || 'Open for fullstack projects and engineering collaborations.'}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">

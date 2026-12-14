@@ -34,15 +34,15 @@ export default function Contact({ auth, identity: dbIdentity }: ContactProps) {
         <MinimalNavbar />
 
         <main className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 pt-14 pb-20">
-          <div className="max-w-3xl mx-auto text-center pt-8">
-            <p className="font-sans text-xs text-white/40 mb-2">
-              Direct Inquiries
+          <div className="max-w-xl mx-auto text-center pt-8">
+            <p className="font-sans text-xs text-white/45 mb-2">
+              Contact
             </p>
-            <h1 className="mt-3 font-sans text-3xl sm:text-5xl lg:text-6xl font-normal leading-tight tracking-tight text-white">
-              Initiate a <span className="font-script text-4xl sm:text-6xl text-white/85 lowercase">dialogue</span> with {identity.fullName.toLowerCase()}
+            <h1 className="mt-2 font-sans text-3xl sm:text-5xl font-normal leading-tight tracking-tight text-white">
+              Say <span className="font-script text-4xl sm:text-6xl text-white/85 lowercase">hello</span>
             </h1>
-            <p className="mt-5 text-sm sm:text-base text-white/60 font-light leading-relaxed text-justify">
-              Whether you have an upcoming project, architecture questions, or would like to explore collaborations, my inbox and direct lines are open. Currently based in {identity.location}.
+            <p className="mt-5 text-sm sm:text-base text-white/75 leading-7 text-justify">
+              Have a project in mind, a role to discuss, or just want to connect? Feel free to send an email or message anytime.{identity.location ? ` Based in ${identity.location}.` : ''}
             </p>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">

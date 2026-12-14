@@ -17,34 +17,29 @@ export function CapabilityCard({ data, className }: CapabilityCardProps) {
   return (
     <div
       className={cn(
-        "flex flex-col justify-between rounded-[20px] border border-white/[0.08] bg-[#080808] p-6 sm:p-7 shadow-xl transition-all duration-300 hover:border-white/[0.16] hover:bg-[#0e0e0e]",
+        "flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#060606] p-6 transition-colors duration-200 hover:border-white/[0.18]",
         className
       )}
     >
       <div>
-        <div className="flex items-center gap-3 text-white mb-3.5">
-          <div className="flex size-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04]">
+        <div className="flex items-center gap-3 text-white mb-3">
+          <div className="flex size-8 items-center justify-center rounded-lg border border-white/[0.08] bg-black">
             {data.icon}
           </div>
           <h3 className="font-sans font-medium text-base text-white">
             {data.title}
           </h3>
         </div>
-        <p className="text-xs sm:text-sm text-white/55 leading-relaxed font-light mb-6 text-justify">
+        <p className="text-sm text-white/75 leading-relaxed mb-5 text-justify">
           {data.description}
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 font-sans text-[11px] pt-4 border-t border-white/[0.05]">
-        {data.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-white/75"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
+      {data.tags.length > 0 && (
+        <p className="font-sans text-xs text-white/45 pt-4 border-t border-white/[0.06]">
+          {data.tags.join(' · ')}
+        </p>
+      )}
     </div>
   );
 }
