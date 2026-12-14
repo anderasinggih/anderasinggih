@@ -29,9 +29,14 @@ export function ThreadCard({
   const [showReplyBox, setShowReplyBox] = useState(false);
 
   const postHref = thread.slug ? `/stream/${thread.slug}` : null;
-  const gscInspectUrl = postHref && typeof window !== 'undefined'
-    ? `https://search.google.com/search-console/inspect?resource_id=${encodeURIComponent(`sc-domain:${window.location.hostname}`)}&id=${encodeURIComponent(`${window.location.origin}${postHref}`)}`
-    : null;
+
+  const handleInspectInGoogle = () => {
+    if (!postHref || typeof window === 'undefined') return;
+    const fullUrl = `${window.location.origin}${postHref}`;
+    navigator.clipboard?.writeText(fullUrl).catch(() => {});
+    const gscUrl = `https://search.google.com/search-console?resource_id=${encodeURIComponent(`sc-domain:${window.location.hostname}`)}`;
+    window.open(gscUrl, '_blank', 'noopener,noreferrer');
+  };
 
   const handleCopyLink = () => {
     if (!postHref || typeof window === 'undefined') return;
@@ -168,16 +173,15 @@ export function ThreadCard({
                     + Add
                   </button>
                 )}
-                {thread.parent_id === null && gscInspectUrl && (
-                  <a
-                    href={gscInspectUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    title="Inspect & Request Indexing in Google Search Console"
-                    className="p-1.5 rounded-full hover:bg-white/[0.06] hover:text-white transition-colors"
+                {thread.parent_id === null && postHref && (
+                  <button
+                    type="button"
+                    onClick={handleInspectInGoogle}
+                    title="Copy URL & open Google Search Console"
+                    className="p-1.5 rounded-full hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
                   >
                     <Search className="h-3.5 w-3.5" />
-                  </a>
+                  </button>
                 )}
                 {thread.parent_id === null && (
                   <button
