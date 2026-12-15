@@ -112,9 +112,12 @@ class SeoService
                 ['name' => $threadTitle, 'url' => $canonicalUrl],
             ];
         } elseif ($component === 'About') {
-            $title = 'About ' . $siteName . ' — ' . $siteRole;
+            $fullNameVariant = str_contains(strtolower($siteName), 'pratama')
+                ? $siteName
+                : $siteName . ' Pratama (' . $siteName . ')';
+            $title = 'About ' . $fullNameVariant . ' — ' . $siteRole;
             $philosophy = trim((string) ($aboutContent['philosophy'] ?? ''));
-            $description = self::truncate($siteBio ?: ($philosophy ?: ('Background, engineering experience, and technical competencies of ' . $siteName . '.')), 158);
+            $description = self::truncate($siteBio ?: ($philosophy ?: ('Background, engineering experience, and technical competencies of ' . $fullNameVariant . '.')), 158);
             $breadcrumbs = [
                 ['name' => 'Home', 'url' => $siteUrl . '/'],
                 ['name' => 'About', 'url' => $siteUrl . '/about'],
@@ -137,12 +140,30 @@ class SeoService
             '@type' => 'Person',
             '@id' => $siteUrl . '/#person',
             'name' => $siteName,
+            'givenName' => 'Andera',
+            'additionalName' => 'Singgih',
+            'familyName' => 'Pratama',
+            'alternateName' => [
+                'Andera Singgih Pratama',
+                'Andera Singgih',
+                'Andera Pratama',
+                'anderasinggih',
+            ],
             'jobTitle' => $siteRole ?: null,
             'url' => $siteUrl,
             'image' => $avatarUrl ?: ($defaultOgImage ?: null),
             'description' => $siteBio ?: null,
             'sameAs' => !empty($socials) ? $socials : null,
             'knowsAbout' => !empty($knowsAbout) ? $knowsAbout : null,
+            'alumniOf' => [
+                '@type' => 'CollegeOrUniversity',
+                'name' => 'Telkom University',
+                'sameAs' => 'https://telkomuniversity.ac.id',
+            ],
+            'worksFor' => [
+                '@type' => 'Organization',
+                'name' => 'Huawei',
+            ],
             'address' => $siteLocation ? [
                 '@type' => 'PostalAddress',
                 'addressLocality' => $siteLocation,
@@ -154,7 +175,12 @@ class SeoService
             '@id' => $siteUrl . '/#website',
             'url' => $siteUrl,
             'name' => $siteName,
-            'alternateName' => ['anderasinggih.my.id', $siteName . ' Portfolio'],
+            'alternateName' => [
+                'Andera Singgih Pratama',
+                'anderasinggih',
+                'anderasinggih.my.id',
+                'Andera Pratama',
+            ],
             'description' => $siteBio ?: $title,
             'publisher' => ['@id' => $siteUrl . '/#person'],
         ];
@@ -468,9 +494,11 @@ class SeoService
         $location = !empty($identity['location']) ? trim((string) $identity['location']) : '';
 
         $lines = [
-            '# ' . $name,
+            '# ' . $name . ' (Andera Singgih Pratama)',
             '',
             '> ' . $role . ($location ? ' (' . $location . ')' : ''),
+            '',
+            'Also known as: Andera Singgih Pratama, Andera Singgih, Andera Pratama, anderasinggih',
             '',
         ];
 
