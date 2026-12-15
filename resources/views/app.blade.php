@@ -34,8 +34,6 @@
         @endif
         @if($seo['image'])
             <meta property="og:image" content="{{ $seo['image'] }}">
-            <meta property="og:image:width" content="1200">
-            <meta property="og:image:height" content="630">
             <meta property="og:image:alt" content="{{ $seo['imageAlt'] }}">
             <meta name="twitter:image" content="{{ $seo['image'] }}">
         @endif

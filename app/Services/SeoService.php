@@ -38,9 +38,14 @@ class SeoService
             'reset-password*'
         );
 
-        $defaultOgImage = file_exists(public_path('images/og-cover.png'))
-            ? $siteUrl . '/images/og-cover.png'
-            : (file_exists(public_path('images/anderas-portrait.jpg')) ? $siteUrl . '/images/anderas-portrait.jpg' : '');
+        $avatarUrl = !empty($identity['avatar']) && is_string($identity['avatar'])
+            ? self::absoluteUrl(trim($identity['avatar']), $siteUrl)
+            : '';
+
+        $defaultOgImage = $avatarUrl
+            ?: (file_exists(public_path('images/anderas-portrait.jpg'))
+                ? $siteUrl . '/images/anderas-portrait.jpg'
+                : (file_exists(public_path('images/og-cover.png')) ? $siteUrl . '/images/og-cover.png' : ''));
 
         $socials = array_values(array_filter(
             is_array($identity['socials'] ?? null) ? $identity['socials'] : [],
@@ -132,10 +137,6 @@ class SeoService
             ];
         }
 
-        $avatarUrl = !empty($identity['avatar']) && is_string($identity['avatar'])
-            ? self::absoluteUrl(trim($identity['avatar']), $siteUrl)
-            : '';
-
         $personNode = array_filter([
             '@type' => 'Person',
             '@id' => $siteUrl . '/#person',
@@ -151,7 +152,7 @@ class SeoService
             ],
             'jobTitle' => $siteRole ?: null,
             'url' => $siteUrl,
-            'image' => $avatarUrl ?: ($defaultOgImage ?: null),
+            'image' => $defaultOgImage ?: null,
             'description' => $siteBio ?: null,
             'sameAs' => !empty($socials) ? $socials : null,
             'knowsAbout' => !empty($knowsAbout) ? $knowsAbout : null,
@@ -361,11 +362,31 @@ class SeoService
             ? Carbon::parse($latestThreadUpdate)->toAtomString()
             : $defaultLastmod;
 
+        $identity = SiteSetting::get('identity', []);
+        $siteName = !empty($identity['fullName']) ? trim((string) $identity['fullName']) : 'Andera Singgih';
+        $profileImage = !empty($identity['avatar']) && is_string($identity['avatar'])
+            ? self::absoluteUrl(trim($identity['avatar']), $baseUrl)
+            : (file_exists(public_path('images/anderas-portrait.jpg')) ? $baseUrl . '/images/anderas-portrait.jpg' : null);
+
         $urls = [
-            ['loc' => $baseUrl . '/', 'lastmod' => $defaultLastmod, 'changefreq' => 'weekly', 'priority' => '1.0'],
+            [
+                'loc' => $baseUrl . '/',
+                'lastmod' => $defaultLastmod,
+                'changefreq' => 'weekly',
+                'priority' => '1.0',
+                'image' => $profileImage,
+                'imageTitle' => $siteName . ' Pratama — Software Engineer & Fullstack Developer',
+            ],
             ['loc' => $baseUrl . '/projects', 'lastmod' => $defaultLastmod, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/stream', 'lastmod' => $threadsLastmod, 'changefreq' => 'daily', 'priority' => '0.9'],
-            ['loc' => $baseUrl . '/about', 'lastmod' => $defaultLastmod, 'changefreq' => 'monthly', 'priority' => '0.8'],
+            [
+                'loc' => $baseUrl . '/about',
+                'lastmod' => $defaultLastmod,
+                'changefreq' => 'monthly',
+                'priority' => '0.8',
+                'image' => $profileImage,
+                'imageTitle' => 'About ' . $siteName . ' Pratama',
+            ],
             ['loc' => $baseUrl . '/contact', 'lastmod' => $defaultLastmod, 'changefreq' => 'monthly', 'priority' => '0.7'],
         ];
 

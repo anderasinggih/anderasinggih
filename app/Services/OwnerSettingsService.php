@@ -9,7 +9,8 @@ use Illuminate\Foundation\Application;
 class OwnerSettingsService
 {
     public function __construct(
-        private readonly MediaUploadService $mediaUploadService
+        private readonly MediaUploadService $mediaUploadService,
+        private readonly SeoService $seoService
     ) {}
 
     public function getSystemInfo(): array
@@ -45,6 +46,7 @@ class OwnerSettingsService
                 $identity['avatar'] = $this->mediaUploadService->saveBase64Image($identity['avatar'], 'avatar');
             }
             SiteSetting::set('identity', $identity);
+            $this->seoService->syncStaticSitemap();
         }
         if (isset($data['hero'])) {
             SiteSetting::set('hero', $data['hero']);
