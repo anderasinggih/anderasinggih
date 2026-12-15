@@ -323,7 +323,9 @@ class SeoService
 
     public function buildSitemapXml(): string
     {
-        $baseUrl = rtrim(url('/'), '/');
+        $baseUrl = app()->bound('request') && app('request')
+            ? rtrim(url('/'), '/')
+            : rtrim((string) config('app.url'), '/');
         $latestProjectUpdate = Project::where('is_hidden', false)->max('updated_at');
         $latestThreadUpdate = Thread::roots()->published()->max('updated_at');
         $defaultLastmod = $latestProjectUpdate
@@ -433,6 +435,24 @@ class SeoService
         $xml .= '</urlset>' . "\n";
 
         return $xml;
+    }
+
+    public function syncStaticSitemap(): void
+    {
+        try {
+            $xml = $this->buildSitemapXml();
+            $targets = [public_path('sitemap.xml')];
+
+            $siblingPublicHtml = dirname(base_path()) . '/public_html';
+            if (is_dir($siblingPublicHtml) && realpath($siblingPublicHtml) !== realpath(public_path())) {
+                $targets[] = $siblingPublicHtml . '/sitemap.xml';
+            }
+
+            foreach ($targets as $target) {
+                @file_put_contents($target, $xml);
+            }
+        } catch (\Throwable) {
+        }
     }
 
     public function buildLlmsTxt(): string

@@ -9,7 +9,8 @@ class ThreadService
 {
     public function __construct(
         private readonly MediaUploadService $mediaUploadService,
-        private readonly IndexingService $indexingService
+        private readonly IndexingService $indexingService,
+        private readonly SeoService $seoService
     ) {}
 
     public function getPublishedFeed(?string $topic = null): array
@@ -124,6 +125,7 @@ class ThreadService
             'published_at' => now(),
         ]);
 
+        $this->seoService->syncStaticSitemap();
         $this->notifyPublishedThread($thread);
 
         return $thread;
@@ -163,6 +165,7 @@ class ThreadService
         ]);
 
         $fresh = $thread->fresh();
+        $this->seoService->syncStaticSitemap();
         $this->notifyPublishedThread($fresh);
 
         return $fresh;
@@ -171,6 +174,7 @@ class ThreadService
     public function deleteThread(Thread $thread): void
     {
         $thread->delete();
+        $this->seoService->syncStaticSitemap();
     }
 
     public function togglePin(Thread $thread): Thread
@@ -184,6 +188,7 @@ class ThreadService
     {
         $thread->is_hidden = !$thread->is_hidden;
         $thread->save();
+        $this->seoService->syncStaticSitemap();
         return $thread;
     }
 

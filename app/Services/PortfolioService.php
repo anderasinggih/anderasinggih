@@ -12,7 +12,8 @@ use Illuminate\Support\Str;
 class PortfolioService
 {
     public function __construct(
-        private readonly MediaUploadService $mediaUploadService
+        private readonly MediaUploadService $mediaUploadService,
+        private readonly SeoService $seoService
     ) {}
 
     public function getHomeData(): array
@@ -171,7 +172,7 @@ class PortfolioService
 
         $maxOrder = Project::max('order') ?? 0;
 
-        return Project::create([
+        $project = Project::create([
             'slug' => Str::slug($validated['slug']),
             'title' => $validated['title'],
             'subtitle' => $validated['subtitle'] ?? null,
@@ -197,6 +198,10 @@ class PortfolioService
             'is_hidden' => (bool) ($validated['is_hidden'] ?? false),
             'order' => $maxOrder + 1,
         ]);
+
+        $this->seoService->syncStaticSitemap();
+
+        return $project;
     }
 
     public function updateProject(Project $project, array $validated): Project
@@ -243,18 +248,22 @@ class PortfolioService
             'is_hidden' => isset($validated['is_hidden']) ? (bool) $validated['is_hidden'] : $project->is_hidden,
         ]);
 
+        $this->seoService->syncStaticSitemap();
+
         return $project;
     }
 
     public function deleteProject(Project $project): void
     {
         $project->delete();
+        $this->seoService->syncStaticSitemap();
     }
 
     public function toggleProjectVisibility(Project $project, ?bool $explicitHidden = null): Project
     {
         $project->is_hidden = $explicitHidden !== null ? $explicitHidden : !$project->is_hidden;
         $project->save();
+        $this->seoService->syncStaticSitemap();
         return $project;
     }
 
