@@ -75,6 +75,7 @@ export default function Welcome({ auth, projects: dbProjects, latestThreads = []
       <div className="relative min-h-screen bg-black text-[#f4f4f7] selection:bg-white selection:text-black font-sans pb-20">
         <MinimalNavbar />
 
+        <main>
         <section id="hero" className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12 pt-14 pb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="relative lg:col-span-7 max-w-2xl">
@@ -264,6 +265,7 @@ export default function Welcome({ auth, projects: dbProjects, latestThreads = []
             </div>
           </div>
         </section>
+        </main>
 
         <div className="mx-auto max-w-7xl px-3.5 sm:px-8 lg:px-12">
           <Footer />

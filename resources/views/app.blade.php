@@ -9,9 +9,10 @@
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
         <meta name="apple-mobile-web-app-title" content="Andera">
         <link rel="manifest" href="/manifest.webmanifest">
+        <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+        <link rel="shortcut icon" href="/favicon.ico">
         <link rel="icon" type="image/png" sizes="192x192" href="/favicon-dark.png" media="(prefers-color-scheme: dark)">
         <link rel="icon" type="image/png" sizes="192x192" href="/favicon-light.png" media="(prefers-color-scheme: light)">
-        <link rel="icon" href="/favicon.ico" sizes="48x48">
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
         @php
             $seo = \App\Services\SeoService::resolve($page);

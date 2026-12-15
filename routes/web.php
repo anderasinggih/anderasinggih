@@ -8,10 +8,20 @@ use App\Http\Controllers\ThreadController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('sitemap');
-Route::get('/llms.txt', [PortfolioController::class, 'llms'])->name('llms');
-Route::get('/stream/feed.xml', [PortfolioController::class, 'streamFeed'])->name('stream.feed');
-Route::get('/a8f3d9e2c4b7410f9e6a2d8c5b1f7a3e.txt', [PortfolioController::class, 'indexNowKey'])->name('indexnow.key');
+Route::withoutMiddleware([
+    \Illuminate\Cookie\Middleware\EncryptCookies::class,
+    \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+    \App\Http\Middleware\HandleInertiaRequests::class,
+    \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
+])->group(function () {
+    Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('sitemap');
+    Route::get('/llms.txt', [PortfolioController::class, 'llms'])->name('llms');
+    Route::get('/stream/feed.xml', [PortfolioController::class, 'streamFeed'])->name('stream.feed');
+    Route::get('/a8f3d9e2c4b7410f9e6a2d8c5b1f7a3e.txt', [PortfolioController::class, 'indexNowKey'])->name('indexnow.key');
+});
 
 Route::get('/', [PortfolioController::class, 'index'])->name('home');
 Route::get('/projects', [PortfolioController::class, 'projects'])->name('projects');

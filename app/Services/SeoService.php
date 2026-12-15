@@ -154,6 +154,7 @@ class SeoService
             '@id' => $siteUrl . '/#website',
             'url' => $siteUrl,
             'name' => $siteName,
+            'alternateName' => ['anderasinggih.my.id', $siteName . ' Portfolio'],
             'description' => $siteBio ?: $title,
             'publisher' => ['@id' => $siteUrl . '/#person'],
         ];

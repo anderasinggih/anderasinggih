@@ -13,7 +13,7 @@ export function Footer({ className = "" }: { className?: string }) {
   if (config.identity.phone) socialLinks.push({ label: "WhatsApp", href: `https://wa.me/${config.identity.phone.replace(/[^0-9]/g, '')}` });
 
   return (
-    <footer className={`mt-20 pt-10 border-t border-white/[0.06] flex flex-col gap-6 font-sans ${className}`}>
+    <footer data-nosnippet className={`mt-20 pt-10 border-t border-white/[0.06] flex flex-col gap-6 font-sans ${className}`}>
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-6 text-xs text-white/45">
           {socialLinks.map((link) => (

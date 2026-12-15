@@ -46,6 +46,7 @@ class PortfolioController extends Controller
     {
         return response($this->seoService->buildSitemapXml(), 200, [
             'Content-Type' => 'application/xml; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=300',
         ]);
     }
 
@@ -53,6 +54,7 @@ class PortfolioController extends Controller
     {
         return response($this->seoService->buildLlmsTxt(), 200, [
             'Content-Type' => 'text/plain; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=300',
         ]);
     }
 
@@ -60,6 +62,7 @@ class PortfolioController extends Controller
     {
         return response($this->indexingService->buildStreamRssXml(), 200, [
             'Content-Type' => 'application/rss+xml; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=300',
         ]);
     }
 
@@ -67,6 +70,7 @@ class PortfolioController extends Controller
     {
         return response($this->indexingService->getIndexNowKey(), 200, [
             'Content-Type' => 'text/plain; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=86400',
         ]);
     }
 }
