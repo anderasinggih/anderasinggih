@@ -1,58 +1,71 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <a href="https://anderasinggih.my.id" target="_blank">
+    <img src="https://anderasinggih.my.id/images/og-cover.png" alt="Andera Singgih — Software Engineer & Fullstack Developer" width="100%" />
+  </a>
 </p>
 
-## About Laravel
+<p align="center">
+  <a href="https://anderasinggih.my.id"><img src="https://img.shields.io/badge/Portfolio-anderasinggih.my.id-0A0A0A?style=for-the-badge" alt="Portfolio" /></a>
+  <a href="https://linkedin.com/in/anderasinggih"><img src="https://img.shields.io/badge/LinkedIn-0A0A0A?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://behance.net/anderasinggih"><img src="https://img.shields.io/badge/Behance-0A0A0A?style=for-the-badge&logo=behance&logoColor=white" alt="Behance" /></a>
+  <a href="https://instagram.com/anderasinggih"><img src="https://img.shields.io/badge/Instagram-0A0A0A?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
+  <a href="mailto:anderasinggih1@gmail.com"><img src="https://img.shields.io/badge/Email-0A0A0A?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### About
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+I'm **Andera Singgih Pratama** — a **Software Engineer & Fullstack Developer** based in Central Java, Indonesia.
 
-## Learning Laravel
+I build web-based **OSS & NOC monitoring tools** at **Huawei**, and craft fullstack web applications with **Laravel, React, and TypeScript**. B.S. in Software Engineering from **Telkom University**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+> *I like building software that feels calm, fast, and easy to use. Good engineering to me is straightforward: clear structure, reliable data, and code another developer can read six months later without guessing.*
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Snapshot
 
-## Agentic Development
+| Focus | Databases | Day Job | Education |
+| :--- | :--- | :--- | :--- |
+| **Fullstack Web**<br/>Laravel, React, TypeScript | **MySQL & PostgreSQL**<br/>Schema design & performance | **Huawei**<br/>OSS & NOC web tools | **Telkom University**<br/>B.S. Software Engineering |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+### What I Build
 
-php artisan boost:install
-```
+- **Fullstack Web Apps** — Complete web applications from database design to clean frontend interfaces using PHP, Laravel, Livewire, Inertia.js, React, TypeScript, and Tailwind CSS.
+- **Backend & APIs** — Reliable REST APIs, background queues, service architecture, and clean relational schemas in MySQL & PostgreSQL.
+- **Monitoring & Internal Tools** — Practical OSS dashboards and NOC workflow tools built for day-to-day network operations and team monitoring.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Core Stack
 
-## Contributing
+<p>
+  <img src="https://img.shields.io/badge/PHP-18181B?style=flat-square&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/Laravel-18181B?style=flat-square&logo=laravel&logoColor=white" alt="Laravel" />
+  <img src="https://img.shields.io/badge/Livewire-18181B?style=flat-square&logo=livewire&logoColor=white" alt="Livewire" />
+  <img src="https://img.shields.io/badge/Inertia.js-18181B?style=flat-square&logo=inertia&logoColor=white" alt="Inertia.js" />
+  <img src="https://img.shields.io/badge/React-18181B?style=flat-square&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Next.js-18181B?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/TypeScript-18181B?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-18181B?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/MySQL-18181B?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/PostgreSQL-18181B?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Linux-18181B?style=flat-square&logo=linux&logoColor=white" alt="Linux" />
+  <img src="https://img.shields.io/badge/Git-18181B?style=flat-square&logo=git&logoColor=white" alt="Git" />
+</p>
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+### Selected Work
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Project | Description | Stack |
+| :--- | :--- | :--- |
+| **[RENT SPACE](https://anderasinggih.my.id/projects/rentspacesaas)** *(2026)* | Interactive iPhone rental management & booking system with automated QRIS payment integration. | `Laravel 13` `Shadcn` `Geo API` `Chart Dashboard` |
+| **[Need Pips](https://anderasinggih.my.id/projects/needpipstrade)** *(2026)* | AI Trading Tools & AI Analyst platform with real-time WebSocket feeds. | `Next.js` `React` `WebSocket` `API` |
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+<p align="center">
+  Open for fullstack projects, web apps, and engineering collaborations — <a href="https://anderasinggih.my.id"><strong>anderasinggih.my.id</strong></a>
+</p>
