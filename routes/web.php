@@ -8,15 +8,7 @@ use App\Http\Controllers\ThreadController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::withoutMiddleware([
-    \Illuminate\Cookie\Middleware\EncryptCookies::class,
-    \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
-    \Illuminate\Session\Middleware\StartSession::class,
-    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
-    \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
-    \App\Http\Middleware\HandleInertiaRequests::class,
-    \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
-])->group(function () {
+Route::withoutMiddleware(['web'])->group(function () {
     Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('sitemap');
     Route::get('/llms.txt', [PortfolioController::class, 'llms'])->name('llms');
     Route::get('/stream/feed.xml', [PortfolioController::class, 'streamFeed'])->name('stream.feed');
